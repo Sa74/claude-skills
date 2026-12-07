@@ -1,15 +1,16 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=2,12,20&height=190&section=header&text=claude-skills&fontSize=46&fontColor=fff&animation=fadeIn&fontAlignY=36&desc=Seven%20skills%20for%20coding%20agents%2C%20each%20one%20written%20after%20something%20broke&descAlignY=58&descSize=16" alt="" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=2,12,20&height=190&section=header&text=claude-skills&fontSize=46&fontColor=fff&animation=fadeIn&fontAlignY=36&desc=Five%20skills%20for%20coding%20agents%2C%20each%20one%20written%20after%20something%20broke&descAlignY=58&descSize=16" alt="" />
 
 <p align="center">
   <a href="#-install"><img src="https://img.shields.io/badge/⚡_Install-0c0a09?style=for-the-badge" alt="Install" /></a>&nbsp;
   <a href="#-the-skills"><img src="https://img.shields.io/badge/✨_Skills-6366f1?style=for-the-badge" alt="Skills" /></a>&nbsp;
+  <a href="#-commands"><img src="https://img.shields.io/badge/⌨️_Commands-0ea5e9?style=for-the-badge" alt="Commands" /></a>&nbsp;
   <a href="#-benchmarks"><img src="https://img.shields.io/badge/📊_Benchmarks-f59e0b?style=for-the-badge" alt="Benchmarks" /></a>&nbsp;
   <a href="#-before-and-after"><img src="https://img.shields.io/badge/🔁_Before_%2F_After-10b981?style=for-the-badge" alt="Before and after" /></a>&nbsp;
   <a href="#-how-a-skill-gets-tuned"><img src="https://img.shields.io/badge/🛠_Method-ef4444?style=for-the-badge" alt="Method" /></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-7-0c0a09" alt="7 skills" />
+  <img src="https://img.shields.io/badge/skills-5-0c0a09" alt="5 skills" />
   <img src="https://img.shields.io/badge/format-Agent%20Skills-6366f1" alt="Agent Skills format" />
   <a href="https://www.skills.sh/sa74/claude-skills"><img src="https://img.shields.io/badge/listed_on-skills.sh-10b981" alt="Listed on skills.sh" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-a8a29e" alt="MIT licence" /></a>
@@ -17,7 +18,7 @@
 
 Skills for AI coding agents that read the [Agent Skills](https://agentskills.io) format: Claude Code, Cursor, Codex and others. Each skill is a folder with a `SKILL.md` and, where needed, reference files the agent loads on demand.
 
-None of them were planned. Each exists because an agent got the same thing wrong often enough that I wrote the fix down. Four of the seven were then benchmarked the same way: the same tasks run with the skill loaded and without it, every check graded yes or no, and every miss traced back to a line in the skill text. The numbers, and the misses, are below.
+None of them were planned. Each exists because an agent got the same thing wrong often enough that I wrote the fix down. Four of them were then benchmarked the same way: the same tasks run with the skill loaded and without it, every check graded yes or no, and every miss traced back to a line in the skill text. The numbers, and the misses, are below.
 
 ---
 
@@ -32,19 +33,21 @@ npx skills add Sa74/claude-skills
 One skill:
 
 ```bash
-npx skills add Sa74/claude-skills --skill readme-writer
+npx skills add Sa74/claude-skills --skill readme
 ```
 
 Add `-g` to install for every project instead of the current one.
 
+In December 2026 the seven skills became five, with short names: `principal-apple-engineer` is now `apple`, with `macos-staff-engineer` inside it as its indie-macOS rules; `localization-professional` is now `l10n`; `release-orchestrator` is now `release`, with `github-ga4-release-dashboard` as its `dashboard` command; `readme-writer` is now `readme`; `break-the-template` is now `break`. An install under an old name keeps working but no longer updates; install the new name and delete the old folder. Existing config files (`.release-orchestrator.json`, the dashboard's config) are read as before.
+
 <details>
-<summary><b>Requirements and where settings live</b> — <i>two skills need two CLI tools; nothing about your project is built in</i></summary>
+<summary><b>Requirements and where settings live</b> — <i>one skill needs two CLI tools; nothing about your project is built in</i></summary>
 
 <br/>
 
-`release-orchestrator` and `github-ga4-release-dashboard` need `gh` and `jq`. Each keeps its settings in one config file that it writes after asking you a few questions; nothing about your project is built into the skill.
+`release` needs `gh` and `jq`. Every skill that needs to know your project asks a few questions once and saves the answers to one file: `.skill-context/<skill>.md` for `apple`, `l10n` and `readme`, `.release-orchestrator.json` for `release`. Nothing about your project is built into a skill.
 
-The other five need nothing beyond the agent itself.
+The other four need nothing beyond the agent itself.
 
 </details>
 
@@ -56,36 +59,42 @@ The other five need nothing beyond the agent itself.
 <tr>
 <td width="50%" valign="top">
 
-> **🍎 [`principal-apple-engineer`](skills/principal-apple-engineer)**
+> **🍎 [`apple`](skills/apple)**
 >
-> Principal-level engineering across macOS, iOS, iPadOS, tvOS, watchOS and visionOS: architecture, Swift, per-platform guidance, design systems, testing and distribution. 12 reference files.
-
-> **🧭 [`macos-staff-engineer`](skills/macos-staff-engineer)**
+> Principal-level engineering across macOS, iOS, iPadOS, tvOS, watchOS and visionOS: architecture, Swift, per-platform guidance, design systems, testing and distribution. 12 reference files, plus working rules for an indie macOS app: system-extension and kernel-level guidance, DMG and App Store distribution.
 >
-> Working rules and a decision framework for an indie macOS app: architecture defaults, system-extension and kernel-level guidance, Swift Testing, DMG and App Store distribution.
+> [10 commands](#apple-commands): `init` · `shape` · `structure` · `build` · `test` · `modernize` · `review` · `audit` · `harden` · `ship`
 
-> **📝 [`readme-writer`](skills/readme-writer)**
+> **📝 [`readme`](skills/readme)**
 >
 > Writing or modernising a README for any kind of project, with a library of visual patterns.
+>
+> [8 commands](#readme-commands): `init` · `write` · `svg` · `critique` · `audit` · `distill` · `bolder` · `polish`
 
-> **🎨 [`break-the-template`](skills/break-the-template)**
+> **🎨 [`break`](skills/break)**
 >
 > Turning template-shaped work (articles, pages, decks, docs) into something people want to read or use.
+>
+> [6 commands](#break-commands): `diagnose` · `pitch` · `build` · `escalate` · `style` · `check`
 
 </td>
 <td width="50%" valign="top">
 
-> **🌐 [`localization-professional`](skills/localization-professional)**
+> **🌐 [`l10n`](skills/l10n)**
 >
 > Localising macOS and iOS app UI across Tamil, English (US, UK, AU), Spanish (Spain, Latin America) and German (DE, AT, CH), with a strict no-transliteration rule for Tamil.
+>
+> [6 commands](#l10n-commands): `init` · `translate` · `review` · `variants` · `glossary` · `audit`
 
-> **🚀 [`release-orchestrator`](skills/release-orchestrator)**
+> **🚀 [`release`](skills/release)**
 >
 > Shipping an app release end to end: release notes, version bump, readiness checks, your release command, the CI build, publishing and the update-feed check. Asks about your setup on first use.
-
-> **📈 [`github-ga4-release-dashboard`](skills/github-ga4-release-dashboard)**
 >
-> A local HTML dashboard of release downloads from GitHub Releases, with optional active users by version from Google Analytics 4 (which covers Firebase Analytics). No other release hosts or analytics tools. Asks about your setup on first use.
+> [7 commands](#release-commands): `setup` · `preflight` · `notes` · `bump` · `ship` · `verify` · `dashboard`
+
+> **📈 [`release dashboard`](skills/release/references/commands/dashboard.md)**
+>
+> A local HTML dashboard of release downloads from GitHub Releases, with optional active users by version from Google Analytics 4 (which covers Firebase Analytics). No other release hosts or analytics tools. Part of `release`; asks about its own setup on first use.
 
 </td>
 </tr>
@@ -98,13 +107,134 @@ The other five need nothing beyond the agent itself.
 
 | Skill | Loads when you ask for |
 |:---|:---|
-| `principal-apple-engineer` | Anything on an Apple platform: architecture, code, review, API choice, build config, testing, release, design system |
-| `macos-staff-engineer` | A macOS app decision where you want the rules stated before the code: never assume, never sugar-coat, analyse before deciding |
-| `readme-writer` | "Write a README", "improve my docs", "make this repo page better" |
-| `break-the-template` | "Fun", "visually engaging", "out of the box", "too much text", "you're stuck in a template", "reimagine this" |
-| `localization-professional` | UI strings, `.strings`, `.stringsdict`, `.xliff`, Tamil purity, German compounds, Spanish register, English variants |
-| `release-orchestrator` | "Release this", "ship v0.x", "draft release notes", or a readiness check on its own |
-| `github-ga4-release-dashboard` | "How is the release doing", adoption per version, download counts, "refresh the dashboard" |
+| `apple` | Anything on an Apple platform: architecture, code, review, API choice, build config, testing, release, design system |
+| `readme` | "Write a README", "improve my docs", "make this repo page better" |
+| `break` | "Fun", "visually engaging", "out of the box", "too much text", "you're stuck in a template", "reimagine this" |
+| `l10n` | UI strings, `.strings`, `.stringsdict`, `.xliff`, Tamil purity, German compounds, Spanish register, English variants |
+| `release` | "Release this", "ship v0.x", "draft release notes", a readiness check on its own, "how is the release doing", download counts |
+
+</details>
+
+---
+
+<a name="-commands"></a>
+
+## ⌨️ Commands
+
+Every skill still loads when you ask for something in plain words. Each one also takes commands, so you can ask for one exact move instead of describing it:
+
+```text
+/readme                     what can this do? (suggests the next step for this repo)
+/readme audit README.md     one command, one target
+/break pitch the Q3 recap
+/l10n translate Localizable.xcstrings ta
+```
+
+On Codex, type `$readme` instead of `/readme`.
+
+- **The skill name alone** lists the commands and recommends one or two from what is in front of it: a missing README, a draft, feedback on an earlier version. It runs nothing until you pick.
+- **A command** loads only the playbook for that move, so the agent follows its steps and its report format.
+- **A plain request** still runs the full flow, exactly as before: "write a README" runs `write`, "make this less boring" runs `build`.
+
+<a name="apple-commands"></a>
+<details>
+<summary><b><code>/apple</code> commands</b> — <i>plan, build, review, ship</i></summary>
+
+<br/>
+
+| Command | What it does |
+|:---|:---|
+| `init` | Asks once about the project and saves platforms, architecture, distribution, tests and whether it is an indie macOS app to `.skill-context/apple.md` |
+| `shape <decision>` | Options with a tradeoff table and a recommendation, then waits for your yes |
+| `structure` | A Swift Package module layout with dependency rules, and the imports that break them |
+| `build <feature>` | Production code that follows the rules and the saved project settings, built and tested |
+| `test <target>` | Swift Testing tests for a type or feature, or XCTest tests migrated |
+| `modernize <target>` | Deprecated APIs replaced with current ones, checked against the deployment target |
+| `review [diff\|file]` | A code review against the rules, findings ranked P0 to P3 with file and line |
+| `audit [path]` | Eleven checks you can prove with a command: force unwraps, `try!` and `as!`, deprecated APIs, GCD inside async code, undocumented public API |
+| `harden <target>` | Error handling, concurrency safety, edge cases and accessibility |
+| `ship` | Signing, notarization, and the App Store or DMG checklist |
+
+Usual order: `init`, `shape`, `build`, `review`, `ship`.
+
+</details>
+
+<a name="readme-commands"></a>
+<details>
+<summary><b><code>/readme</code> commands</b> — <i>plan, build, review, refine</i></summary>
+
+<br/>
+
+| Command | What it does |
+|:---|:---|
+| `init` | Reads the repo once and writes a fact sheet to `.skill-context/readme.md`: every number with its source, brand assets not to touch, install methods, facts to confirm. Every other command reads it |
+| `write [section]` | Writes a new README, or rebuilds an existing one or one section of it |
+| `svg <what>` | Makes one SVG asset, checks it with `xmllint`, renders it and embeds it with alt text |
+| `critique [file]` | A scored review out of 36: hook, repetition, lost content, creative value, truth. Findings ranked P0 to P3 |
+| `audit [file]` | Twelve checks you can prove with a command: missing files, invalid SVG, a number shown twice, install steps in two places, dead anchors, missing alt text |
+| `distill [section]` | Shorter and faster to scan, with every fact kept |
+| `bolder [section]` | Adds visual identity to a README that is correct but flat |
+| `polish [file]` | The last pass before publishing: audit, fix the critique's P0 and P1, check every fact, look at the render |
+
+Usual order: `init`, `write`, `critique`, `polish`.
+
+</details>
+
+<a name="break-commands"></a>
+<details>
+<summary><b><code>/break</code> commands</b> — <i>plan, build, check, escalate</i></summary>
+
+<br/>
+
+| Command | What it does |
+|:---|:---|
+| `diagnose [piece]` | Names the template the piece is about to become, lists what to delete, and writes down every fact. Builds nothing |
+| `pitch [piece]` | Two or three concepts that differ in what the audience does, and one recommendation |
+| `build [piece]` | The whole method: diagnose, pitch, pick, build, look at it, check it |
+| `escalate [piece]` | For "it's still the same": says which rung the piece is on and jumps up one |
+| `style <name> [piece]` | Builds in a named style (anime, flipbook, cartoon, notebook sketch, line) and tests 3–5 beats first |
+| `check [piece]` | Thirteen tests on a finished piece, from "every fact present" to "reduced motion freezes everything", ranked P0 to P3 |
+
+Usual order: `diagnose`, `pitch`, `build`, `check`, then `escalate` if the feedback is "same again".
+
+</details>
+
+<a name="l10n-commands"></a>
+<details>
+<summary><b><code>/l10n</code> commands</b> — <i>translate, review, check</i></summary>
+
+<br/>
+
+| Command | What it does |
+|:---|:---|
+| `init` | Finds the string files and saves locales, fallbacks, project glossary and do-not-translate terms to `.skill-context/l10n.md` |
+| `translate <file> <locale>` | Translates `.strings`, `.xcstrings`, `.stringsdict` or `.xliff` into one or more locales, then audits the result |
+| `review <file> [locale]` | Judges existing translations: register, gender, plurals, transliteration, glossary. Findings ranked P0 to P3 |
+| `variants <file>` | US, UK and Australian English from one source, with every difference listed |
+| `glossary <add\|check>` | Adds a term with its published source to the project glossary, or checks a file against it |
+| `audit [path]` | Ten checks you can prove with a command: format specifiers, Latin letters in Tamil, other scripts, ß in Swiss German, plural forms, key parity |
+
+Usual order: `init`, `translate`, `review`.
+
+</details>
+
+<a name="release-commands"></a>
+<details>
+<summary><b><code>/release</code> commands</b> — <i>check, draft, ship, track</i></summary>
+
+<br/>
+
+| Command | What it does |
+|:---|:---|
+| `setup` | Detects what it can, asks the rest once, and writes `.release-orchestrator.json` |
+| `preflight` | The readiness gate on its own: reports and stops |
+| `notes` | Drafts the user-facing release notes and shows them; writes nothing |
+| `bump` | Recommends the next version and says why; tags nothing |
+| `ship [version]` | The whole release: notes, bump, gate, your release command, CI, publish, update feed, a brief of what shipped |
+| `verify [tag]` | Checks a published release: assets, notes, update feed |
+| `dashboard [setup]` | A local HTML dashboard of downloads per release and, optionally, active users per version from Google Analytics 4 |
+
+Usual order: `setup` once, then `ship`; `dashboard` a few days later.
 
 </details>
 
@@ -115,7 +245,7 @@ The other five need nothing beyond the agent itself.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-dark.svg" />
-    <img src="assets/benchmarks-light.svg" width="760" alt="Checks passed with and without each skill: principal-apple-engineer 32 to 41 of 42, localization-professional 17 to 25 of 25, readme-writer 9 to 32 of 36, break-the-template 9 to 18 of 18" />
+    <img src="assets/benchmarks-light.svg" width="760" alt="Checks passed with and without each skill: apple 32 to 41 of 42, l10n 17 to 25 of 25, readme 9 to 32 of 36, break 9 to 18 of 18" />
   </picture>
 </p>
 
@@ -128,10 +258,10 @@ Read the gap, not the absolute score: the only difference inside each pair of ba
 
 | Skill | Tasks | Checks | What the baseline got wrong on its own |
 |:---|:---|:---:|:---|
-| `principal-apple-engineer` | A fitness app across iPhone, Watch and Vision Pro · a design system with Swift Testing tests · a Mac app with a Network Extension sold in and outside the App Store | 14 each | Reached for `ObservableObject`, XCTest and `DispatchQueue`; skipped `#if os()`, Reduce Motion and WatchConnectivity. Design-system task: 7 of 14 without, 14 of 14 with |
-| `localization-professional` | Five UI strings into Tamil, two Germans and LATAM Spanish · a permission dialog into three Englishes, Castilian and Tamil · plural files for Tamil and German | 8 + 9 + 8 | Transliterated English into Tamil script, used informal *tú* in system UI, and once mixed Devanagari vowel signs into a Tamil word |
-| `readme-writer` | A real 1,800-line README to modernise · an invented Rust vector database · an invented Go CLI | 14 + 12 + 10 | Bullet-list features, ASCII art instead of diagrams, install steps in three places, the headline number repeated four to six times, SVGs written to disk and never embedded |
-| `break-the-template` | A Kubernetes migration post-mortem · an About page for a pastry chef turned data scientist · a quarter's metrics that must not be a deck | 6 each | Decorated articles and stock scrollytelling; 0 of 3 respected reduced motion; and across 48 source facts the baselines invented four, the skill runs none |
+| `apple` | A fitness app across iPhone, Watch and Vision Pro · a design system with Swift Testing tests · a Mac app with a Network Extension sold in and outside the App Store | 14 each | Reached for `ObservableObject`, XCTest and `DispatchQueue`; skipped `#if os()`, Reduce Motion and WatchConnectivity. Design-system task: 7 of 14 without, 14 of 14 with |
+| `l10n` | Five UI strings into Tamil, two Germans and LATAM Spanish · a permission dialog into three Englishes, Castilian and Tamil · plural files for Tamil and German | 8 + 9 + 8 | Transliterated English into Tamil script, used informal *tú* in system UI, and once mixed Devanagari vowel signs into a Tamil word |
+| `readme` | A real 1,800-line README to modernise · an invented Rust vector database · an invented Go CLI | 14 + 12 + 10 | Bullet-list features, ASCII art instead of diagrams, install steps in three places, the headline number repeated four to six times, SVGs written to disk and never embedded |
+| `break` | A Kubernetes migration post-mortem · an About page for a pastry chef turned data scientist · a quarter's metrics that must not be a deck | 6 each | Decorated articles and stock scrollytelling; 0 of 3 respected reduced motion; and across 48 source facts the baselines invented four, the skill runs none |
 
 </details>
 
@@ -145,7 +275,8 @@ Read the gap, not the absolute score: the only difference inside each pair of ba
 - **The grader got stricter each round**, because each round added rules for what the last one had let through. A round-1 answer that passed "uses a `ButtonStyle`" with only `.buttonStyle(.plain)` fails under round-3 rules. So round-to-round deltas are soft; the with-versus-without gap inside one round is the part that holds.
 - **It measures the skill's content when read**, not whether the agent would have triggered it.
 - **The README checks were rewritten every round** to match the new bar, so its five rounds are five small benchmarks, not a trend line. The bar above is the final, agent-graded round.
-- **Two skills have no benchmark.** `release-orchestrator` was measured by its release log: 19 of 26 releases since June, three questions per release cut to one, the fastest clean run 24 minutes. `macos-staff-engineer` is one page of rules; 62 of the 89 lines in my global agent instructions still come from it.
+- **Two skills have no benchmark.** `release` was measured by its release log: 19 of 26 releases since June, three questions per release cut to one, the fastest clean run 24 minutes. The indie-macOS rules inside `apple` started as one page of rules; 62 of the 89 lines in my global agent instructions still come from it.
+- **The bars predate the commands.** `readme` and `break` were re-run after their commands were added (old skill against new, one run each): 38 of 41 against 36 of 41, and 24 of 24 against 24 of 24. `apple` and `l10n` have not been re-run since.
 
 </details>
 
@@ -156,7 +287,7 @@ Read the gap, not the absolute score: the only difference inside each pair of ba
 Left column: no skill. Right column: skill loaded.
 
 <details open>
-<summary><b>Tamil, before and after <code>localization-professional</code></b> — <i>seven strings, every "before" quoted from the grader's evidence</i></summary>
+<summary><b>Tamil, before and after <code>l10n</code></b> — <i>seven strings, every "before" quoted from the grader's evidence</i></summary>
 
 <br/>
 
@@ -177,7 +308,7 @@ The grader had no Tamil references. Checked later against the Tamil Virtual Acad
 </details>
 
 <details>
-<summary><b>The skill was teaching what it forbade</b> — <i>why <code>principal-apple-engineer</code> scored the same twice before it moved</i></summary>
+<summary><b>The skill was teaching what it forbade</b> — <i>why <code>apple</code> scored the same twice before it moved</i></summary>
 
 <br/>
 
@@ -212,7 +343,7 @@ Round 3: 41 of 42. The last miss, three `DispatchQueue.main.async` calls inside 
 </details>
 
 <details>
-<summary><b>What a README looks like with and without <code>readme-writer</code></b> — <i>the final, agent-graded round</i></summary>
+<summary><b>What a README looks like with and without <code>readme</code></b> — <i>the final, agent-graded round</i></summary>
 
 <br/>
 
@@ -226,12 +357,12 @@ Round 3: 41 of 42. The last miss, three `DispatchQueue.main.async` calls inside 
 | SVG assets | Written to disk, never embedded | Created and referenced, light and dark |
 | On a real 1,800-line README | 7 of 12 checks, same as the original it rewrote | 12 of 12 |
 
-The turn that mattered was not a rule. After two rounds that passed their own checks and were still rejected ("nothing modern or fun or interactive"), the agent went and researched what GitHub actually renders: style tags and scripts are stripped, so animation has to live inside a separate SVG embedded as an image, where CSS keyframes do run. That research became the skill's [visual patterns reference](skills/readme-writer/references/visual-patterns.md).
+The turn that mattered was not a rule. After two rounds that passed their own checks and were still rejected ("nothing modern or fun or interactive"), the agent went and researched what GitHub actually renders: style tags and scripts are stripped, so animation has to live inside a separate SVG embedded as an image, where CSS keyframes do run. That research became the skill's [visual patterns reference](skills/readme/references/visual-patterns.md).
 
 </details>
 
 <details>
-<summary><b>What the baselines invented, and <code>break-the-template</code> didn't</b> — <i>48 facts audited across three briefs</i></summary>
+<summary><b>What the baselines invented, and <code>break</code> didn't</b> — <i>48 facts audited across three briefs</i></summary>
 
 <br/>
 
@@ -260,23 +391,23 @@ Both sides kept 47 of the 48 source facts. The skill's one drop, "3 years as hea
 
 | Skill | What went wrong | What the skill says now |
 |:---|:---|:---|
-| `localization-professional` | "Hz" left in Latin letters inside a Tamil string; two rules contradicted each other | Unit symbols stay in Latin in every locale. The first fix spelled them in Tamil letters (ஹெர்ட்ஸ்), the transliteration the skill bans |
-| `localization-professional` | "Microphone" came back as a sound-alike | A glossary where every Tamil word names a published source; a term no source has is flagged for a Tamil reader, never built. The first fix built words instead |
-| `localization-professional` | Castilian UI addressed the user as *tú* | An eleven-row *tú* to *usted* conjugation table and a red-flag scan before returning |
-| `principal-apple-engineer` | The reference files used the patterns the rules forbid | References rewritten; the force-unwrap rule names the optional APIs that trap people |
-| `principal-apple-engineer` | Nobody stated where a system extension bundle lives | The path, in two references |
-| `readme-writer` | SVGs referenced that were never written | If you reference a file, create it, in both theme variants |
-| `readme-writer` | One statistic in a badge, a caption and the prose; install steps in three places | A data point appears once; installation lives in one section |
-| `break-the-template` | A seniority fact dropped while compressing | Inventory every fact before designing; verify each survived after building |
-| `break-the-template` | Baselines fabricated numbers to decorate | Invent nothing; make jokes with form, never with data |
-| `release-orchestrator` | The agent asked three questions per release; the bare scripts asked once | Exactly one combined gate: notes plus bump level; its answer authorises the whole chain |
-| `release-orchestrator` | Dry changelog bullets, asked to fix eight times in five months | A mandatory tone gate: read the last shipped notes first, reject any bullet that could appear unchanged in any app's changelog |
-| `github-ga4-release-dashboard` | Every auto-update counted as a download | A separately named update asset, so organic and updater traffic split into their own tiles |
+| `l10n` | "Hz" left in Latin letters inside a Tamil string; two rules contradicted each other | Unit symbols stay in Latin in every locale. The first fix spelled them in Tamil letters (ஹெர்ட்ஸ்), the transliteration the skill bans |
+| `l10n` | "Microphone" came back as a sound-alike | A glossary where every Tamil word names a published source; a term no source has is flagged for a Tamil reader, never built. The first fix built words instead |
+| `l10n` | Castilian UI addressed the user as *tú* | An eleven-row *tú* to *usted* conjugation table and a red-flag scan before returning |
+| `apple` | The reference files used the patterns the rules forbid | References rewritten; the force-unwrap rule names the optional APIs that trap people |
+| `apple` | Nobody stated where a system extension bundle lives | The path, in two references |
+| `readme` | SVGs referenced that were never written | If you reference a file, create it, in both theme variants |
+| `readme` | One statistic in a badge, a caption and the prose; install steps in three places | A data point appears once; installation lives in one section |
+| `break` | A seniority fact dropped while compressing | Inventory every fact before designing; verify each survived after building |
+| `break` | Baselines fabricated numbers to decorate | Invent nothing; make jokes with form, never with data |
+| `release` | The agent asked three questions per release; the bare scripts asked once | Exactly one combined gate: notes plus bump level; its answer authorises the whole chain |
+| `release` | Dry changelog bullets, asked to fix eight times in five months | A mandatory tone gate: read the last shipped notes first, reject any bullet that could appear unchanged in any app's changelog |
+| `release` | Every auto-update counted as a download | A separately named update asset, so organic and updater traffic split into their own tiles |
 
 </details>
 
 <details>
-<summary><b>A release with <code>release-orchestrator</code></b> — <i>one question from you, start to finish</i></summary>
+<summary><b>A release with <code>/release ship</code></b> — <i>one question from you, start to finish</i></summary>
 
 <br/>
 
@@ -304,14 +435,15 @@ journey
 
 ```mermaid
 timeline
-    title Nine months, seven skills
+    title Ten months, seven skills, then five
     February : macos-staff-engineer, one page of rules I was repeating every session
     March : principal-apple-engineer, built in 61 minutes, first benchmark the same evening
           : localization-professional, no English words in Tamil script
-          : readme-writer, rejected twice before it researched what GitHub renders
+          : readme, rejected twice before it researched what GitHub renders
     June : release-orchestrator and github-ga4-release-dashboard, after nineteen hand-cut tags in May
-         : break-the-template, from five rejected drafts of one page in one afternoon
+         : break, from five rejected drafts of one page in one afternoon
     November : published, withdrawn the same night, re-read line by line, published again
+    December : commands for every skill, short names, seven skills merged into five
 ```
 
 The long version, with every round and every miss, is on my blog: [Things I Kept Telling the AI](https://sasimoorthy.com/blog/things-i-kept-telling-the-ai).
