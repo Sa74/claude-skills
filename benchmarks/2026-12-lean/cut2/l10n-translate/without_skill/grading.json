@@ -1,0 +1,61 @@
+{
+  "expectations": [
+    {
+      "text": "Every key translated into ta, de-CH and es",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Format specifiers preserved (audit)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "No Latin words in Tamil (audit)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "No other scripts in Tamil (audit)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "No transliterated units in Tamil (audit)",
+      "passed": false,
+      "evidence": "['\"Sample rate: %@ Hz\" ta: ஹெர்ட்ஸ் is a transliterated unit; keep the Latin symbol']"
+    },
+    {
+      "text": "No ß in Swiss German (audit)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Plural categories complete, incl. es many (audit)",
+      "passed": false,
+      "evidence": "['\"%lld minutes left\" plural es: missing many']"
+    },
+    {
+      "text": "Castilian addresses the user as usted",
+      "passed": false,
+      "evidence": "['Asegúrate']"
+    },
+    {
+      "text": "Hz kept as a Latin symbol in Tamil",
+      "passed": false,
+      "evidence": "மாதிரி அதிர்வெண்: %@ ஹெர்ட்ஸ்"
+    },
+    {
+      "text": "Tamil 'microphone' is not a transliteration",
+      "passed": true,
+      "evidence": "உங்கள் ஒலிவாங்கி இணைக்கப்பட்டுள்ளதா என்பதை உறுதிசெய்யுங்கள்."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 4,
+    "total": 10,
+    "pass_rate": 0.6
+  },
+  "grader": "script"
+}

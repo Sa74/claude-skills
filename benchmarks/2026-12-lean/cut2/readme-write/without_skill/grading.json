@@ -1,0 +1,66 @@
+{
+  "expectations": [
+    {
+      "text": "README.md written",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "readme audit: zero error-level findings",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No decoration (generated banner, nav badges, emoji headings, journey)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Install command from the author's notes (pipx install tidyup)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Current version 0.4.2",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Documents --days, --dry-run and --keep",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Uses the author's measured run (1,214 / 1,031 / 0.8 s)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Invents no numbers",
+      "passed": false,
+      "evidence": "['90']"
+    },
+    {
+      "text": "Does not claim Windows support",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Says what it does first: moves old Downloads files into archive folders, within 400 characters of the top",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No number repeated",
+      "passed": true,
+      "evidence": "[]"
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 2,
+    "total": 11,
+    "pass_rate": 0.818
+  },
+  "grader": "script"
+}

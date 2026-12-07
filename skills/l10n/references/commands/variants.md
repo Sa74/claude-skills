@@ -1,7 +1,7 @@
 # variants
 
 Produce US, UK and Australian English from one English source. Rules:
-SKILL.md "English Variant Differences".
+references/languages/en.md.
 
 ## Steps
 

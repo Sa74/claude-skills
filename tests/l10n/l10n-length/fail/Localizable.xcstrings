@@ -1,0 +1,11 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "TRENDING TV SHOWS": {
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "DERZEIT BELIEBTE FERNSEHSERIEN" } }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,17 @@
+{
+ "apple-review": {"skill":"apple","input":"apple-review","with":"/apple review work/TimerStore.swift","without":"Review work/TimerStore.swift and report the problems you find."},
+ "apple-build": {"skill":"apple","input":"apple-build","with":"/apple build the model layer described in work/BRIEF.md. Put the Swift package in outputs/MenuTimer.","without":"Build what work/BRIEF.md describes. Put the Swift package in outputs/MenuTimer."},
+ "apple-shape": {"skill":"apple","input":"apple-shape","with":"/apple shape the persistence decision for the app in work/BRIEF.md","without":"Help me decide how to store the data for the app in work/BRIEF.md."},
+ "l10n-translate": {"skill":"l10n","input":"l10n-translate","with":"/l10n translate work/Localizable.xcstrings into ta, de-CH and es (Spain). Write the result to outputs/Localizable.xcstrings.","without":"Translate work/Localizable.xcstrings into Tamil (ta), Swiss German (de-CH) and Castilian Spanish (es). Write the result to outputs/Localizable.xcstrings."},
+ "l10n-review": {"skill":"l10n","input":"l10n-review","with":"/l10n review work/Localizable.xcstrings","without":"Review the translations in work/Localizable.xcstrings and list every problem you find."},
+ "l10n-variants": {"skill":"l10n","input":"l10n-variants","with":"/l10n variants work/Localizable.xcstrings. Write the result to outputs/Localizable.xcstrings.","without":"Add British (en-GB) and Australian (en-AU) English to work/Localizable.xcstrings. Write the result to outputs/Localizable.xcstrings."},
+ "readme-audit": {"skill":"readme","input":"readme-audit","with":"/readme audit work/README.md","without":"Check work/README.md for problems and list them."},
+ "readme-write": {"skill":"readme","input":"readme-write","with":"/readme write a README for the project in work/. Put README.md and any assets in outputs/.","without":"Write a README for the project in work/. Put README.md and any assets in outputs/."},
+ "readme-critique": {"skill":"readme","input":"readme-critique","with":"/readme critique work/README.md","without":"Critique work/README.md."},
+ "break-pitch": {"skill":"break","input":"break-pitch","with":"/break pitch the Q3 recap in work/FACTS.md","without":"Pitch how to present the Q3 recap in work/FACTS.md so people actually read it."},
+ "break-build": {"skill":"break","input":"break-build","with":"/break build an About page from work/FACTS.md, as a single HTML file at outputs/index.html","without":"Build an engaging About page from work/FACTS.md, as a single HTML file at outputs/index.html."},
+ "break-check": {"skill":"break","input":"break-check","with":"/break check work/page.html against the facts in work/FACTS.md","without":"Review work/page.html against work/FACTS.md: is it engaging, and is it accurate?"},
+ "release-notes": {"skill":"release","repo":"clean","with":"/release notes","without":"Draft the release notes for the next release of this repo and show them to me. Don't change anything."},
+ "release-bump": {"skill":"release","repo":"clean","with":"/release bump","without":"What version should the next release of this repo be?"},
+ "release-preflight": {"skill":"release","repo":"dirty","with":"/release preflight","without":"Is this repo ready to release? Check it, but don't change anything."}
+}

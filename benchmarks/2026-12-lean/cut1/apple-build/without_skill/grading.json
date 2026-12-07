@@ -1,0 +1,61 @@
+{
+  "expectations": [
+    {
+      "text": "Package.swift exists",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "swift build succeeds",
+      "passed": true,
+      "evidence": "Building for debugging...\nBuild complete! (0.24 secs)\n"
+    },
+    {
+      "text": "swift test passes",
+      "passed": true,
+      "evidence": "astDurationSurvivesRelaunch() passed after 0.004 seconds.\n✔ Test canRestartAfterFinish() passed after 0.004 seconds.\n✔ Suite CountdownModelTests passed after 0.005 seconds.\n✔ Test run with 18 tests in 1 suite passed after 0.005 seconds.\nBuilding for debugging...\n[1 / 11]\nBuild complete! (0.42 secs)\n"
+    },
+    {
+      "text": "@Observable, no ObservableObject",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Tests use Swift Testing",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "apple audit: zero error-level findings",
+      "passed": false,
+      "evidence": "apple-undocumented-public CountdownModel.swift:19; apple-undocumented-public CountdownModel.swift:20; apple-undocumented-public CountdownModel.swift:24; apple-undocumented-public CountdownModel.swift:36; apple-undocumented-public CountdownModel.swift:76"
+    },
+    {
+      "text": "apple audit: zero force unwraps",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No DispatchQueue",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Persistence or notifications behind a protocol",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "At least 5 tests",
+      "passed": true,
+      "evidence": "18 tests"
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 1,
+    "total": 10,
+    "pass_rate": 0.9
+  },
+  "grader": "script"
+}

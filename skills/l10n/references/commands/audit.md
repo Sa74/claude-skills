@@ -25,6 +25,7 @@ Python 3.9.
 | `l10n-de-ch-eszett` | de_CH | error |
 | `l10n-plural-categories` | CLDR plural categories (es: one, many, other) | error |
 | `l10n-key-parity` | Every key in every locale | error |
+| `l10n-length` | Short label over its length budget (source +30% de/es, +60% ta, +20% en) | warning |
 | `l10n-untranslated` | Target identical to source | warning |
 
 A finding that is right to keep (a name, a symbol) gets
@@ -37,6 +38,9 @@ the `--keep` list and into the context file.
   wherever the source has them.
 - **Every `l10n-untranslated` warning:** a name or symbol is fine; anything
   else is a missing translation.
+- **Every `l10n-length` warning:** find where the string renders. If it has
+  the room (free-flowing text, a row that wraps by design), keep it;
+  otherwise use the shorter native phrase.
 
 If Python is not available, run the same checks by reading the files and say so.
 

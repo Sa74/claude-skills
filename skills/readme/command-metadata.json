@@ -4,11 +4,11 @@
   "commands": {
     "init": { "group": "Plan", "description": "Read the repo once and write the fact sheet every other command uses.", "argumentHint": "" },
     "write": { "group": "Build", "description": "Write a new README, or rebuild an existing one or one section of it.", "argumentHint": "[section]" },
-    "svg": { "group": "Build", "description": "Make one SVG asset, validated, rendered and embedded.", "argumentHint": "<what>" },
-    "critique": { "group": "Evaluate", "description": "Scored review: hook, repetition, lost content, creative value, truth. P0-P3.", "argumentHint": "[file]" },
-    "audit": { "group": "Evaluate", "description": "Mechanical checks: missing files, invalid SVG, repeated numbers, anchors, alt text.", "argumentHint": "[file]" },
+    "svg": { "group": "Build", "description": "One SVG drawn from the project's real data or structure, validated and embedded.", "argumentHint": "<what>" },
+    "critique": { "group": "Evaluate", "description": "Scored review: the ten-second test, evidence, truth, repetition, decoration. P0-P3.", "argumentHint": "[file]" },
+    "audit": { "group": "Evaluate", "description": "Mechanical checks: missing files, invalid SVG, repeated numbers, anchors, alt text, decoration.", "argumentHint": "[file]" },
     "distill": { "group": "Refine", "description": "Shorter and faster to scan, zero facts lost.", "argumentHint": "[section]" },
-    "bolder": { "group": "Refine", "description": "Add visual identity to a README that is correct but flat.", "argumentHint": "[section]" },
+    "bolder": { "group": "Refine", "description": "Replace claims with evidence from the project: capture, measure, show.", "argumentHint": "[section]" },
     "polish": { "group": "Refine", "description": "Final pass before publishing: audit, critique fixes, truth pass, render.", "argumentHint": "[file]" }
   }
 }

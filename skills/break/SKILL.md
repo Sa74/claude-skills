@@ -231,3 +231,12 @@ bolted onto the same essay (right rung, wrong structure; rejected). **v4** —
 the page became one continuous illustrated room the reader walks through,
 every fact an object they can look at or press, about 500 words in total.
 Accepted. The difference between v2 and v4 was not effort — it was rungs.
+
+## Working economically
+
+- Read the source material once; write the fact manifest from it.
+- Load a command's reference file only when that command runs.
+- Build once, render once, fix, render again only if something changed.
+- With no one to choose, pick a concept instead of writing three pitches.
+- Make independent calls together in one turn: the command file and the
+  source material in one read, all output files in one write.

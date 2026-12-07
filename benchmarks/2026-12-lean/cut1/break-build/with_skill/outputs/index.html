@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira Haddad: a ride through town</title>
+<style>
+:root{--bg:#f4efe6;--sky:#dfe9ee;--road:#3b3f45;--ink:#1d2227;--mut:#59616a;--acc:#d9481c;--card:#fffdf8;--line:#1d2227;--lane:#2f9e6a;--dot:#c0341d}
+@media (prefers-color-scheme:dark){:root{--bg:#14181c;--sky:#1b252d;--road:#0c0e10;--ink:#ece8df;--mut:#a3abb3;--acc:#ff7a4d;--card:#222a31;--line:#ece8df;--lane:#4cc38a;--dot:#ff6a50}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.35 ui-rounded,"Avenir Next",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+h1{position:absolute;z-index:3;margin:0;left:20px;top:14px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+#scene{position:relative;flex:1;overflow:hidden;background:linear-gradient(var(--sky) 0 62%,var(--bg) 62%)}
+#world{position:absolute;left:0;top:0;height:100%;will-change:transform}
+.road{position:absolute;left:0;right:0;bottom:22%;height:14%;background:var(--road)}
+.road::after{content:"";position:absolute;left:0;right:0;top:48%;border-top:4px dashed #e8e2d2;opacity:.7}
+.st{position:absolute;bottom:36%;width:420px}
+.st .t{background:var(--card);border:3px solid var(--line);border-radius:6px;padding:12px 16px;box-shadow:6px 6px 0 var(--line)}
+.st .t p{margin:0}
+.st .post{width:8px;height:60px;background:var(--line);margin-left:40px}
+.big{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.05}
+.sm{font-size:15px;color:var(--mut);margin-top:6px!important}
+.sign{display:inline-block;background:var(--acc);color:#fff;font-weight:800;padding:4px 10px;border-radius:4px;margin-bottom:8px;letter-spacing:.04em}
+.st.j{width:520px}
+#grid{display:grid;grid-template-columns:repeat(10,14px);gap:4px;margin:10px 0}
+#grid i{width:14px;height:14px;border-radius:50%;background:var(--dot);transition:opacity .5s,transform .5s}
+.after #grid i.gone{opacity:.12;transform:scale(.5)}
+.tog{font:inherit;font-weight:700;background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:6px 12px;cursor:pointer}
+.tog:focus-visible,#pedal:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+#lane{height:10px;background:var(--lane);border-radius:2px;margin-top:8px;opacity:0;transition:opacity .5s}
+.after #lane{opacity:1}
+.st a{color:var(--acc);font-weight:800}
+#bike{position:absolute;left:12%;bottom:calc(22% + 1px);width:200px;height:112px;z-index:2}
+#bike .w{transform-box:fill-box;transform-origin:center}
+#bar{padding:12px 20px 18px;background:var(--card);border-top:3px solid var(--line);display:flex;gap:16px;align-items:center}
+#bar label{font-weight:800;white-space:nowrap}
+#pedal{flex:1;accent-color:var(--acc);height:28px}
+#hint{color:var(--mut);font-size:14px;white-space:nowrap}
+@media (max-width:560px){#hint{display:none}.st{width:300px}.st.j{width:340px}#grid{grid-template-columns:repeat(20,10px)}#grid i{width:10px;height:10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<h1>Mira Haddad</h1>
+<main id="scene">
+ <div id="world">
+  <div class="road"></div>
+
+  <section class="st" style="left:520px" aria-label="Who">
+   <div class="t"><p class="big">Mira Haddad</p><p class="sm">Bicycle mechanic turned urban planner. Lives in Rotterdam.</p></div><div class="post"></div>
+  </section>
+
+  <section class="st" style="left:1180px" aria-label="Workshop">
+   <div class="t"><span class="sign">SPOKE &amp; CHAIN</span><p class="big">7 years.</p><p class="sm">Roughly 11,000 bikes fixed. Her own count.</p></div><div class="post"></div>
+  </section>
+
+  <section class="st" style="left:1840px" aria-label="University">
+   <div class="t"><span class="sign">AGE 34</span><p class="big">Back to school.</p><p class="sm">Master's in urban planning, TU Delft.</p></div><div class="post"></div>
+  </section>
+
+  <section class="st j" style="left:2500px" aria-label="Junctions" id="junction">
+   <div class="t"><span class="sign">CITY OF ROTTERDAM</span><p class="big">14 junctions redesigned in 2025.</p><p class="sm">Her team, on cycle-lane design.</p>
+    <div id="grid" role="img" aria-label="100 dots stand for cyclist injuries before the redesign; 38 fade out after it"></div>
+    <button class="tog" id="tog" aria-pressed="false">Show after redesign</button>
+    <p class="sm" id="cap">Before. Dots scaled to 100 for illustration.</p>
+    <div id="lane"></div></div><div class="post"></div>
+  </section>
+
+  <section class="st" style="left:3260px" aria-label="Saturdays">
+   <div class="t"><span class="sign">SATURDAY MORNING</span><p class="big">Still fixing bikes.</p><p class="sm">For neighbours.</p></div><div class="post"></div>
+  </section>
+
+  <section class="st" style="left:3920px" aria-label="Contact">
+   <div class="t"><p class="big">Arabic, Dutch, English.</p><p class="sm"><a href="mailto:mira@example.org">mira@example.org</a></p></div><div class="post"></div>
+  </section>
+ </div>
+
+ <svg id="bike" viewBox="0 0 200 112" role="img" aria-label="Mira's bicycle, driven by the pedal slider below" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink)">
+  <g class="w" id="w1"><circle cx="38" cy="74" r="30"/><path d="M38 44v60M8 74h60M17 53l42 42M59 53l-42 42" stroke-width="1.5"/></g>
+  <g class="w" id="w2"><circle cx="162" cy="74" r="30"/><path d="M162 44v60M132 74h60M141 53l42 42M183 53l-42 42" stroke-width="1.5"/></g>
+  <path d="M38 74l36-34h56l32 34M74 40l22 34h-58M130 40l-8-14h-14M74 40l-4-14h-10" stroke="var(--acc)"/>
+  
+ </svg>
+</main>
+<div id="bar">
+ <label for="pedal">Pedal</label>
+ <input id="pedal" type="range" min="0" max="1000" value="0" aria-controls="world">
+ <span id="hint">drag, or use arrow keys</span>
+</div>
+<script>
+(function(){
+ var p=document.getElementById('pedal'),w=document.getElementById('world'),sc=document.getElementById('scene'),
+ w1=document.getElementById('w1'),w2=document.getElementById('w2'),g=document.getElementById('grid'),
+ tog=document.getElementById('tog'),cap=document.getElementById('cap'),j=document.getElementById('junction');
+ var WORLD=4500;
+ for(var i=0;i<100;i++){var d=document.createElement('i');if(i<38)d.className='gone';g.appendChild(d)}
+ w.style.width=WORLD+'px';
+ function draw(){
+  var vw=sc.clientWidth,t=p.value/1000,x=t*(WORLD-vw);
+  w.style.transform='translateX('+(-x)+'px)';
+  var a=(x/30)*57.2958; /* wheel radius 30 units: rolling distance / r */
+  w1.style.transform=w2.style.transform='rotate('+a+'deg)';
+ }
+ p.addEventListener('input',draw);window.addEventListener('resize',draw);draw();
+ tog.addEventListener('click',function(){
+  var on=j.classList.toggle('after');
+  tog.setAttribute('aria-pressed',on);
+  tog.textContent=on?'Show before':'Show after redesign';
+  cap.textContent=on?'After: 38% fewer injuries in the first year (city report). Dots scaled to 100 for illustration.':'Before. Dots scaled to 100 for illustration.';
+ });
+})();
+</script>
+</body>
+</html>

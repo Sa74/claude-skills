@@ -11,16 +11,14 @@ the existing README cannot answer.
 2. **List every number with its source.** Test counts, LOC, stars,
    downloads, benchmark results, versions, prices. Each one names the file,
    command or page it came from. A number whose source you can't find goes
-   under "Confirm", not into the facts (L9).
+   under "Confirm", not into the facts.
 3. **List what must not change.** Brand assets (logos, hero images,
-   existing SVGs; L5), strong visual patterns already in the README (Rule 5),
-   code blocks and `--help` output to keep verbatim (Rule 1).
-4. **List install methods and alternatives.** Every way to install, in one
-   place (Rule 2). Real alternatives, for a comparison table, only if they
-   exist.
+   existing SVGs), code blocks and `--help` output to keep verbatim.
+4. **List install methods and the evidence available.** Every way to
+   install, in one place. What can be shown: can the project run here
+   (simulator, browser, terminal)? Existing screenshots, example output?
 5. **Ask once, in one batch,** for what is still missing: audience,
-   licence or pricing, open source or not, alternatives, anything under
-   "Confirm". Propose an answer for each so the user can just say yes.
+   licence or pricing, open source or not, anything under "Confirm". Propose an answer for each so the user can just say yes.
 6. **Write the file** and show it.
 
 ## File format
@@ -30,7 +28,7 @@ the existing README cannot answer.
 Updated: <date>
 
 ## Project
-Type: <mobile app | backend | SDK | CLI | AI/ML | web app>
+Type: <app | CLI | library | service | ML>
 Audience: <who reads the README and what they decide>
 One line: <what it is, in the project's own words>
 
@@ -43,8 +41,8 @@ One line: <what it is, in the project's own words>
 ## Install
 - <method>: <command>
 
-## Alternatives
-- <name>: <what it does differently>
+## Evidence
+- <what can be shown> — how to capture it
 
 ## Confirm with the user
 - <fact> — why it is uncertain

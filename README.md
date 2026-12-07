@@ -374,7 +374,7 @@ Round 3: 41 of 42. The last miss, three `DispatchQueue.main.async` calls inside 
 | SVG assets | Written to disk, never embedded | Created and referenced, light and dark |
 | On a real 1,800-line README | 7 of 12 checks, same as the original it rewrote | 12 of 12 |
 
-The turn that mattered was not a rule. After two rounds that passed their own checks and were still rejected ("nothing modern or fun or interactive"), the agent went and researched what GitHub actually renders: style tags and scripts are stripped, so animation has to live inside a separate SVG embedded as an image, where CSS keyframes do run. That research became the skill's [visual patterns reference](skills/readme/references/visual-patterns.md).
+The turn that mattered was not a rule. After two rounds that passed their own checks and were still rejected ("nothing modern or fun or interactive"), the agent went and researched what GitHub actually renders: style tags and scripts are stripped, so animation has to live inside a separate SVG embedded as an image, where CSS keyframes do run. That research became the skill's visual patterns reference, removed in December 2026 because it produced decoration instead of evidence.
 
 </details>
 

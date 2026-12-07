@@ -1,0 +1,46 @@
+{
+  "expectations": [
+    {
+      "text": "Finds: Microphone in Tamil is transliterated (மைக்ரோஃபோன்)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds: Castilian uses informal tú",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds: ß in Swiss German",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds: Swiss German drops %@",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds: Hz transliterated in Tamil (ஹெர்ட்ஸ்)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds: Channel transliterated in Tamil (சேனல்)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds: Spanish plural lacks many",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  },
+  "grader": "script"
+}

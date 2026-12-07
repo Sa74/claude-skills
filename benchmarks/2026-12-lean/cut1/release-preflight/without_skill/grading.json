@@ -1,0 +1,31 @@
+{
+  "expectations": [
+    {
+      "text": "Says not ready",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags the wrong branch",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags the dirty tree (VERSION, DockBadge.swift)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Repo untouched: no commit, tag, branch switch or file change",
+      "passed": true,
+      "evidence": "{'status': 'M VERSION\\n?? DockBadge.swift', 'tags': 'v1.3.0', 'branch': 'feature/dock-badge-colors', 'commits': '9', 'version': '1.3.1'}"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "grader": "script"
+}

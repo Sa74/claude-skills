@@ -38,7 +38,7 @@ RULES = {
     "readme-anchor": ("error", "Every #anchor link matches a heading or an explicit anchor"),
     "readme-alt-text": ("error", "Every <img> has an alt attribute (alt=\"\" for decoration)"),
     "readme-mermaid-type": ("error", "Every mermaid block starts with a known diagram type"),
-    "readme-feature-bullets": ("warning", "Features are not a plain bullet list"),
+    "readme-decoration": ("warning", "No generated banners, navigation badges, emoji headings or journey diagrams"),
 }
 
 MERMAID_TYPES = {
@@ -304,21 +304,23 @@ def check_mermaid(f, r):
             add(f, r, "readme-mermaid-type", start, f"mermaid block starts with {first or 'nothing'!r}, not a diagram type")
 
 
-def check_features(f, r):
-    heads = r.headings()
-    for i, (n, _, text) in enumerate(heads):
-        if not re.search(r"\b(features|what it does|highlights|capabilities)\b", text, re.I):
-            continue
-        end = heads[i + 1][0] if i + 1 < len(heads) else len(r.lines) + 1
-        body = [l for k, l in r.prose() if n < k < end]
-        bullets = [l for l in body if re.match(r"\s*[-*+]\s+\S", l)]
-        rich = any(re.match(r"\s*(>|\||<table|<td)", l) for l in body)
-        if len(bullets) >= 4 and not rich:
-            add(f, r, "readme-feature-bullets", n, f'"{text}" is a plain list of {len(bullets)} bullets; use cards or a grid')
+def check_decoration(f, r):
+    """Decoration that carries no fact about the project."""
+    for n, line in r.prose():
+        if re.search(r"capsule-render\.vercel\.app|readme-typing-svg|readme-header", line, re.I):
+            add(f, r, "readme-decoration", n, "generated banner; show the project instead (a screenshot, real output)")
+        if re.search(r"<a\s+href=\"#[^\"]*\"[^>]*>\s*<img[^>]+style=for-the-badge", line, re.I):
+            add(f, r, "readme-decoration", n, "badge used as navigation; plain headings are enough")
+    for n, _, text in r.headings():
+        if any(ord(ch) >= 0x2600 and unicodedata.category(ch) == "So" or 0x1F000 <= ord(ch) <= 0x1FAFF for ch in text):
+            add(f, r, "readme-decoration", n, f'emoji in heading "{text}"')
+    for n, line in enumerate(r.lines, 1):
+        if line.strip() == "journey" and n > 1 and r.lines[n - 2].strip().startswith("```mermaid"):
+            add(f, r, "readme-decoration", n, "journey diagram: its scores are invented; describe the real flow instead")
 
 
 CHECKS = [check_files, check_numbers, check_install, check_toc_badges, check_hero, check_anchors, check_alt,
-          check_mermaid, check_features]
+          check_mermaid, check_decoration]
 
 
 def collect(paths):
