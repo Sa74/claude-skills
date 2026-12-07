@@ -3,10 +3,10 @@
   "contextFile": ".skill-context/l10n.md",
   "commands": {
     "init": { "group": "Plan", "description": "Find the string files; confirm locales, fallbacks, project glossary and do-not-translate terms; save them.", "argumentHint": "" },
-    "translate": { "group": "Build", "description": "Translate .strings, .xcstrings, .stringsdict or .xliff into one or more locales, then audit.", "argumentHint": "<file> <locale>" },
-    "review": { "group": "Evaluate", "description": "Judge existing translations: register, gender, plurals, transliteration, glossary. P0-P3.", "argumentHint": "<file> [locale]" },
+    "translate": { "group": "Build", "description": "Translate string files into one or more locales, fitted to the app's subject and to the room each string has on screen.", "argumentHint": "<file> <locale>" },
+    "review": { "group": "Evaluate", "description": "Judge existing translations: register, plurals, transliteration, glossary, and fit on screen. P0-P3.", "argumentHint": "<file> [locale]" },
     "variants": { "group": "Build", "description": "US, UK and Australian English from one source, with every difference listed.", "argumentHint": "<file>" },
     "glossary": { "group": "Refine", "description": "Add a sourced term to the project glossary, or check a file against it.", "argumentHint": "<add|check> [term|file]" },
-    "audit": { "group": "Evaluate", "description": "Ten mechanical checks: specifiers, Latin in Tamil, other scripts, de_CH ß, plural forms, key parity.", "argumentHint": "[path]" }
+    "audit": { "group": "Evaluate", "description": "Mechanical checks: specifiers, Latin in Tamil, other scripts, de_CH ß, plural forms, key parity, label length.", "argumentHint": "[path]" }
   }
 }

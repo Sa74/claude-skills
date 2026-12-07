@@ -41,6 +41,7 @@ RULES = {
     "l10n-de-ch-eszett": ("error", "No ß in Swiss German (de-CH); write ss"),
     "l10n-plural-categories": ("error", "Plural variants cover every CLDR category the locale needs"),
     "l10n-key-parity": ("error", "Every source key exists in every target locale, and no target has extra keys"),
+    "l10n-length": ("warning", "A short label stays within its length budget: source +30% (de, es), +60% (ta), +20% (en)"),
     "l10n-untranslated": ("warning", "Target string identical to the source (check it is a name or symbol)"),
 }
 
@@ -267,8 +268,32 @@ def check_pair(f, src, tgt, keep):
               tgt.disabled)
     elif [b for _, b in s] != [b for _, b in t] and any(p is None for p, _ in t):
         f.add("l10n-positional", tgt.path, tgt.line, f"{where}: specifiers reordered without positions; use %1$@, %2$d", tgt.disabled)
+    check_length(f, src, tgt)
     if tgt.value and tgt.value == src.value and lang_of(tgt.locale) != lang_of(src.locale) and translatable(tgt.value, keep):
         f.add("l10n-untranslated", tgt.path, tgt.line, f"{where}: same as source: {tgt.value!r}", tgt.disabled)
+
+
+LENGTH_BUDGET = {"de": 1.3, "es": 1.3, "ta": 1.6, "en": 1.2}
+
+
+def visible_length(value):
+    """Characters a reader sees: specifiers dropped, non-spacing marks (the Tamil pulli) not counted."""
+    text = re.sub(r"%(?:\d+\$)?[-+ #0]*\d*(?:\.\d+)?(?:hh|h|ll|l|q|z|t|j)?[@dDiuUxXoOfeEgGcCsSpaAF%]", "", value)
+    return sum(1 for ch in text if unicodedata.category(ch) != "Mn")
+
+
+def check_length(f, src, tgt):
+    factor = LENGTH_BUDGET.get(lang_of(tgt.locale or ""))
+    n = visible_length(src.value)
+    if not factor or not src.value or n > 30 or "\n" in src.value or src.value.rstrip().endswith((".", "!", "?")):
+        return
+    budget = int(n * factor + 0.999)
+    got = visible_length(tgt.value)
+    if got > budget and got - n >= 4:
+        where = f'"{tgt.key}"{" " + tgt.variant if tgt.variant else ""} {tgt.locale}'
+        f.add("l10n-length", tgt.path, tgt.line,
+              f"{where}: {got} characters for a {n}-character label (budget {budget}); check it fits where it renders, or shorten",
+              tgt.disabled)
 
 
 def check_single(f, e, keep):

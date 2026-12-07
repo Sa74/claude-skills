@@ -1,0 +1,12 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "TRENDING TV SHOWS": {
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "SERIEN IM TREND" } },
+        "ta": { "stringUnit": { "state": "translated", "value": "பேசப்படும் தொடர்கள்" } }
+      }
+    }
+  },
+  "version": "1.0"
+}

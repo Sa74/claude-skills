@@ -1,0 +1,10 @@
+[project]
+name = "tidyup"
+version = "0.4.2"
+description = "Moves old files out of your Downloads folder into dated archive folders."
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+tidyup = "tidy.cli:main"

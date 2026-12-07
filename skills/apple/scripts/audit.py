@@ -30,6 +30,7 @@ RULES = {
     "apple-force-unwrap": ("warning", "No force unwrap (x!); use guard let, if let or ??"),
     "apple-try-as-bang": ("error", "No try! and no as!"),
     "apple-placeholder": ("error", "No fatalError(\"not implemented\") placeholders"),
+    "apple-crash-path": ("warning", "No fatalError / preconditionFailure on a reachable path in app code; throw or handle instead"),
     "apple-todo": ("warning", "No TODO or FIXME left in shipped code"),
     "apple-observable-object": ("warning", "New state uses @Observable, not ObservableObject / @Published / @StateObject / @ObservedObject"),
     "apple-deprecated-api": ("error", "No deprecated API that has a modern replacement"),
@@ -38,6 +39,7 @@ RULES = {
     "apple-undocumented-public": ("error", "Every public or open declaration has a /// doc comment"),
     "apple-empty-catch": ("error", "No empty catch block"),
     "apple-platform-branch-in-domain": ("warning", "No #if os() in Domain or Core modules"),
+    "apple-ats-disabled": ("warning", "App Transport Security stays on: no NSAllowsArbitraryLoads; use a per-domain exception"),
 }
 
 DEPRECATED = [
@@ -168,6 +170,8 @@ def check_lines(f, s):
             f.add(s, "apple-try-as-bang", n, f"{'try!' if 'try!' in line else 'as!'}: {raw[:80]}")
         if re.search(r"\bfatalError\s*\(", line) and re.search(r"not (yet )?implemented|unimplemented|todo", s.raw_lines[n - 1], re.I):
             f.add(s, "apple-placeholder", n, f"placeholder: {raw[:80]}")
+        elif not is_test and re.search(r"\b(fatalError|preconditionFailure)\s*\(", line):
+            f.add(s, "apple-crash-path", n, f"crashes the app if reached: {raw[:80]}")
         if re.search(r"\b(TODO|FIXME)\b", s.comments[n - 1]):
             f.add(s, "apple-todo", n, f"{s.comments[n - 1].strip()[:80]}")
         m = re.search(r"\bObservableObject\b|@Published\b|@StateObject\b|@ObservedObject\b", line)
@@ -223,6 +227,36 @@ def check_gcd(f, s):
             pending = False  # a requirement or declaration with no body
         if scopes and re.search(r"\bDispatchQueue\b", line):
             f.add(s, "apple-gcd-in-async", n, "DispatchQueue in async code; use await MainActor.run or an actor")
+
+
+class Plist:
+    """An Info.plist, checked as text. Disable with a claude-skills-disable comment."""
+
+    def __init__(self, path):
+        self.path = path
+        self.text = open(path, encoding="utf-8", errors="replace").read()
+
+    def disabled(self, rule, line):
+        return re.search(rf"claude-skills-disable\s+{re.escape(rule)}\b", self.text) is not None
+
+
+def plists(paths):
+    found = []
+    for p in paths or ["."]:
+        if os.path.isdir(p):
+            for root, dirs, names in os.walk(p):
+                dirs[:] = [d for d in dirs if not d.startswith(".") and d not in ("build", "DerivedData", "Pods", "Carthage", "checkouts")]
+                found += [os.path.join(root, x) for x in names if x == "Info.plist"]
+        elif os.path.basename(p) == "Info.plist":
+            found.append(p)
+    return sorted(set(found))
+
+
+def check_plist(f, s):
+    m = re.search(r"<key>NSAllowsArbitraryLoads</key>\s*<true\s*/>", s.text)
+    if m:
+        n = s.text.count("\n", 0, m.start()) + 1
+        f.add(s, "apple-ats-disabled", n, "ATS is off for every connection; allow only the domains that need it (NSExceptionDomains)")
 
 
 def collect(paths, changed):
@@ -299,6 +333,9 @@ def main(argv=None):
         check_lines(f, s)
         check_docs(f, s)
         check_gcd(f, s)
+    if not args.changed:
+        for path in plists(args.paths):
+            check_plist(f, Plist(path))
     return report(f, len(files), args.fmt or "text", args.strict)
 
 

@@ -1,8 +1,9 @@
 # test
 
-Tests for a type or feature, in Swift Testing. Read
-`references/09-testing-strategy.md` (and `references/indie-macos/testing.md`
-for an indie macOS app).
+Tests for a type or feature, in Swift Testing. For a pattern you are unsure
+of, `grep -n` it in `references/09-testing-strategy.md` (or
+`references/indie-macos/testing.md` for an indie macOS app) and read that
+section only.
 
 ## Steps
 

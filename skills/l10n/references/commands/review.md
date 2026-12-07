@@ -4,16 +4,19 @@ Judge existing translations. Report; change nothing unless asked.
 
 ## Steps
 
-1. **Run `audit`** first and take its findings.
-2. **Read every string** against the source and the rules in SKILL.md:
+1. **Read and run in one step:** the language file for each locale (SKILL.md
+   "Read only what the job needs"), the string files, and `audit`.
+2. **Read every string** against the source, SKILL.md and the language file for its locale:
    - Tamil: transliteration (any word that sounds English read aloud),
      Latin letters, Grantha or other scripts, sandhi, rational and
      irrational plural agreement, every word traceable to a source;
    - German: compounds, gender, formal *Sie*, de_CH without ß;
    - Spanish: *usted* in es_ES system UI, regional vocabulary in es_419;
    - English: the variant's spelling and vocabulary;
-   - all: register for the surface, capitalisation, punctuation, length
-     that will truncate in the UI.
+   - all: the app's subject vocabulary, register for the surface,
+     capitalisation, punctuation, and fit: find where the string renders
+     and whether it exceeds its length budget (SKILL.md "Fit the app").
+     If the app can run, look at it in that locale.
 3. **Quote the string** and give the fix for each finding.
 
 ## Output
@@ -22,7 +25,7 @@ Judge existing translations. Report; change nothing unless asked.
 <locale>: <n> strings, <n> findings
 P0 (wrong meaning, broken specifier, wrong script)
   - key: "<current>" → "<fix>" — <rule>
-P1 (transliteration, wrong register, wrong plural form)
+P1 (transliteration, wrong register, wrong plural form, truncates or wraps on screen)
 P2 (glossary mismatch, capitalisation, punctuation)
 P3 (preference)
 ```

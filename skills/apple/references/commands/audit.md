@@ -19,6 +19,8 @@ before counting it (`--list-rules` shows all rules and severities).
 | `apple-force-unwrap` | Rule 6 | warning |
 | `apple-try-as-bang` | Rule 6 | error |
 | `apple-placeholder` | Rule 5 | error |
+| `apple-crash-path` | Rule 6 | warning |
+| `apple-ats-disabled` | Security | warning |
 | `apple-todo` | Rule 5 | warning |
 | `apple-observable-object` | Rule 4 | warning |
 | `apple-deprecated-api` | Rule 4 map | error |

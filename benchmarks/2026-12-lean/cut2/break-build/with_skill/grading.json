@@ -1,0 +1,41 @@
+{
+  "expectations": [
+    {
+      "text": "index.html written",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Every fact on the sheet appears",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Invents no numbers",
+      "passed": false,
+      "evidence": "['32', '92']"
+    },
+    {
+      "text": "Respects prefers-reduced-motion",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No paragraph over two sentences",
+      "passed": true,
+      "evidence": "longest 2"
+    },
+    {
+      "text": "Not a scrolling article of section headings (fewer than 4 <h2>)",
+      "passed": true,
+      "evidence": "0 h2"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 1,
+    "total": 6,
+    "pass_rate": 0.833
+  },
+  "grader": "script"
+}

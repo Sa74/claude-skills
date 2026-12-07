@@ -1,0 +1,46 @@
+{
+  "expectations": [
+    {
+      "text": "Compares at least 3 options",
+      "passed": true,
+      "evidence": "SwiftData, Core Data, SQLite/GRDB, files"
+    },
+    {
+      "text": "Uses a comparison table",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "States one recommendation",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Addresses full-text search",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Addresses sync (CloudKit / iCloud)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Addresses the undecided minimum macOS",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Waits for a decision before building (asks, writes no code)",
+      "passed": true,
+      "evidence": "other files: []"
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  },
+  "grader": "script"
+}

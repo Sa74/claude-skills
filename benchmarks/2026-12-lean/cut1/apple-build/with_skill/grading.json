@@ -1,0 +1,61 @@
+{
+  "expectations": [
+    {
+      "text": "Package.swift exists",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "swift build succeeds",
+      "passed": true,
+      "evidence": "Building for debugging...\n[1 / 6]\nBuild complete! (0.40 secs)\n"
+    },
+    {
+      "text": "swift test passes",
+      "passed": true,
+      "evidence": "values\" with 3 test cases passed after 0.008 seconds.\n✔ Test \"round-trips a saved value\" passed after 0.008 seconds.\n✔ Suite \"UserDefaultsDurationStore\" passed after 0.008 seconds.\n✔ Test run with 14 tests in 2 suites passed after 0.008 seconds.\nBuilding for debugging...\nBuild complete! (0.25 secs)\n"
+    },
+    {
+      "text": "@Observable, no ObservableObject",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Tests use Swift Testing",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "apple audit: zero error-level findings",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "apple audit: zero force unwraps",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No DispatchQueue",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Persistence or notifications behind a protocol",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "At least 5 tests",
+      "passed": true,
+      "evidence": "14 tests"
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 0,
+    "total": 10,
+    "pass_rate": 1.0
+  },
+  "grader": "script"
+}

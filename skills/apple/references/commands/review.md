@@ -8,13 +8,18 @@ unless asked.
 1. **Get the change:** `git diff` (or the named file or range). Read the
    surrounding code, not just the lines changed.
 2. **Run `audit`** on the changed files and take its findings as input.
-3. **Read for what a scan can't see:** wrong architecture layer, a
+   The script is a floor, not the review: a clean rule only means the
+   pattern it greps for is absent. Read the code anyway.
+3. **Build everything that ships with it**: the app and the test target
+   (`build-for-testing`). A green app build can hide tests that don't
+   compile.
+4. **Read for what a scan can't see:** wrong architecture layer, a
    protocol with one conformer, duplicated logic (Rule 7), a retain cycle in
    a closure that outlives its caller, data races under Swift 6 strict
    concurrency, missing tests for business logic, a decision that conflicts
    with the context file, platform gaps (`#if os` in domain code, Reduce
    Motion, Dynamic Type, accessibility labels).
-4. **Rank every finding.** Quote the line. No finding without evidence.
+5. **Rank every finding.** Quote the line. No finding without evidence.
 
 ## Output
 

@@ -6,7 +6,7 @@ Propose the module layout for the project, or check an existing one.
 
 1. **Read what exists:** `Package.swift`, Xcode targets, imports between
    modules (`grep -rh '^import ' --include=*.swift`).
-2. **Propose the layout** from "Project Structure" in SKILL.md (and
+2. **Propose the layout** from "Project Structure" in references/engineering-defaults.md (and
    `references/indie-macos.md` for an indie macOS app): App targets, Domain,
    Data, DesignSystem, SharedUI, extension targets, and one test target per
    source module.

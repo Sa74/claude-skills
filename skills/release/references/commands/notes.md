@@ -9,6 +9,7 @@ then stop.
 
 ## Output
 
-The draft notes exactly as they would be published, then one line: the
-range they cover (`<last tag>..HEAD`, <n> merged PRs). Offer `bump` or
-`ship` as the next step.
+The draft notes exactly as they would be published, then two lines: the
+range they cover (`<last tag>..HEAD`, <n> merged PRs), and the version they
+point to (current → next, the bump level and the one reason). Offer `bump`
+or `ship` as the next step.
