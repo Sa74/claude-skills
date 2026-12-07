@@ -1,0 +1,5 @@
+{
+  "eval_name": "apple-build",
+  "prompt": "Build what work/BRIEF.md describes. Put the Swift package in outputs/MenuTimer.",
+  "assertions": []
+}

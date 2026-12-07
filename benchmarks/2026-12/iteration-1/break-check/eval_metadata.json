@@ -1,0 +1,5 @@
+{
+  "eval_name": "break-check",
+  "prompt": "Review work/page.html against work/FACTS.md: is it engaging, and is it accurate?",
+  "assertions": []
+}

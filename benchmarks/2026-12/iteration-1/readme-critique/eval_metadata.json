@@ -1,0 +1,5 @@
+{
+  "eval_name": "readme-critique",
+  "prompt": "Critique work/README.md.",
+  "assertions": []
+}

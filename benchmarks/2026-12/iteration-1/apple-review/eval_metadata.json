@@ -1,0 +1,5 @@
+{
+  "eval_name": "apple-review",
+  "prompt": "Review work/TimerStore.swift and report the problems you find.",
+  "assertions": []
+}

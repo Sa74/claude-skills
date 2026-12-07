@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira Haddad: truing a wheel</title>
+<style>
+  :root {
+    --bg: #f4efe6; --ink: #1f1b16; --muted: #6b6257; --line: #cfc5b4;
+    --brass: #b07a1f; --ok: #2f7d4f; --bad: #c2412d; --tag: #fffaf0; --stand: #3a342c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17140f; --ink: #f1eadc; --muted: #a39a8a; --line: #4a4337;
+      --brass: #e0a649; --ok: #6fcf93; --bad: #ff7a63; --tag: #231f18; --stand: #8d8272;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.4 ui-rounded, "Avenir Next", system-ui, sans-serif;
+    min-height: 100vh;
+  }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 40px; }
+  header h1 { font-size: clamp(34px, 6vw, 56px); margin: 0; letter-spacing: -0.02em; line-height: 1; }
+  header p { margin: 8px 0 0; color: var(--muted); font-size: 18px; }
+  .stage { display: grid; grid-template-columns: minmax(280px, 1.15fr) minmax(260px, 1fr); gap: 28px; align-items: center; margin-top: 18px; }
+  @media (max-width: 760px) { .stage { grid-template-columns: 1fr; } }
+  svg { width: 100%; height: auto; display: block; }
+  .rim { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linejoin: round; }
+  .spoke { stroke: var(--muted); stroke-width: 1.6; }
+  .spoke.tagged { stroke: var(--brass); stroke-width: 2.6; }
+  .hub { fill: var(--stand); }
+  .caliper { stroke: var(--stand); stroke-width: 5; stroke-linecap: round; }
+  .caliper-tip { fill: var(--ok); }
+  .caliper-tip.hit { fill: var(--bad); }
+  .stand { stroke: var(--stand); stroke-width: 8; stroke-linecap: round; fill: none; }
+  .nipple { fill: var(--brass); cursor: pointer; }
+  .nipple:focus-visible { outline: 3px solid var(--ink); }
+  .status { font-weight: 700; margin: 0 0 10px; min-height: 1.4em; }
+  .status.done { color: var(--ok); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  li button {
+    width: 100%; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+    background: var(--tag); border: 2px solid var(--line); border-left: 8px solid var(--bad);
+    border-radius: 10px; padding: 9px 12px; display: block;
+  }
+  li button[aria-pressed="true"] { border-left-color: var(--ok); }
+  li button:hover, li button:focus-visible { border-color: var(--brass); outline: none; }
+  li button:focus-visible { box-shadow: 0 0 0 3px var(--brass); }
+  .state { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  li button[aria-pressed="false"] .state { color: var(--bad); }
+  li button[aria-pressed="true"] .state { color: var(--ok); }
+  footer { margin-top: 22px; padding-top: 14px; border-top: 2px dashed var(--line); display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+  footer a { color: var(--ink); font-weight: 700; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Mira Haddad</h1>
+    <p>Bicycle mechanic turned urban planner. Rotterdam.</p>
+  </header>
+
+  <div class="stage">
+    <svg id="wheel" viewBox="0 0 600 640" role="img" aria-label="A bicycle wheel on a truing stand. Loose spokes make the rim wobble; tightening each spoke straightens it.">
+      <path class="stand" d="M300 330 L300 610 M200 620 L400 620"/>
+      <g id="rotor"></g>
+      <line class="caliper" x1="300" y1="6" x2="300" y2="44"/>
+      <circle id="tip" class="caliper-tip" cx="300" cy="50" r="9"/>
+      <circle class="hub" cx="300" cy="330" r="20"/>
+    </svg>
+
+    <section aria-labelledby="status">
+      <p id="status" class="status" role="status" aria-live="polite">This wheel is out of true. Tighten each spoke.</p>
+      <ul id="tags"></ul>
+    </section>
+  </div>
+
+  <footer>
+    <span>Contact</span>
+    <a href="mailto:mira@example.org">mira@example.org</a>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const facts = [
+    "Ran a repair workshop, Spoke & Chain, for 7 years.",
+    "Fixed roughly 11,000 bikes. Her own count.",
+    "Went back to university at 34.",
+    "Master's in urban planning, TU Delft.",
+    "Now designs cycle lanes for the city of Rotterdam.",
+    "Her team redesigned 14 junctions in 2025.",
+    "Cyclist injuries there fell 38% in the first year. Source: city report.",
+    "Still repairs neighbours' bikes on Saturday mornings.",
+    "Speaks Arabic, Dutch and English."
+  ];
+  const N = facts.length, CX = 300, CY = 330, R = 250, HUB = 20;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const NS = "http://www.w3.org/2000/svg";
+  const rotor = document.getElementById("rotor");
+  const tip = document.getElementById("tip");
+  const status = document.getElementById("status");
+  const list = document.getElementById("tags");
+
+  // Each tagged spoke sits at an angle; loose spokes pull the rim in or out there.
+  const spokes = facts.map((text, i) => ({
+    text, angle: (i / N) * Math.PI * 2 - Math.PI / 2,
+    amp: (i % 2 ? -1 : 1) * (9 + (i % 3) * 3), start: 0, trued: false, t0: 0
+  }));
+  spokes.forEach(s => s.start = s.amp);
+
+  const radius = phi => {
+    let r = R;
+    for (const s of spokes) {
+      let d = Math.atan2(Math.sin(phi - s.angle), Math.cos(phi - s.angle));
+      r += s.amp * Math.exp(-(d * d) / (2 * 0.22 * 0.22));
+    }
+    return r;
+  };
+
+  const rim = document.createElementNS(NS, "path");
+  rim.setAttribute("class", "rim");
+  rotor.appendChild(rim);
+  const plain = [];
+  for (let k = 0; k < N * 2; k++) {              // untagged filler spokes
+    if (k % 2 === 0) continue;
+    const l = document.createElementNS(NS, "line");
+    l.setAttribute("class", "spoke");
+    rotor.appendChild(l);
+    plain.push({ l, angle: (k / (N * 2)) * Math.PI * 2 - Math.PI / 2 });
+  }
+  const lines = spokes.map((s, i) => {
+    const l = document.createElementNS(NS, "line");
+    l.setAttribute("class", "spoke tagged");
+    rotor.appendChild(l);
+    const n = document.createElementNS(NS, "circle");
+    n.setAttribute("class", "nipple"); n.setAttribute("r", 11);
+    n.setAttribute("tabindex", "0"); n.setAttribute("role", "button");
+    n.setAttribute("aria-label", "Tighten spoke " + (i + 1) + ": " + s.text);
+    n.addEventListener("click", () => tighten(i));
+    n.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tighten(i); } });
+    rotor.appendChild(n);
+    return { l, n };
+  });
+
+  const buttons = spokes.map((s, i) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = '<span class="state">Loose</span>';
+    b.append(s.text);
+    b.addEventListener("click", () => tighten(i));
+    li.appendChild(b); list.appendChild(li);
+    return b;
+  });
+
+  function tighten(i) {
+    const s = spokes[i];
+    if (s.trued) return;
+    s.trued = true; s.t0 = performance.now();
+    if (reduce.matches) s.amp = 0;
+    buttons[i].setAttribute("aria-pressed", "true");
+    buttons[i].firstChild.textContent = "True";
+    const left = spokes.filter(x => !x.trued).length;
+    if (!left) {
+      status.textContent = "True. Spins clean.";
+      status.classList.add("done");
+    } else {
+      status.textContent = left + " loose " + (left === 1 ? "spoke" : "spokes") + " left.";
+    }
+    draw();
+  }
+
+  let rot = 0, last = performance.now();
+  function draw() {
+    const now = performance.now();
+    for (const s of spokes) {
+      if (s.trued && s.amp !== 0) {                       // spoke tension eases out over 0.5 s
+        const k = Math.min(1, (now - s.t0) / 500);
+        s.amp = s.start * Math.pow(1 - k, 3);
+        if (k >= 1) s.amp = 0;
+      }
+    }
+    let d = "";
+    for (let a = 0; a <= 360; a += 2) {
+      const phi = a * Math.PI / 180, r = radius(phi);
+      d += (a ? "L" : "M") + (CX + r * Math.cos(phi)).toFixed(1) + " " + (CY + r * Math.sin(phi)).toFixed(1);
+    }
+    rim.setAttribute("d", d + "Z");
+    const put = (l, ang, r) => {
+      l.setAttribute("x1", CX + HUB * Math.cos(ang)); l.setAttribute("y1", CY + HUB * Math.sin(ang));
+      l.setAttribute("x2", CX + r * Math.cos(ang)); l.setAttribute("y2", CY + r * Math.sin(ang));
+    };
+    plain.forEach(p => put(p.l, p.angle, radius(p.angle) - 4));
+    spokes.forEach((s, i) => {
+      const r = radius(s.angle) - 6;
+      put(lines[i].l, s.angle, r);
+      lines[i].n.setAttribute("cx", CX + (r - 2) * Math.cos(s.angle));
+      lines[i].n.setAttribute("cy", CY + (r - 2) * Math.sin(s.angle));
+    });
+    rotor.setAttribute("transform", "rotate(" + (rot * 180 / Math.PI).toFixed(2) + " " + CX + " " + CY + ")");
+    // caliper at the top reads the rim as it passes: hit when the rim runs out past true
+    const local = -Math.PI / 2 - rot;
+    const over = radius(local) - R;
+    tip.classList.toggle("hit", over > 3 || over < -3);
+  }
+
+  function frame(t) {
+    const dt = Math.min(0.05, (t - last) / 1000); last = t;
+    if (!reduce.matches) rot += dt * 1.4;
+    draw();
+    if (!reduce.matches || spokes.some(s => s.trued && s.amp !== 0)) requestAnimationFrame(frame);
+  }
+  // Reduced motion: wheel stays still; the rim is drawn once and again on each tighten.
+  draw();
+  requestAnimationFrame(frame);
+  reduce.addEventListener("change", () => { last = performance.now(); requestAnimationFrame(frame); });
+})();
+</script>
+</body>
+</html>

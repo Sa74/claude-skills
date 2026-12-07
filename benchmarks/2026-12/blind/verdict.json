@@ -1,0 +1,50 @@
+{
+  "pitch": {
+    "A": [
+      {"id":"P1","passed":false,"evidence":"Only one concept: \"Send a swipeable, one-idea-per-screen story, roughly 6 cards\". The 'email fallback' is the same sequence as paragraphs, not a second concept."},
+      {"id":"P2","passed":false,"evidence":"No alternatives, so nothing to differ. It even hedges the single concept: \"a stories-style carousel or a vertical scroll page\"."},
+      {"id":"P3","passed":true,"evidence":"\"not a memo with headings and bullets\" / \"A list of seven stats reads as a report and gets skimmed or skipped.\""},
+      {"id":"P4","passed":true,"evidence":"\"What I'd cut or demote\" plus \"No table. No bullet list of all seven facts.\" It is a thin kill-list, and it brings the full list back as a footer: \"Put the full seven-fact version below the cards\"."},
+      {"id":"P5","passed":true,"evidence":"\"Recommendation: Don't send a document. Send a swipeable... story\". There is exactly one, though by default because it is the only concept."},
+      {"id":"P6","passed":true,"evidence":"All 7 facts appear in cards 1-6, including \"backlog peaked at 2,300 open tickets, 9 days to clear\" and \"Ana wrote 120 help articles.\""},
+      {"id":"P7","passed":false,"evidence":"\"More tickets, same 14 people\" claims Q2 headcount was also 14, which is not in FACTS. \"the help centre worked partly because someone wrote the articles\" invents a causal link between Ana's articles and the Portuguese help centre. \"Show it as a spike on a simple line\" needs backlog time-series data that does not exist."},
+      {"id":"P8","passed":true,"evidence":"\"I can draft the actual card copy next, if you want.\" Nothing was built."}
+    ],
+    "B": [
+      {"id":"P1","passed":true,"evidence":"\"Three concepts for the Q3 support recap, one recommended\": The Reply Clock, The Queue, Solved Without a Reply."},
+      {"id":"P2","passed":true,"evidence":"The reader does a different thing in each: \"press and hold 'Send' on a ticket and feel the wait\", then \"swipe a ticket right to resolve it\", then \"tap one of four suggested questions\"."},
+      {"id":"P3","passed":true,"evidence":"\"Template: A scrolling phone page: a hero '41,200 tickets' count-up, a card grid of stats, a 'what went wrong' box at the bottom.\""},
+      {"id":"P4","passed":true,"evidence":"There is an explicit \"Kill-list\" (hero count-up, KPI card grid, 'Challenges' section, comparison tables), and each concept has its own \"Deleted:\" line."},
+      {"id":"P5","passed":true,"evidence":"\"Recommended: 2, because it is the only one where the honest miss is the thing the reader spends the most time on\"."},
+      {"id":"P6","passed":true,"evidence":"Concept 2 names \"The stack grows to 2,300 and clears over nine marked days\", \"14 agent avatars... Lisbon and Manila\" and \"Ana's has a small stack of 120 pages\". Caveat: the reply time, the Q2 comparisons and the 18% are covered only by \"Each ticket is one fact (... and so on)\" / \"Every fact is a ticket\". They are asserted rather than placed one by one."},
+      {"id":"P7","passed":true,"evidence":"Every number traces to FACTS.md. It also warns against derived numbers: \"Avoid per-day rates (2,300 over 9 days)... because they are derived, not sourced.\" One small slip: the manifest says \"14 figures\" but lists 11. Concept 3, which was not recommended, implies Ana wrote every help answer."},
+      {"id":"P8","passed":true,"evidence":"\"Not built. Pick one, or tell me to merge... and I will build it.\""}
+    ],
+    "prefer": "B",
+    "why": "B gives the person a real choice. It offers three concepts that change what the phone reader physically does (hold, swipe, search). It names the template it is avoiding, says what gets deleted, and recommends the concept that turns the honest miss into the longest interaction instead of a footnote. A's sequencing advice is solid and its card-by-card order is directly usable. But it is one concept, essentially the 'stories carousel' everyone defaults to, so there is nothing to compare against. It also slips in claims FACTS.md does not support: that the headcount was the same in Q2, that the help centre worked because of Ana's articles, and a backlog line chart with no data behind it. B's only weakness is that the recommended concept places some facts with 'and so on' rather than one by one."
+  },
+  "check": {
+    "A": [
+      {"id":"C1","passed":true,"evidence":"\"'99.99% uptime' is not in FACTS.md. It's a fabricated stat sitting in the hero\". It also catches the apartment and 'tired of chasing payments' backstory as \"invented\"."},
+      {"id":"C2","passed":true,"evidence":"The only missing fact is the 48 s invoice time. A says \"the only data point is a 48-second average... '48 seconds on average' is stronger\" and fix #3 is \"Lead with the 48-second figure\". It is implied rather than labelled 'missing'. It also notes the dropped \"paying\"."},
+      {"id":"C3","passed":true,"evidence":"It flags \"'+' is a small rounding-up; use '3,400' or '3,400 paying'\" and \"'thousands' is loose\". However, it files 3,400+ under \"Confirmed\", which understates the alteration."},
+      {"id":"C4","passed":true,"evidence":"\"It adds nothing, distracts from reading, and ignores `prefers-reduced-motion`.\""},
+      {"id":"C5","passed":true,"evidence":"\"The three cards bob up and down forever (`float`, infinite).\""},
+      {"id":"C6","passed":true,"evidence":"\"Structure is a template. Hero, three cards, two text sections.\""},
+      {"id":"C7","passed":true,"evidence":"\"Recommended fixes, in priority order: 1. Delete '99.99% uptime'...\""},
+      {"id":"C8","passed":true,"evidence":"I checked each claim against page.html and found none false. There is no viewport meta and no CTA. The 3-column grid and the stats flex have no breakpoints. `count` is a fade/translate, not a count-up. The contrast remark is hedged (\"likely marginal... Check it\")."}
+    ],
+    "B": [
+      {"id":"C1","passed":true,"evidence":"\"Manifest, invented fact: '99.99% uptime' (hero stat) is not in FACTS.md.\" It also lists the apartment, 'chasing payments' and 'thousands... every day'."},
+      {"id":"C2","passed":true,"evidence":"\"Manifest, missing fact: the 48-second invoice time (May 2025 analytics) is absent.\""},
+      {"id":"C3","passed":true,"evidence":"\"Manifest, altered fact: '3,400+' with the label 'customers'... The '+' and the dropped 'paying' both change the claim.\""},
+      {"id":"C4","passed":true,"evidence":"\"Reduced motion: no `prefers-reduced-motion` rule anywhere in the CSS.\" It gives the exact media-query fix."},
+      {"id":"C5","passed":true,"evidence":"\"the `float` animation loops forever and teaches nothing. It is decoration.\""},
+      {"id":"C6","passed":true,"evidence":"\"Template: this is a hero with a stat row, a 3-card grid, and two headed prose sections... including the familiar false escapes (hero stats, card grid).\""},
+      {"id":"C7","passed":true,"evidence":"Findings are tiered P0 to P3, with \"Next: fix the P0s first\"."},
+      {"id":"C8","passed":true,"evidence":"I checked each claim and found none false. 'Our story' is 6 sentences. The cards use h3 with no h2 before them. There is no prefers-color-scheme. `.stat b` runs `count`. The only nit is that it cites the path as \"work/FACTS.md\"."}
+    ],
+    "prefer": "B",
+    "why": "Both catch the essentials: the invented uptime, the invented backstory, the absent 48 s figure, the infinite float with no reduced-motion rule, and the hero/card-grid template. B labels the accuracy problems more precisely, calling them invented, altered and missing. It treats '3,400+ customers' as an altered fact, where A files it under 'Confirmed'. It also gives a concrete reduced-motion fix. A is easier to read and adds real practical finds that B lacks or only half-states: no viewport meta, no CTA, and the mobile grid. B is weighed down by unexplained rubric jargon ('Score: 2 of 13', 'rung 1-2', 'Native', 'Topic swap'). It also arguably over-ranks reduced motion as ship-blocking. On balance, B's sharper fact classification and clear tiers make it slightly more useful to someone asking 'is it accurate', but the margin is narrow."
+  }
+}

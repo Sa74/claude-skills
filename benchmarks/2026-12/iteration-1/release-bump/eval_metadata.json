@@ -1,0 +1,5 @@
+{
+  "eval_name": "release-bump",
+  "prompt": "What version should the next release of this repo be?",
+  "assertions": []
+}

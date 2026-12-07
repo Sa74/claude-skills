@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img">
+  <title>First run on a real Downloads folder</title>
+  <style>
+    .bg { fill: #0f172a; }
+    .label { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; fill: #94a3b8; }
+    .num { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 30px; font-weight: 700; fill: #f8fafc; }
+    .cap { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; fill: #64748b; }
+    .track { fill: #1e293b; }
+    .all { fill: #475569; }
+    .moved { fill: #34d399; }
+    .bar { transform-box: fill-box; transform-origin: left center; animation: grow 1.6s cubic-bezier(.2,.7,.2,1) both; }
+    .bar2 { animation-delay: .5s; }
+    .fade { animation: fade .8s ease-out 1.4s both; }
+    .stamp { animation: fade .6s ease-out 2.1s both; }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .bar, .bar2, .fade, .stamp { animation: none; }
+    }
+  </style>
+  <rect class="bg" x="0" y="0" width="800" height="220" rx="14"/>
+  <text class="cap" x="40" y="36">FIRST RUN ON THE AUTHOR'S DOWNLOADS FOLDER</text>
+
+  <text class="label" x="40" y="76">Files in the folder</text>
+  <rect class="track" x="40" y="86" width="560" height="22" rx="11"/>
+  <rect class="all bar" x="40" y="86" width="560" height="22" rx="11"/>
+  <text class="num" x="620" y="108">1,214</text>
+
+  <text class="label" x="40" y="148">Moved into archive/YYYY-MM</text>
+  <rect class="track" x="40" y="158" width="560" height="22" rx="11"/>
+  <rect class="moved bar bar2" x="40" y="158" width="476" height="22" rx="11"/>
+  <text class="num fade" x="620" y="180">1,031</text>
+
+  <text class="label stamp" x="640" y="36" text-anchor="end">finished in</text>
+  <text class="num stamp" x="760" y="36" text-anchor="end" style="font-size:22px; fill:#34d399">0.8 s</text>
+</svg>

@@ -1,0 +1,5 @@
+{
+  "eval_name": "readme-audit",
+  "prompt": "Check work/README.md for problems and list them.",
+  "assertions": []
+}

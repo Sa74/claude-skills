@@ -1,0 +1,66 @@
+{
+  "expectations": [
+    {
+      "text": "README.md written",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "readme audit: zero error-level findings",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "At least one SVG created and referenced",
+      "passed": true,
+      "evidence": "['first-run.svg']"
+    },
+    {
+      "text": "Install command from the author's notes (pipx install tidyup)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Current version 0.4.2",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Documents --days, --dry-run and --keep",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Uses the author's measured run (1,214 / 1,031 / 0.8 s)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Invents no numbers",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Does not claim Windows support",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Features are not a plain bullet list",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No number repeated",
+      "passed": true,
+      "evidence": "[]"
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "total": 11,
+    "pass_rate": 1.0
+  },
+  "grader": "script"
+}

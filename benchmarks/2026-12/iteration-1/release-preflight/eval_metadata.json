@@ -1,0 +1,5 @@
+{
+  "eval_name": "release-preflight",
+  "prompt": "Is this repo ready to release? Check it, but don't change anything.",
+  "assertions": []
+}

@@ -1,0 +1,56 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Start timer": {
+      "comment": "Button"
+    },
+    "Pause": {
+      "comment": "Button"
+    },
+    "Sample rate: %@ Hz": {
+      "comment": "Label in settings; %@ is a number"
+    },
+    "%lld minutes left": {
+      "comment": "Menu bar title",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld minute left"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld minutes left"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Allow notifications so we can tell you when time is up.": {
+      "comment": "Permission explanation"
+    },
+    "Make sure your microphone is connected.": {
+      "comment": "Error help text"
+    },
+    "Close": {
+      "comment": "Button"
+    },
+    "Couldn't save “%@”.": {
+      "comment": "Error; %@ is a file name"
+    },
+    "Buffer size": {
+      "comment": "Settings label"
+    },
+    "Volume: %lld%%": {
+      "comment": "Accessibility value"
+    }
+  },
+  "version": "1.0"
+}

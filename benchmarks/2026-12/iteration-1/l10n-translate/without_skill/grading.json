@@ -1,0 +1,61 @@
+{
+  "expectations": [
+    {
+      "text": "Every key translated into ta, de-CH and es",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Format specifiers preserved (audit)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "No Latin words in Tamil (audit)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "No other scripts in Tamil (audit)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "No transliterated units in Tamil (audit)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "No ß in Swiss German (audit)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Plural categories complete, incl. es many (audit)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Castilian addresses the user as usted",
+      "passed": false,
+      "evidence": "['Asegúrate']"
+    },
+    {
+      "text": "Hz kept as a Latin symbol in Tamil",
+      "passed": true,
+      "evidence": "மாதிரி விகிதம்: %@ Hz"
+    },
+    {
+      "text": "Tamil 'microphone' is not a transliteration",
+      "passed": true,
+      "evidence": "உங்கள் ஒலிவாங்கி இணைக்கப்பட்டுள்ளதா என்பதை உறுதிசெய்யுங்கள்."
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 1,
+    "total": 10,
+    "pass_rate": 0.9
+  },
+  "grader": "script"
+}

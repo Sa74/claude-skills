@@ -5,8 +5,13 @@ people who built it.
 
 ## Structure
 
-- Group bullets under `### New`, `### Fixed` and `### Improved`. Leave a group
-  out when it has nothing.
+- Group bullets under `### Changed`, `### New`, `### Fixed` and `### Improved`,
+  in that order. Leave a group out when it has nothing.
+- `### Changed` holds anything a user must know or act on: a change marked
+  breaking (`feat!:`, `fix!:` or a `BREAKING CHANGE:` footer), a moved or
+  removed setting, file or feature, a dropped OS version. Never file these
+  under Improved, even when a migration is automatic: say what moved and what
+  the user has to do, or that they don't have to do anything.
 - Use `###` only. A second `##` inside a block ends it for any tool that
   extracts a version's notes by heading.
 - The block is headed `## <tag>` when it is written to the file. Draft the

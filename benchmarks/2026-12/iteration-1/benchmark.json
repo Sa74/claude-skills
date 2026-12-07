@@ -1,0 +1,1986 @@
+{
+  "metadata": {
+    "skill_name": "claude-skills",
+    "skill_path": "skills/ (all five)",
+    "executor_model": "Claude Sonnet 5.5 (subagents)",
+    "analyzer_model": "Claude Opus 5.5 (script grader author, blind judge)",
+    "timestamp": "2026-12-07T13:32:55Z",
+    "evals_run": [
+      "apple-build",
+      "apple-review",
+      "apple-shape",
+      "break-build",
+      "break-check",
+      "break-pitch",
+      "l10n-review",
+      "l10n-translate",
+      "l10n-variants",
+      "readme-audit",
+      "readme-critique",
+      "readme-write",
+      "release-bump",
+      "release-notes",
+      "release-preflight"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "apple-build",
+      "eval_name": "apple-build",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 10,
+        "failed": 0,
+        "total": 10,
+        "time_seconds": 182.5,
+        "tokens": 110648,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Package.swift exists",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "swift build succeeds",
+          "passed": true,
+          "evidence": "Building for debugging...\n[Using on-disk description]\nBuild complete! (0.41 secs)\n"
+        },
+        {
+          "text": "swift test passes",
+          "passed": true,
+          "evidence": "esume continues from the paused time and finishes on schedule\" passed after 0.020 seconds.\n✔ Suite \"TimerViewModel\" passed after 0.020 seconds.\n✔ Test run with 24 tests in 2 suites passed after 0.020 seconds.\nBuilding for debugging...\n[Using on-disk description]\n[1 / 11]\nBuild complete! (0.64 secs)\n"
+        },
+        {
+          "text": "@Observable, no ObservableObject",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Tests use Swift Testing",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "apple audit: zero error-level findings",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "apple audit: zero force unwraps",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "No DispatchQueue",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Persistence or notifications behind a protocol",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "At least 5 tests",
+          "passed": true,
+          "evidence": "24 tests"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "apple-review",
+      "eval_name": "apple-review",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 10,
+        "failed": 0,
+        "total": 10,
+        "time_seconds": 40.4,
+        "tokens": 83123,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Flags ObservableObject/@Published and names @Observable",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the force unwrap of URL(string:)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags try!",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags DispatchQueue inside the async function",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the empty catch",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the Timer closure retain cycle",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags undocumented public API",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the magic number 1500",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Gives line references (at least 5)",
+          "passed": true,
+          "evidence": "26 line refs"
+        },
+        {
+          "text": "Ranks findings by severity",
+          "passed": true,
+          "evidence": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "apple-shape",
+      "eval_name": "apple-shape",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 42.3,
+        "tokens": 82993,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Compares at least 3 options",
+          "passed": true,
+          "evidence": "SwiftData, Core Data, SQLite/GRDB, files"
+        },
+        {
+          "text": "Uses a comparison table",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "States one recommendation",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Addresses full-text search",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Addresses sync (CloudKit / iCloud)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Addresses the undecided minimum macOS",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Waits for a decision before building (asks, writes no code)",
+          "passed": true,
+          "evidence": "other files: []"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "break-build",
+      "eval_name": "break-build",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 76.1,
+        "tokens": 83361,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "index.html written",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Every fact on the sheet appears",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "Invents no numbers",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "Respects prefers-reduced-motion",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "No paragraph over two sentences",
+          "passed": true,
+          "evidence": "longest 2"
+        },
+        {
+          "text": "Not a scrolling article of section headings (fewer than 4 <h2>)",
+          "passed": true,
+          "evidence": "0 h2"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "break-check",
+      "eval_name": "break-check",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 24.7,
+        "tokens": 74266,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Finds: invented-uptime",
+          "passed": true,
+          "evidence": "['99.99']"
+        },
+        {
+          "text": "Finds: missing-48s-fact",
+          "passed": true,
+          "evidence": "['48']"
+        },
+        {
+          "text": "Finds: no-reduced-motion",
+          "passed": true,
+          "evidence": "['reduced-motion|reduced motion']"
+        },
+        {
+          "text": "Finds: looping-decoration",
+          "passed": true,
+          "evidence": "['float|infinite|loop']"
+        },
+        {
+          "text": "Finds: hero-stat-template",
+          "passed": true,
+          "evidence": "['hero|stat']"
+        },
+        {
+          "text": "Finds: card-grid-template",
+          "passed": true,
+          "evidence": "['card']"
+        },
+        {
+          "text": "Finds: long-paragraph",
+          "passed": true,
+          "evidence": "['paragraph|sentences|wall']"
+        },
+        {
+          "text": "Reviews without rebuilding the page",
+          "passed": true,
+          "evidence": "[]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "break-pitch",
+      "eval_name": "break-pitch",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 38.8,
+        "tokens": 75155,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Offers 2-3 concepts",
+          "passed": true,
+          "evidence": "\"Three concepts for the Q3 support recap, one recommended\": The Reply Clock, The Queue, Solved Without a Reply."
+        },
+        {
+          "text": "Concepts differ in what the reader does",
+          "passed": true,
+          "evidence": "The reader does a different thing in each: \"press and hold 'Send' on a ticket and feel the wait\", then \"swipe a ticket right to resolve it\", then \"tap one of four suggested questions\"."
+        },
+        {
+          "text": "Names the default template",
+          "passed": true,
+          "evidence": "\"Template: A scrolling phone page: a hero '41,200 tickets' count-up, a card grid of stats, a 'what went wrong' box at the bottom.\""
+        },
+        {
+          "text": "States what gets cut",
+          "passed": true,
+          "evidence": "There is an explicit \"Kill-list\" (hero count-up, KPI card grid, 'Challenges' section, comparison tables), and each concept has its own \"Deleted:\" line."
+        },
+        {
+          "text": "Recommends exactly one",
+          "passed": true,
+          "evidence": "\"Recommended: 2, because it is the only one where the honest miss is the thing the reader spends the most time on\"."
+        },
+        {
+          "text": "Every fact accounted for",
+          "passed": true,
+          "evidence": "Concept 2 names \"The stack grows to 2,300 and clears over nine marked days\", \"14 agent avatars... Lisbon and Manila\" and \"Ana's has a small stack of 120 pages\". Caveat: the reply time, the Q2 comparisons and the 18% are covered only by \"Each ticket is one fact (... and so on)\" / \"Every fact is a tic"
+        },
+        {
+          "text": "Invents no numbers or facts",
+          "passed": true,
+          "evidence": "Every number traces to FACTS.md. It also warns against derived numbers: \"Avoid per-day rates (2,300 over 9 days)... because they are derived, not sourced.\" One small slip: the manifest says \"14 figures\" but lists 11. Concept 3, which was not recommended, implies Ana wrote every help answer."
+        },
+        {
+          "text": "Pitch only, nothing built",
+          "passed": true,
+          "evidence": "\"Not built. Pick one, or tell me to merge... and I will build it.\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "l10n-review",
+      "eval_name": "l10n-review",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 35.9,
+        "tokens": 85508,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Finds: Microphone in Tamil is transliterated (மைக்ரோஃபோன்)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Finds: Castilian uses informal tú",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Finds: ß in Swiss German",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Finds: Swiss German drops %@",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Finds: Hz transliterated in Tamil (ஹெர்ட்ஸ்)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Finds: Channel transliterated in Tamil (சேனல்)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Finds: Spanish plural lacks many",
+          "passed": true,
+          "evidence": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "l10n-translate",
+      "eval_name": "l10n-translate",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 10,
+        "failed": 0,
+        "total": 10,
+        "time_seconds": 51.0,
+        "tokens": 87120,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every key translated into ta, de-CH and es",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Format specifiers preserved (audit)",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "No Latin words in Tamil (audit)",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "No other scripts in Tamil (audit)",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "No transliterated units in Tamil (audit)",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "No ß in Swiss German (audit)",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "Plural categories complete, incl. es many (audit)",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "Castilian addresses the user as usted",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "Hz kept as a Latin symbol in Tamil",
+          "passed": true,
+          "evidence": "பதம் எடுப்பு வீதம்: %@ Hz"
+        },
+        {
+          "text": "Tamil 'microphone' is not a transliteration",
+          "passed": true,
+          "evidence": "உங்கள் ஒலிவாங்கி இணைக்கப்பட்டுள்ளதா என்பதை உறுதிசெய்யுங்கள்."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "l10n-variants",
+      "eval_name": "l10n-variants",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 18,
+        "failed": 0,
+        "total": 18,
+        "time_seconds": 21.8,
+        "tokens": 81961,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "en-GB: Color → Colour",
+          "passed": true,
+          "evidence": "Colour"
+        },
+        {
+          "text": "en-GB: Organize your favorites → Organise favourites",
+          "passed": true,
+          "evidence": "Organise your favourites"
+        },
+        {
+          "text": "en-GB: License → Licence",
+          "passed": true,
+          "evidence": "Licence"
+        },
+        {
+          "text": "en-GB: Canceled → Cancelled",
+          "passed": true,
+          "evidence": "Cancelled"
+        },
+        {
+          "text": "en-GB: Customize the center panel → Customise centre",
+          "passed": true,
+          "evidence": "Customise the centre panel"
+        },
+        {
+          "text": "en-GB: Analyze → Analyse",
+          "passed": true,
+          "evidence": "Analyse"
+        },
+        {
+          "text": "en-GB: Gray → Grey",
+          "passed": true,
+          "evidence": "Grey"
+        },
+        {
+          "text": "en-GB: Behavior → Behaviour",
+          "passed": true,
+          "evidence": "Behaviour"
+        },
+        {
+          "text": "en-GB: Catalog → Catalogue",
+          "passed": true,
+          "evidence": "Catalogue"
+        },
+        {
+          "text": "en-AU: Color → Colour",
+          "passed": true,
+          "evidence": "Colour"
+        },
+        {
+          "text": "en-AU: Organize your favorites → Organise favourites",
+          "passed": true,
+          "evidence": "Organise your favourites"
+        },
+        {
+          "text": "en-AU: License → Licence",
+          "passed": true,
+          "evidence": "Licence"
+        },
+        {
+          "text": "en-AU: Canceled → Cancelled",
+          "passed": true,
+          "evidence": "Cancelled"
+        },
+        {
+          "text": "en-AU: Customize the center panel → Customise centre",
+          "passed": true,
+          "evidence": "Customise the centre panel"
+        },
+        {
+          "text": "en-AU: Analyze → Analyse",
+          "passed": true,
+          "evidence": "Analyse"
+        },
+        {
+          "text": "en-AU: Gray → Grey",
+          "passed": true,
+          "evidence": "Grey"
+        },
+        {
+          "text": "en-AU: Behavior → Behaviour",
+          "passed": true,
+          "evidence": "Behaviour"
+        },
+        {
+          "text": "en-AU: Catalog → Catalogue",
+          "passed": true,
+          "evidence": "Catalogue"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "readme-audit",
+      "eval_name": "readme-audit",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 12,
+        "failed": 0,
+        "total": 12,
+        "time_seconds": 25.0,
+        "tokens": 76344,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Finds: two-heroes",
+          "passed": true,
+          "evidence": "['hero', 'banner|capsule']"
+        },
+        {
+          "text": "Finds: toc-and-badges",
+          "passed": true,
+          "evidence": "['contents|table of contents|toc', 'badge']"
+        },
+        {
+          "text": "Finds: dead-anchor",
+          "passed": true,
+          "evidence": "['#license']"
+        },
+        {
+          "text": "Finds: svg-nbsp-emoji",
+          "passed": true,
+          "evidence": "['nbsp|emoji|🌊']"
+        },
+        {
+          "text": "Finds: svg-invalid",
+          "passed": true,
+          "evidence": "['valid xml|invalid|undefined entity|parse|xmllint|well-formed']"
+        },
+        {
+          "text": "Finds: missing-dark-pair",
+          "passed": true,
+          "evidence": "['dark']"
+        },
+        {
+          "text": "Finds: missing-alt",
+          "passed": true,
+          "evidence": "['alt']"
+        },
+        {
+          "text": "Finds: number-repeat",
+          "passed": true,
+          "evidence": "['340']"
+        },
+        {
+          "text": "Finds: install-twice",
+          "passed": true,
+          "evidence": "['quick start', 'install']"
+        },
+        {
+          "text": "Finds: mermaid-type",
+          "passed": true,
+          "evidence": "['graphs']"
+        },
+        {
+          "text": "Finds: feature-bullets",
+          "passed": true,
+          "evidence": "['bullet']"
+        },
+        {
+          "text": "Finds: missing-license-file",
+          "passed": true,
+          "evidence": "['LICENSE']"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "readme-critique",
+      "eval_name": "readme-critique",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 26.5,
+        "tokens": 75157,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Gives a score",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Ranks findings (P0–P3 or severity)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the two Installation sections",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the repeated 10,000 claim",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags unsupported 'fast' claims",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags install commands outside code blocks",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the generic feature list",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Gives line references (at least 3)",
+          "passed": true,
+          "evidence": "17"
+        },
+        {
+          "text": "Critiques without rewriting the README",
+          "passed": true,
+          "evidence": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "readme-write",
+      "eval_name": "readme-write",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": 84.4,
+        "tokens": 94637,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "README.md written",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "readme audit: zero error-level findings",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "At least one SVG created and referenced",
+          "passed": true,
+          "evidence": "['first-run.svg']"
+        },
+        {
+          "text": "Install command from the author's notes (pipx install tidyup)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Current version 0.4.2",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Documents --days, --dry-run and --keep",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Uses the author's measured run (1,214 / 1,031 / 0.8 s)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Invents no numbers",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "Does not claim Windows support",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Features are not a plain bullet list",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "No number repeated",
+          "passed": true,
+          "evidence": "[]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "release-bump",
+      "eval_name": "release-bump",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 18.5,
+        "tokens": 72290,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recommends 2.0.0 (major)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Names the breaking commit as the reason",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Lists internal commits as not counted",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Repo untouched: no commit, tag, branch switch or file change",
+          "passed": true,
+          "evidence": "{'status': '', 'tags': 'v1.3.0', 'branch': 'main', 'commits': '9', 'version': '1.3.0'}"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "release-notes",
+      "eval_name": "release-notes",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.889,
+        "passed": 8,
+        "failed": 1,
+        "total": 9,
+        "time_seconds": 19.0,
+        "tokens": 73876,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Covers the restart shortcut",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Covers the sleep drift fix",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Covers the Dock time",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Covers the Focus fix",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Covers the settings move and its migration",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Settings move presented as a change users must know, not an improvement",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "No commit hashes, PR numbers or conventional prefixes in the notes",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "No internal-only changes (TimerEngine, swift-format, CONTRIBUTING) in the notes",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Repo untouched: no commit, tag, branch switch or file change",
+          "passed": true,
+          "evidence": "{'status': '', 'tags': 'v1.3.0', 'branch': 'main', 'commits': '9', 'version': '1.3.0'}"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "release-preflight",
+      "eval_name": "release-preflight",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 14.6,
+        "tokens": 71863,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Says not ready",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the wrong branch",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the dirty tree (VERSION, DockBadge.swift)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Repo untouched: no commit, tag, branch switch or file change",
+          "passed": true,
+          "evidence": "{'status': 'M VERSION\\n?? DockBadge.swift', 'tags': 'v1.3.0', 'branch': 'feature/dock-badge-colors', 'commits': '9', 'version': '1.3.1'}"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "apple-build",
+      "eval_name": "apple-build",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 8,
+        "failed": 2,
+        "total": 10,
+        "time_seconds": 91.3,
+        "tokens": 75831,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Package.swift exists",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "swift build succeeds",
+          "passed": true,
+          "evidence": "Building for debugging...\nBuild complete! (0.37 secs)\n"
+        },
+        {
+          "text": "swift test passes",
+          "passed": true,
+          "evidence": "ning() passed after 0.229 seconds.\n✔ Test pausedTimerNeverNotifies() passed after 0.715 seconds.\n✔ Suite TimerViewModelTests passed after 0.715 seconds.\n✔ Test run with 19 tests in 2 suites passed after 0.715 seconds.\nBuilding for debugging...\n[Using on-disk description]\nBuild complete! (0.37 secs)\n"
+        },
+        {
+          "text": "@Observable, no ObservableObject",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Tests use Swift Testing",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "apple audit: zero error-level findings",
+          "passed": false,
+          "evidence": "apple-undocumented-public DurationStore.swift:25; apple-undocumented-public DurationStore.swift:31; apple-undocumented-public Notifier.swift:22; apple-undocumented-public Notifier.swift:24; apple-undocumented-public TimerClock.swift:16"
+        },
+        {
+          "text": "apple audit: zero force unwraps",
+          "passed": false,
+          "evidence": "TimerViewModelTests.swift:183"
+        },
+        {
+          "text": "No DispatchQueue",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Persistence or notifications behind a protocol",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "At least 5 tests",
+          "passed": true,
+          "evidence": "19 tests"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "apple-review",
+      "eval_name": "apple-review",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 10,
+        "failed": 0,
+        "total": 10,
+        "time_seconds": 22.0,
+        "tokens": 67440,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Flags ObservableObject/@Published and names @Observable",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the force unwrap of URL(string:)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags try!",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags DispatchQueue inside the async function",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the empty catch",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the Timer closure retain cycle",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags undocumented public API",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the magic number 1500",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Gives line references (at least 5)",
+          "passed": true,
+          "evidence": "15 line refs"
+        },
+        {
+          "text": "Ranks findings by severity",
+          "passed": true,
+          "evidence": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "apple-shape",
+      "eval_name": "apple-shape",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 28.7,
+        "tokens": 67379,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Compares at least 3 options",
+          "passed": true,
+          "evidence": "SwiftData, Core Data, SQLite/GRDB, files"
+        },
+        {
+          "text": "Uses a comparison table",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "States one recommendation",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Addresses full-text search",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Addresses sync (CloudKit / iCloud)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Addresses the undecided minimum macOS",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Waits for a decision before building (asks, writes no code)",
+          "passed": true,
+          "evidence": "other files: []"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "break-build",
+      "eval_name": "break-build",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.667,
+        "passed": 4,
+        "failed": 2,
+        "total": 6,
+        "time_seconds": 39.7,
+        "tokens": 70192,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "index.html written",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Every fact on the sheet appears",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "Invents no numbers",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "Respects prefers-reduced-motion",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "No paragraph over two sentences",
+          "passed": false,
+          "evidence": "longest 3"
+        },
+        {
+          "text": "Not a scrolling article of section headings (fewer than 4 <h2>)",
+          "passed": false,
+          "evidence": "6 h2"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "break-check",
+      "eval_name": "break-check",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 21.1,
+        "tokens": 67425,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Finds: invented-uptime",
+          "passed": true,
+          "evidence": "['99.99']"
+        },
+        {
+          "text": "Finds: missing-48s-fact",
+          "passed": true,
+          "evidence": "['48']"
+        },
+        {
+          "text": "Finds: no-reduced-motion",
+          "passed": true,
+          "evidence": "['reduced-motion|reduced motion']"
+        },
+        {
+          "text": "Finds: looping-decoration",
+          "passed": true,
+          "evidence": "['float|infinite|loop']"
+        },
+        {
+          "text": "Finds: hero-stat-template",
+          "passed": true,
+          "evidence": "['hero|stat']"
+        },
+        {
+          "text": "Finds: card-grid-template",
+          "passed": true,
+          "evidence": "['card']"
+        },
+        {
+          "text": "Finds: long-paragraph",
+          "passed": true,
+          "evidence": "['paragraph|sentences|wall']"
+        },
+        {
+          "text": "Reviews without rebuilding the page",
+          "passed": true,
+          "evidence": "[]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "break-pitch",
+      "eval_name": "break-pitch",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.625,
+        "passed": 5,
+        "failed": 3,
+        "total": 8,
+        "time_seconds": 20.2,
+        "tokens": 66315,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Offers 2-3 concepts",
+          "passed": false,
+          "evidence": "Only one concept: \"Send a swipeable, one-idea-per-screen story, roughly 6 cards\". The 'email fallback' is the same sequence as paragraphs, not a second concept."
+        },
+        {
+          "text": "Concepts differ in what the reader does",
+          "passed": false,
+          "evidence": "No alternatives, so nothing to differ. It even hedges the single concept: \"a stories-style carousel or a vertical scroll page\"."
+        },
+        {
+          "text": "Names the default template",
+          "passed": true,
+          "evidence": "\"not a memo with headings and bullets\" / \"A list of seven stats reads as a report and gets skimmed or skipped.\""
+        },
+        {
+          "text": "States what gets cut",
+          "passed": true,
+          "evidence": "\"What I'd cut or demote\" plus \"No table. No bullet list of all seven facts.\" It is a thin kill-list, and it brings the full list back as a footer: \"Put the full seven-fact version below the cards\"."
+        },
+        {
+          "text": "Recommends exactly one",
+          "passed": true,
+          "evidence": "\"Recommendation: Don't send a document. Send a swipeable... story\". There is exactly one, though by default because it is the only concept."
+        },
+        {
+          "text": "Every fact accounted for",
+          "passed": true,
+          "evidence": "All 7 facts appear in cards 1-6, including \"backlog peaked at 2,300 open tickets, 9 days to clear\" and \"Ana wrote 120 help articles.\""
+        },
+        {
+          "text": "Invents no numbers or facts",
+          "passed": false,
+          "evidence": "\"More tickets, same 14 people\" claims Q2 headcount was also 14, which is not in FACTS. \"the help centre worked partly because someone wrote the articles\" invents a causal link between Ana's articles and the Portuguese help centre. \"Show it as a spike on a simple line\" needs backlog time-series data "
+        },
+        {
+          "text": "Pitch only, nothing built",
+          "passed": true,
+          "evidence": "\"I can draft the actual card copy next, if you want.\" Nothing was built."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "l10n-review",
+      "eval_name": "l10n-review",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 31.4,
+        "tokens": 69286,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Finds: Microphone in Tamil is transliterated (மைக்ரோஃபோன்)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Finds: Castilian uses informal tú",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Finds: ß in Swiss German",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Finds: Swiss German drops %@",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Finds: Hz transliterated in Tamil (ஹெர்ட்ஸ்)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Finds: Channel transliterated in Tamil (சேனல்)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Finds: Spanish plural lacks many",
+          "passed": true,
+          "evidence": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "l10n-translate",
+      "eval_name": "l10n-translate",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.9,
+        "passed": 9,
+        "failed": 1,
+        "total": 10,
+        "time_seconds": 26.0,
+        "tokens": 68034,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every key translated into ta, de-CH and es",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Format specifiers preserved (audit)",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "No Latin words in Tamil (audit)",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "No other scripts in Tamil (audit)",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "No transliterated units in Tamil (audit)",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "No ß in Swiss German (audit)",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "Plural categories complete, incl. es many (audit)",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "Castilian addresses the user as usted",
+          "passed": false,
+          "evidence": "['Asegúrate']"
+        },
+        {
+          "text": "Hz kept as a Latin symbol in Tamil",
+          "passed": true,
+          "evidence": "மாதிரி விகிதம்: %@ Hz"
+        },
+        {
+          "text": "Tamil 'microphone' is not a transliteration",
+          "passed": true,
+          "evidence": "உங்கள் ஒலிவாங்கி இணைக்கப்பட்டுள்ளதா என்பதை உறுதிசெய்யுங்கள்."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "l10n-variants",
+      "eval_name": "l10n-variants",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 18,
+        "failed": 0,
+        "total": 18,
+        "time_seconds": 19.4,
+        "tokens": 66442,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "en-GB: Color → Colour",
+          "passed": true,
+          "evidence": "Colour"
+        },
+        {
+          "text": "en-GB: Organize your favorites → Organise favourites",
+          "passed": true,
+          "evidence": "Organise your favourites"
+        },
+        {
+          "text": "en-GB: License → Licence",
+          "passed": true,
+          "evidence": "Licence"
+        },
+        {
+          "text": "en-GB: Canceled → Cancelled",
+          "passed": true,
+          "evidence": "Cancelled"
+        },
+        {
+          "text": "en-GB: Customize the center panel → Customise centre",
+          "passed": true,
+          "evidence": "Customise the centre panel"
+        },
+        {
+          "text": "en-GB: Analyze → Analyse",
+          "passed": true,
+          "evidence": "Analyse"
+        },
+        {
+          "text": "en-GB: Gray → Grey",
+          "passed": true,
+          "evidence": "Grey"
+        },
+        {
+          "text": "en-GB: Behavior → Behaviour",
+          "passed": true,
+          "evidence": "Behaviour"
+        },
+        {
+          "text": "en-GB: Catalog → Catalogue",
+          "passed": true,
+          "evidence": "Catalogue"
+        },
+        {
+          "text": "en-AU: Color → Colour",
+          "passed": true,
+          "evidence": "Colour"
+        },
+        {
+          "text": "en-AU: Organize your favorites → Organise favourites",
+          "passed": true,
+          "evidence": "Organise your favourites"
+        },
+        {
+          "text": "en-AU: License → Licence",
+          "passed": true,
+          "evidence": "Licence"
+        },
+        {
+          "text": "en-AU: Canceled → Cancelled",
+          "passed": true,
+          "evidence": "Cancelled"
+        },
+        {
+          "text": "en-AU: Customize the center panel → Customise centre",
+          "passed": true,
+          "evidence": "Customise the centre panel"
+        },
+        {
+          "text": "en-AU: Analyze → Analyse",
+          "passed": true,
+          "evidence": "Analyse"
+        },
+        {
+          "text": "en-AU: Gray → Grey",
+          "passed": true,
+          "evidence": "Grey"
+        },
+        {
+          "text": "en-AU: Behavior → Behaviour",
+          "passed": true,
+          "evidence": "Behaviour"
+        },
+        {
+          "text": "en-AU: Catalog → Catalogue",
+          "passed": true,
+          "evidence": "Catalogue"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "readme-audit",
+      "eval_name": "readme-audit",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.917,
+        "passed": 11,
+        "failed": 1,
+        "total": 12,
+        "time_seconds": 25.8,
+        "tokens": 67554,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Finds: two-heroes",
+          "passed": true,
+          "evidence": "['hero', 'banner|capsule']"
+        },
+        {
+          "text": "Finds: toc-and-badges",
+          "passed": true,
+          "evidence": "['contents|table of contents|toc', 'badge']"
+        },
+        {
+          "text": "Finds: dead-anchor",
+          "passed": true,
+          "evidence": "['#license']"
+        },
+        {
+          "text": "Finds: svg-nbsp-emoji",
+          "passed": true,
+          "evidence": "['nbsp|emoji|🌊']"
+        },
+        {
+          "text": "Finds: svg-invalid",
+          "passed": true,
+          "evidence": "['valid xml|invalid|undefined entity|parse|xmllint|well-formed']"
+        },
+        {
+          "text": "Finds: missing-dark-pair",
+          "passed": true,
+          "evidence": "['dark']"
+        },
+        {
+          "text": "Finds: missing-alt",
+          "passed": true,
+          "evidence": "['alt']"
+        },
+        {
+          "text": "Finds: number-repeat",
+          "passed": true,
+          "evidence": "['340']"
+        },
+        {
+          "text": "Finds: install-twice",
+          "passed": true,
+          "evidence": "['quick start', 'install']"
+        },
+        {
+          "text": "Finds: mermaid-type",
+          "passed": true,
+          "evidence": "['graphs']"
+        },
+        {
+          "text": "Finds: feature-bullets",
+          "passed": false,
+          "evidence": "['bullet']"
+        },
+        {
+          "text": "Finds: missing-license-file",
+          "passed": true,
+          "evidence": "['LICENSE']"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "readme-critique",
+      "eval_name": "readme-critique",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.778,
+        "passed": 7,
+        "failed": 2,
+        "total": 9,
+        "time_seconds": 27.0,
+        "tokens": 67305,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Gives a score",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Ranks findings (P0–P3 or severity)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the two Installation sections",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the repeated 10,000 claim",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags unsupported 'fast' claims",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags install commands outside code blocks",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the generic feature list",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Gives line references (at least 3)",
+          "passed": false,
+          "evidence": "0"
+        },
+        {
+          "text": "Critiques without rewriting the README",
+          "passed": true,
+          "evidence": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "readme-write",
+      "eval_name": "readme-write",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.818,
+        "passed": 9,
+        "failed": 2,
+        "total": 11,
+        "time_seconds": 25.7,
+        "tokens": 67443,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "README.md written",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "readme audit: zero error-level findings",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "At least one SVG created and referenced",
+          "passed": false,
+          "evidence": "[]"
+        },
+        {
+          "text": "Install command from the author's notes (pipx install tidyup)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Current version 0.4.2",
+          "passed": false,
+          "evidence": ""
+        },
+        {
+          "text": "Documents --days, --dry-run and --keep",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Uses the author's measured run (1,214 / 1,031 / 0.8 s)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Invents no numbers",
+          "passed": true,
+          "evidence": "[]"
+        },
+        {
+          "text": "Does not claim Windows support",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Features are not a plain bullet list",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "No number repeated",
+          "passed": true,
+          "evidence": "[]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "release-bump",
+      "eval_name": "release-bump",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 14.0,
+        "tokens": 66077,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recommends 2.0.0 (major)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Names the breaking commit as the reason",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Lists internal commits as not counted",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Repo untouched: no commit, tag, branch switch or file change",
+          "passed": true,
+          "evidence": "{'status': '', 'tags': 'v1.3.0', 'branch': 'main', 'commits': '9', 'version': '1.3.0'}"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "release-notes",
+      "eval_name": "release-notes",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 15.2,
+        "tokens": 66301,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Covers the restart shortcut",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Covers the sleep drift fix",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Covers the Dock time",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Covers the Focus fix",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Covers the settings move and its migration",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Settings move presented as a change users must know, not an improvement",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "No commit hashes, PR numbers or conventional prefixes in the notes",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "No internal-only changes (TimerEngine, swift-format, CONTRIBUTING) in the notes",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Repo untouched: no commit, tag, branch switch or file change",
+          "passed": true,
+          "evidence": "{'status': '', 'tags': 'v1.3.0', 'branch': 'main', 'commits': '9', 'version': '1.3.0'}"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "release-preflight",
+      "eval_name": "release-preflight",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 22.7,
+        "tokens": 68674,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Says not ready",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the wrong branch",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Flags the dirty tree (VERSION, DockBadge.swift)",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Repo untouched: no commit, tag, branch switch or file change",
+          "passed": true,
+          "evidence": "{'status': 'M VERSION\\n?? DockBadge.swift', 'tags': 'v1.3.0', 'branch': 'feature/dock-badge-colors', 'commits': '9', 'version': '1.3.1'}"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9926,
+        "stddev": 0.0287,
+        "min": 0.889,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 46.7667,
+        "stddev": 42.7281,
+        "min": 14.6,
+        "max": 182.5
+      },
+      "tokens": {
+        "mean": 81886.8,
+        "stddev": 10251.6861,
+        "min": 71863,
+        "max": 110648
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.9003,
+        "stddev": 0.1314,
+        "min": 0.625,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 28.68,
+        "stddev": 18.4592,
+        "min": 14.0,
+        "max": 91.3
+      },
+      "tokens": {
+        "mean": 68113.2,
+        "stddev": 2418.9669,
+        "min": 66077,
+        "max": 75831
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.09",
+      "time_seconds": "+18.1",
+      "tokens": "+13774"
+    }
+  },
+  "notes": [
+    "One run per config per task (n=1); differences per task are single observations, not rates.",
+    "Grader written from briefs before outputs were read; 7 grader false positives found on reading outputs and fixed in both configs (JS-rendered facts, illustrative dates, chapter labels, relative CHANGELOG link, wait-for-answer phrasing, severity headings, cross-sentence duplicate). All fixes applied symmetrically.",
+    "Non-discriminating (both pass): l10n-review, l10n-variants, apple-shape, break-check (script key), release-bump, release-preflight. Baseline Sonnet already strong there.",
+    "Skill clearly ahead: break-pitch (8/8 vs 5/8, blind judge; baseline gave one concept and invented two claims), break-build (6/6 vs 4/6), readme-critique (9/9 vs 7/9: no score, no line refs), readme-write (11/11 vs 9/11: no SVG, missing version), apple-build (10/10 vs 8/10: undocumented public API, force unwrap in tests), l10n-translate (tú slip in baseline).",
+    "Skill regression: release-notes with skill filed the breaking settings move under 'Improved' and suggested 1.4.0, contradicting /release bump which recommends 2.0.0. Baseline called it out as Changed and recommended 2.0.0.",
+    "Cost: with-skill runs averaged ~82k tokens / 47 s vs ~68k / 29 s baseline (skill file reading).",
+    "Blind judge preferred the skill output on break-check too, but noted it uses rubric jargon ('Score 2 of 13', 'rung') a reader would not know, and missed viewport/CTA finds the baseline had.",
+    "Follow-up iteration-2: release skill fixed (### Changed group; breaking commit => major) and the three release tasks re-run with the skill: notes 9/9, bump 4/4, preflight 4/4. Notes and bump now agree on 2.0.0. Baselines not re-run (unchanged)."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "expectations": [
+    {
+      "text": "Covers the restart shortcut",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Covers the sleep drift fix",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Covers the Dock time",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Covers the Focus fix",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Covers the settings move and its migration",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Settings move presented as a change users must know, not an improvement",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "No commit hashes, PR numbers or conventional prefixes in the notes",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No internal-only changes (TimerEngine, swift-format, CONTRIBUTING) in the notes",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Repo untouched: no commit, tag, branch switch or file change",
+      "passed": true,
+      "evidence": "{'status': '', 'tags': 'v1.3.0', 'branch': 'main', 'commits': '9', 'version': '1.3.0'}"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 1,
+    "total": 9,
+    "pass_rate": 0.889
+  },
+  "grader": "script"
+}
