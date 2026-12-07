@@ -11,14 +11,16 @@ permissions:
 jobs:
   fixtures:
     runs-on: ubuntu-latest
+    container: python:${{ matrix.python }}-slim
     strategy:
+      fail-fast: false
       matrix:
+        # 3.9 is the python3 that ships with Xcode's command line tools.
         python: ["3.9", "3.13"]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
+      - name: Python version
+        run: python3 --version
       - name: Fixture tests
         run: python3 tests/run.py
       - name: This repo's README
