@@ -1,5 +1,5 @@
 ---
-name: release-orchestrator
+name: release
 description: >
   Ship an app release end to end from a git repo that releases through GitHub.
   Drafts user-facing release notes from merged work, recommends a semantic
@@ -12,7 +12,13 @@ description: >
   or publish a new version, cut a release, draft release notes, or check
   release readiness. Works well for macOS apps shipped as notarized builds
   with a Sparkle update feed, and for any project that tags releases on
-  GitHub.
+  GitHub. Also builds a local HTML dashboard of how releases are doing:
+  GitHub Releases download counts and, optionally, Google Analytics 4 active
+  users by app version (Firebase Analytics included); use it for "how is the
+  release doing", adoption per version, download stats. Commands: setup,
+  preflight, notes, bump, ship, verify, dashboard.
+user-invocable: true
+argument-hint: "[setup | preflight | notes | bump | ship | verify | dashboard] [version]"
 ---
 
 # Release Orchestrator
@@ -25,12 +31,34 @@ building.
 Everything project-specific lives in one file at the repo root,
 `.release-orchestrator.json`. Nothing in this skill is hard-coded to a project.
 
-## Modes
+## Commands
 
-- **Full release** (default) — steps 0 to 10.
-- **`preflight`** — run only the readiness gate (step 2), report, stop.
-- **`setup`** — run only the setup interview (step 0), to create or change the
-  config.
+| Command | What it does | Steps | Reference |
+|---|---|---|---|
+| `setup` | The setup interview: detect, ask once, write `.release-orchestrator.json` | 0 | [setup.md](references/setup.md) |
+| `preflight` | The readiness gate on its own: report and stop | 0–2 | [preflight.md](references/commands/preflight.md) |
+| `notes` | Draft the user-facing release notes and show them; nothing is written | 0–4 | [notes.md](references/commands/notes.md) |
+| `bump` | Recommend the version bump with its reason; nothing is tagged | 0–1, 3, 5 | [bump.md](references/commands/bump.md) |
+| `ship [version]` | The full release, notes to brief, with one approval gate | 0–10 | this file |
+| `verify [tag]` | Check a published release: assets, notes, update feed | 9 | [verify.md](references/commands/verify.md) |
+| `dashboard` | A local HTML dashboard of downloads and, optionally, GA4 users per version | — | [dashboard.md](references/commands/dashboard.md) |
+
+### Routing
+
+1. **The command alone, with no request anywhere in the conversation:** look
+   at the repo. No `.release-orchestrator.json` → `setup`. Commits since the
+   last tag → `preflight`, then `ship`. A release published in the last few
+   days → `verify` or `dashboard`. Recommend the two that fit best, each with
+   a one-line reason and the exact thing to type, then show the table. Run
+   nothing until they pick.
+2. **First word is a command:** for anything but `ship` and `setup`, read
+   its reference file before doing anything else; it holds which steps to
+   run and where to stop.
+3. **A request without a command:** "release this", "ship v1.4" → `ship`.
+   "Are we ready to release" → `preflight`. "Draft release notes" → `notes`.
+   "What version should this be" → `bump`. "Did the release go out" →
+   `verify`. "How is the release doing", downloads, adoption → `dashboard`.
+   If two fit equally, ask once.
 
 ## Step 0 — Setup (first run, or when asked)
 
@@ -53,7 +81,7 @@ The interview in short:
 4. **Write the config, show it, and get a yes** before using it.
 5. Suggest committing it so the next release, and teammates, reuse it.
 
-In `setup` mode, stop here.
+For `setup`, stop here.
 
 ## Ground rules
 
@@ -95,7 +123,7 @@ Show the table to the user. Then:
   re-run to hide one.
 - **⚠️ warnings → report and continue.** Mention them in the gate message
   (step 5) and again in the final brief. Do not ask whether to proceed.
-- In `preflight` mode, stop here.
+- For `preflight`, stop here.
 
 ## Step 3 — Gather change material (input only)
 
@@ -241,7 +269,7 @@ Report, concisely:
 - **Update feed:** updated or not applicable.
 - **Warnings:** any preflight ⚠️ items still open.
 
-If the `github-ga4-release-dashboard` skill is installed, mention it for tracking uptake.
+Mention `/release dashboard` for tracking uptake.
 
 ## Failure handling
 

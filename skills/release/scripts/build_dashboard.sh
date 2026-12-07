@@ -453,7 +453,7 @@ cat > "${OUT_HTML}" <<HTMLEOF
 
   ${EVENTS_SECTION}
 
-  <footer>Local file · not hosted · re-run the github-ga4-release-dashboard skill to refresh.</footer>
+  <footer>Local file · not hosted · run /release dashboard to refresh.</footer>
 </div></body></html>
 HTMLEOF
 

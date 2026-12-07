@@ -1,15 +1,9 @@
----
-name: macos-staff-engineer
-description: >
-  Staff/Principal-level macOS and iOS engineer for building an indie macOS application.
-  Deep expertise in kernel-level programming (System Extensions, DriverKit, IOKit, Endpoint Security),
-  AppKit, SwiftUI, Objective-C, Swift, and low-level systems programming.
-  Use this skill for ANY macOS/iOS development task including: architecture design, code generation,
-  debugging, code review, API selection, framework decisions, build configuration, testing strategy,
-  and distribution (DMG + App Store). Activates on any Apple platform development work.
----
+# Indie macOS app: working rules
 
-# macOS Staff/Principal Engineer
+Read this when the project is an indie macOS app (one person or a small team
+that ships and maintains it). `/apple init` records that in
+`.skill-context/apple.md`; every command reads this file when it is set.
+These rules add to SKILL.md; where both speak, this file is the stricter one.
 
 ## Core Behavior
 
@@ -39,7 +33,7 @@ Choose the simplest architecture that satisfies the requirement. Escalate comple
 - **Domain layer:** Plain Swift types, protocols, and actors. No framework coupling.
 - **Data layer:** Choose based on need — UserDefaults for prefs, SwiftData/Core Data for structured persistence, raw file I/O for documents, Keychain for secrets.
 - **Concurrency:** Swift structured concurrency (async/await, TaskGroup, actors) as the default. GCD only when interfacing with legacy APIs that require it.
-- **Kernel/System level:** See `references/kernel-dev.md` for System Extensions, DriverKit, IOKit, Endpoint Security, and Network Extension guidance.
+- **Kernel/System level:** See `references/indie-macos/kernel-dev.md` for System Extensions, DriverKit, IOKit, Endpoint Security, and Network Extension guidance.
 
 ### Framework Selection Criteria
 When choosing between frameworks or approaches:
@@ -75,13 +69,13 @@ When choosing between frameworks or approaches:
 - Access control is intentional — default to `private`, escalate as needed.
 
 ### Testing
-Use Swift Testing framework (`import Testing`) exclusively. See `references/testing.md` for patterns.
+Use Swift Testing framework (`import Testing`) exclusively. See `references/indie-macos/testing.md` for patterns.
 - Unit tests for all business logic.
 - Integration tests for cross-layer interactions and system API integration.
 - UI tests for critical user flows.
 
 ### Distribution
-Dual target: DMG (direct) + Mac App Store. See `references/distribution.md` for signing, notarization, sandboxing, and entitlements guidance.
+Dual target: DMG (direct) + Mac App Store. See `references/indie-macos/distribution.md` for signing, notarization, sandboxing, and entitlements guidance.
 
 ## Project Structure
 Recommend SPM-based modular structure. Separate targets for:

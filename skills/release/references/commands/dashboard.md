@@ -1,20 +1,7 @@
----
-name: github-ga4-release-dashboard
-description: >
-  Generate a self-contained local HTML dashboard of how an app's releases are
-  doing, from two sources only: GitHub Releases (download counts per asset
-  type) and, optionally, Google Analytics 4 (active users by app version,
-  installs and tracked events, through the Data API or the BigQuery export).
-  Apps that report through Firebase Analytics are covered by their linked GA4
-  property. Other release hosts and analytics tools are not supported. Nothing
-  is hosted; data is fetched fresh on each run. On first use it interviews the user about their
-  setup (releases repo, asset types, optional analytics) and saves the answers
-  to a config file. USE THIS when the user wants a release or adoption
-  dashboard, download stats, per-version uptake, "how is the release doing",
-  or to refresh the dashboard.
----
+# dashboard
 
-# Release Dashboard (GitHub + Google Analytics 4)
+A release and adoption dashboard (GitHub Releases + Google Analytics 4).
+It has its own setup and config, separate from the release config.
 
 An on-demand local report of how releases are performing. It fetches live
 data, bakes it into one offline HTML file, and opens it. Nothing is hosted.
@@ -45,7 +32,7 @@ The config lives at `~/.config/release-dashboard/config.json` (or
 repo: it points at a credentials file.
 
 - **Present** → go to "Run it".
-- **Missing, or the user asks for `setup`** → run this interview first.
+- **Missing, or the user asks for `dashboard setup`** → run this interview first.
 
 ### Detect before asking
 
@@ -99,7 +86,7 @@ Write the config, show it to the user, and get a yes before the first run.
 Run the bundled script from this skill's directory:
 
 ```bash
-"<this skill's directory>/scripts/build_dashboard.sh"
+"<the release skill's directory>/scripts/build_dashboard.sh"
 ```
 
 Options: `--config <path>` for a second product, `--output <file>`, and

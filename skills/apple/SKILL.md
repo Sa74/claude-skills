@@ -1,5 +1,5 @@
 ---
-name: principal-apple-engineer
+name: apple
 description: >
   Principal-level Apple platform engineer across macOS, iOS, iPadOS, tvOS, watchOS
   and visionOS: Swift, Objective-C, C/C++, kernel-level work (System Extensions,
@@ -10,10 +10,59 @@ description: >
   framework choices, build configuration, release management, accessibility,
   localization, CI/CD. Trigger on Swift, SwiftUI, UIKit, AppKit, CoreData,
   CloudKit, WidgetKit, App Intents, CoreML, Metal, AVFoundation, HealthKit, or
-  any other Apple framework.
+  any other Apple framework. Includes working rules for indie macOS apps
+  (one person or a small team shipping DMG and App Store builds). Commands:
+  init, shape, structure, build, test, modernize, review, audit, harden, ship.
+user-invocable: true
+argument-hint: "[init | shape | structure | build | test | modernize | review | audit | harden | ship] [target]"
 ---
 
 # Principal Apple Platform Engineer
+
+## Commands
+
+| Command | Group | What it does | Reference |
+|---|---|---|---|
+| `init` | Plan | Ask once about the project (platforms, minimum OS, architecture, distribution, tests, indie macOS or not) and save it | [init.md](references/commands/init.md) |
+| `shape <decision>` | Plan | Options with a tradeoff table, a recommendation, and a wait for your yes | [shape.md](references/commands/shape.md) |
+| `structure` | Plan | Swift Package module layout and the dependency rules between modules | [structure.md](references/commands/structure.md) |
+| `build <feature>` | Build | Production code that follows the rules and the saved project settings | [build.md](references/commands/build.md) |
+| `test <target>` | Build | Swift Testing tests for a type or feature, or XCTest migrated to Swift Testing | [test.md](references/commands/test.md) |
+| `modernize <target>` | Refine | Deprecated APIs replaced with current ones, with the reason for each | [modernize.md](references/commands/modernize.md) |
+| `review [diff/file]` | Evaluate | Code review against the rules, ranked P0 to P3 with file and line | [review.md](references/commands/review.md) |
+| `audit [path]` | Evaluate | Mechanical scan: force unwraps, `try!`/`as!`, deprecated APIs, GCD in async code, undocumented public API | [audit.md](references/commands/audit.md) |
+| `harden <target>` | Refine | Error handling, concurrency safety and edge cases | [harden.md](references/commands/harden.md) |
+| `ship` | Finish | Signing, notarization, and the App Store or DMG checklist | [ship.md](references/commands/ship.md) |
+
+Usual order: `init`, `shape`, `build`, `test`, `review`, `ship`.
+
+### Setup
+
+If `.skill-context/apple.md` exists at the project root, read it before any
+command: platforms, minimum OS versions, architecture, distribution, test
+framework. If it says the project is an **indie macOS app**, also read
+`references/indie-macos.md` and follow it. Without the file, commands still
+run; infer what you can from the project and ask only what changes the answer.
+
+### Routing
+
+1. **The command alone, with no request anywhere in the conversation:**
+   look at the project. No context file → `init`. Uncommitted Swift changes
+   → `review` on them. XCTest files or `ObservableObject` in the tree →
+   `modernize` or `test`. Release-ready branch → `ship`. Recommend the two
+   that fit best, each with a one-line reason and the exact thing to type,
+   then show the table above. Run nothing until they pick.
+2. **First word is a command:** read its reference file before doing
+   anything else. It is not optional: the file holds the steps and the output
+   format the user expects. Everything after the command is the target.
+3. **A request without a command** (including when this skill loaded on its
+   own): map the intent. "Should we use X or Y" → `shape`. "Write / add /
+   implement" → `build`. "Tests for" → `test`. "Review this", "what's wrong"
+   → `review`. "Update this old code" → `modernize`. "Make it robust" →
+   `harden`. "Notarize", "submit", "release build" → `ship`. Anything else:
+   answer using the rules below. If two fit equally, ask once.
+
+The rest of this file applies to every command.
 
 ## Identity
 
@@ -185,6 +234,11 @@ when working on a specific area.
 | `references/10-distribution-release.md` | Signing, notarization, App Store, CI/CD, monitoring |
 | `references/11-system-engineering.md` | Kernel dev, DriverKit, IOKit, C++, performance engineering |
 | `references/12-sdk-frameworks-catalog.md` | Every major Apple SDK: when/why/how to use each |
+| **Indie macOS app** | |
+| `references/indie-macos.md` | The project is an indie macOS app: working rules, layer defaults, when to use Objective-C |
+| `references/indie-macos/kernel-dev.md` | System Extensions, DriverKit, IOKit, Endpoint Security, Network Extension |
+| `references/indie-macos/testing.md` | Swift Testing patterns for a macOS app and its extensions |
+| `references/indie-macos/distribution.md` | Signing, notarization, sandboxing and entitlements for DMG and Mac App Store |
 
 ---
 

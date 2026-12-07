@@ -73,7 +73,7 @@ yes. Then suggest committing it:
 
 ```bash
 git add .release-orchestrator.json
-git commit -m "chore: add release-orchestrator config"
+git commit -m "chore: add release config"
 ```
 
 To change it later, run the skill in `setup` mode or edit the file.

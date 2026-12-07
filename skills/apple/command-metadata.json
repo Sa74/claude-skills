@@ -1,0 +1,16 @@
+{
+  "skill": "apple",
+  "contextFile": ".skill-context/apple.md",
+  "commands": {
+    "init": { "group": "Plan", "description": "Ask once about the project and save platforms, architecture, distribution, tests, indie macOS or not.", "argumentHint": "" },
+    "shape": { "group": "Plan", "description": "Options with a tradeoff table, a recommendation, and a wait for a yes.", "argumentHint": "<decision>" },
+    "structure": { "group": "Plan", "description": "Swift Package module layout and dependency rules; lists imports that break them.", "argumentHint": "" },
+    "build": { "group": "Build", "description": "Production code that follows the rules and the saved project settings, built and tested.", "argumentHint": "<feature>" },
+    "test": { "group": "Build", "description": "Swift Testing tests for a type or feature, or XCTest migrated.", "argumentHint": "<target>" },
+    "modernize": { "group": "Refine", "description": "Deprecated APIs replaced with current ones, checked against the deployment target.", "argumentHint": "<target>" },
+    "review": { "group": "Evaluate", "description": "Code review against the rules, ranked P0-P3 with file and line.", "argumentHint": "[diff|file]" },
+    "audit": { "group": "Evaluate", "description": "Eleven mechanical checks: force unwraps, try!/as!, deprecated APIs, GCD in async code, undocumented public API.", "argumentHint": "[path]" },
+    "harden": { "group": "Refine", "description": "Error handling, concurrency safety, edge cases, accessibility.", "argumentHint": "<target>" },
+    "ship": { "group": "Finish", "description": "Signing, notarization, and the App Store or DMG checklist.", "argumentHint": "" }
+  }
+}
