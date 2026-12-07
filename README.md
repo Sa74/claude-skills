@@ -3,6 +3,13 @@
 Five skills for coding agents, each one written after something broke.
 
 <p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/errata-dark.svg" />
+    <img src="assets/errata-light.svg" width="760" alt="Errata sheet. For each skill, what the same model wrote without it and with it. l10n: Asegúrate (informal) becomes Asegúrese (usted), translate 6 to 10 of 10. apple: ObservableObject and Combine left in the view model becomes @Observable with the search debounce as a cancellable Task, modernize 3 to 5 of 5. readme: a verdict with no score or ranking becomes Score 15 of 28 with findings ranked P0 to P3, critique 6 to 8 of 9. break: one concept and a headcount not in the facts becomes three concepts, one recommended, every number from the facts, pitch 5 to 8 of 8. release: the skill's own first run filed a breaking change under Improved and suggested 1.4.0; fixed in the skill to a Changed group and 2.0.0." />
+  </picture>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/skills-5-0c0a09" alt="5 skills" />
   <img src="https://img.shields.io/badge/format-Agent%20Skills-6366f1" alt="Agent Skills format" />
   <a href="https://www.skills.sh/sa74/claude-skills"><img src="https://img.shields.io/badge/listed_on-skills.sh-10b981" alt="Listed on skills.sh" /></a>
@@ -12,15 +19,6 @@ Five skills for coding agents, each one written after something broke.
 Skills for AI coding agents that read the [Agent Skills](https://agentskills.io) format: Claude Code, Cursor, Codex and others. Each skill is a folder with a `SKILL.md` and, where needed, reference files the agent loads on demand.
 
 None of them were planned. Each exists because an agent got the same thing wrong often enough that I wrote the fix down. Each was then benchmarked the same way: the same tasks run with the skill loaded and without it, every check graded yes or no, and every miss traced back to a line in the skill text. The numbers, and the misses, are below.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-dark.svg" />
-    <img src="assets/benchmarks-light.svg" width="760" alt="Checks passed in December 2026, without and with each skill: apple 25 and 27 of 27, l10n 31 and 35 of 35, readme 26 and 29 of 31, break 11 and 13 of 14, release 17 and 17 of 17" />
-  </picture>
-</p>
-
-Read the gap, not the absolute score: the only difference inside each pair of bars is whether the skill was read first.
 
 ## Install
 
@@ -53,6 +51,8 @@ The other four need nothing beyond the agent itself.
 
 ## The skills
 
+Each card quotes one run of the same task without the skill (red) and with it (green).
+
 <table>
 <tr>
 <td width="50%" valign="top">
@@ -61,17 +61,38 @@ The other four need nothing beyond the agent itself.
 >
 > Principal-level engineering across macOS, iOS, iPadOS, tvOS, watchOS and visionOS: architecture, Swift, per-platform guidance, design systems, testing and distribution. 12 reference files, plus working rules for an indie macOS app: system-extension and kernel-level guidance, DMG and App Store distribution.
 >
+> ```diff
+> - public func loadMinutes() -> Double? {
+> + /// Returns the saved duration in seconds,
+> + /// or `nil` if unset or not positive.
+> + public func loadLastDuration() -> TimeInterval? {
+> ```
+>
 > [10 commands](#apple-commands): `init` · `shape` · `structure` · `build` · `test` · `modernize` · `review` · `audit` · `harden` · `ship`
 
 > **📝 [`readme`](skills/readme)**
 >
 > Writing, reviewing and checking READMEs that show the project working: a screenshot, real output or a measured number taken from the project, never a banner or a badge row.
 >
+> ```diff
+> - A sentence is duplicated. "Pagewatch checks
+> -   10,000 pages per minute on a laptop."
+> + → No benchmark, script or source in the repo,
+> +   so this is an unsourced number.
+> ```
+>
 > [8 commands](#readme-commands): `init` · `write` · `svg` · `critique` · `audit` · `distill` · `bolder` · `polish`
 
 > **🎨 [`break`](skills/break)**
 >
 > Turning template-shaped work (articles, pages, decks, docs) into something people want to read or use.
+>
+> ```diff
+> - <h2>The route so far</h2>
+> - <h2>The numbers</h2>
+> + It is a bicycle wheel you spin. Each of the
+> + eight spokes ends at one fact about Mira.
+> ```
 >
 > [6 commands](#break-commands): `diagnose` · `pitch` · `build` · `escalate` · `style` · `check`
 
@@ -82,11 +103,25 @@ The other four need nothing beyond the agent itself.
 >
 > Localising macOS and iOS app UI across Tamil, English (US, UK, AU), Spanish (Spain, Latin America) and German (DE, AT, CH), with a strict no-transliteration rule for Tamil. Reads the app first, so each string uses its vocabulary and fits the screen it appears on.
 >
+> ```diff
+> - "value": "மாதிரி அதிர்வெண்: %@ ஹெர்ட்ஸ்"
+> + "value": "பதம் எடுப்பு வீதம்: %@ Hz"
+> ```
+>
 > [6 commands](#l10n-commands): `init` · `translate` · `review` · `variants` · `glossary` · `audit`
 
 > **🚀 [`release`](skills/release)**
 >
 > Shipping an app release end to end: release notes, version bump, readiness checks, your release command, the CI build, publishing and the update-feed check. Asks about your setup on first use.
+>
+> Green is the line its last fix added. On these tasks the run without the skill scores the same.
+>
+> ```diff
+>   Since v1.3.0: 1 breaking · 2 features · 2 fixes
+> + Not counted: refactor: extract TimerEngine from
+> +   AppDelegate (internal); docs: update CONTRIBUTING;
+> +   chore: bump swift-format to 601.0.0
+> ```
 >
 > [7 commands](#release-commands): `setup` · `preflight` · `notes` · `bump` · `ship` · `verify` · `dashboard`
 
@@ -251,6 +286,15 @@ Usual order: `setup` once, then `ship`; `dashboard` a few days later.
 
 ## Benchmarks
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-dark.svg" />
+    <img src="assets/benchmarks-light.svg" width="760" alt="Checks passed in December 2026, without and with each skill: apple 25 and 27 of 27, l10n 31 and 35 of 35, readme 26 and 29 of 31, break 11 and 13 of 14, release 17 and 17 of 17" />
+  </picture>
+</p>
+
+Read the gap, not the absolute score: the only difference inside each pair of bars is whether the skill was read first.
+
 <details>
 <summary><b>What each benchmark actually tested</b> — <i>the first rounds, before December</i></summary>
 
@@ -280,7 +324,7 @@ Usual order: `setup` once, then `ship`; `dashboard` a few days later.
 
 </details>
 
-**December 2026, all five skills.** Fifteen tasks, three per skill, each run with the skill and without it, graded by script where a script can decide: the skill passed all 133 checks once one `release` fix was in, against 120 without. Then every skill was cut to cost less to run, in three passes, against the same tasks: the skill's extra cost per task fell from about 14k tokens and 18 s to about 7k tokens and 8 s, while it missed 3 of 124 checks against 14 without. The chart above is that final cut. One `release bump` run had scored lower with the skill than without; its output format had no line for the commits it leaves out of the count, so cut 3 added one. `break`'s pitch task has no script check and is not in the chart. The tasks, graders and every output are in [`benchmarks/2026-12`](benchmarks/2026-12) and [`benchmarks/2026-12-lean`](benchmarks/2026-12-lean).
+**December 2026, all five skills.** Fifteen tasks, three per skill, each run with the skill and without it, graded by script where a script can decide: the skill passed all 133 checks once one `release` fix was in, against 120 without. Then every skill was cut to cost less to run, in three passes, against the same tasks: the skill's extra cost per task fell from about 14k tokens and 18 s to about 7k tokens and 8 s, while it missed 3 of 124 checks against 14 without. The chart above is that final cut. `break`'s pitch task has no script check and is not in the chart. The tasks, graders and every output are in [`benchmarks/2026-12`](benchmarks/2026-12) and [`benchmarks/2026-12-lean`](benchmarks/2026-12-lean).
 
 ## Before and after
 
