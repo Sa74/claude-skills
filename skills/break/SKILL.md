@@ -1,5 +1,5 @@
 ---
-name: break-the-template
+name: break
 description: >
   A method for turning template-shaped deliverables (articles, web pages,
   decks, docs, READMEs, dashboards, portfolio pieces) into experiences people

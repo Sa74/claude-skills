@@ -1,5 +1,5 @@
 {
-  "skill": "break-the-template",
+  "skill": "break",
   "commands": {
     "diagnose": { "group": "Plan", "description": "Name the template, write the kill-list, fact manifest and time budget. No building.", "argumentHint": "[piece]" },
     "pitch": { "group": "Plan", "description": "2-3 concepts that differ in what the audience does, one recommended.", "argumentHint": "[piece]" },

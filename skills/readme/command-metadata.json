@@ -1,5 +1,5 @@
 {
-  "skill": "readme-writer",
+  "skill": "readme",
   "contextFile": ".skill-context/readme.md",
   "commands": {
     "init": { "group": "Plan", "description": "Read the repo once and write the fact sheet every other command uses.", "argumentHint": "" },

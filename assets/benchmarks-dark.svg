@@ -21,14 +21,14 @@
     <text x="664" y="138" font-size="12" fill="#8b949e">17 of 25</text>
     <text x="664" y="152" font-size="12" font-weight="600">25 of 25</text>
 
-    <text x="28" y="204">readme-writer</text>
+    <text x="28" y="204">readme</text>
     <text x="28" y="222" font-size="11" fill="#8b949e">36 checks, 3 READMEs, agent-graded</text>
     <rect x="236" y="190" width="0" height="10" rx="3" fill="#484f58"><animate attributeName="width" from="0" to="105" dur="0.9s" begin="0.5s" fill="freeze"/></rect>
     <rect x="236" y="204" width="0" height="10" rx="3" fill="#f0f6fc"><animate attributeName="width" from="0" to="373" dur="0.9s" begin="0.8s" fill="freeze"/></rect>
     <text x="664" y="200" font-size="12" fill="#8b949e">9 of 36</text>
     <text x="664" y="214" font-size="12" font-weight="600">32 of 36</text>
 
-    <text x="28" y="266">break-the-template</text>
+    <text x="28" y="266">break</text>
     <text x="28" y="284" font-size="11" fill="#8b949e">18 checks, 3 briefs, plus 48 facts audited</text>
     <rect x="236" y="252" width="0" height="10" rx="3" fill="#484f58"><animate attributeName="width" from="0" to="210" dur="0.9s" begin="0.65s" fill="freeze"/></rect>
     <rect x="236" y="266" width="0" height="10" rx="3" fill="#f0f6fc"><animate attributeName="width" from="0" to="420" dur="0.9s" begin="0.95s" fill="freeze"/></rect>

@@ -32,7 +32,7 @@ npx skills add Sa74/claude-skills
 One skill:
 
 ```bash
-npx skills add Sa74/claude-skills --skill readme-writer
+npx skills add Sa74/claude-skills --skill readme
 ```
 
 Add `-g` to install for every project instead of the current one.
@@ -64,11 +64,11 @@ The other five need nothing beyond the agent itself.
 >
 > Working rules and a decision framework for an indie macOS app: architecture defaults, system-extension and kernel-level guidance, Swift Testing, DMG and App Store distribution.
 
-> **📝 [`readme-writer`](skills/readme-writer)**
+> **📝 [`readme`](skills/readme)**
 >
 > Writing or modernising a README for any kind of project, with a library of visual patterns.
 
-> **🎨 [`break-the-template`](skills/break-the-template)**
+> **🎨 [`break`](skills/break)**
 >
 > Turning template-shaped work (articles, pages, decks, docs) into something people want to read or use.
 
@@ -100,8 +100,8 @@ The other five need nothing beyond the agent itself.
 |:---|:---|
 | `principal-apple-engineer` | Anything on an Apple platform: architecture, code, review, API choice, build config, testing, release, design system |
 | `macos-staff-engineer` | A macOS app decision where you want the rules stated before the code: never assume, never sugar-coat, analyse before deciding |
-| `readme-writer` | "Write a README", "improve my docs", "make this repo page better" |
-| `break-the-template` | "Fun", "visually engaging", "out of the box", "too much text", "you're stuck in a template", "reimagine this" |
+| `readme` | "Write a README", "improve my docs", "make this repo page better" |
+| `break` | "Fun", "visually engaging", "out of the box", "too much text", "you're stuck in a template", "reimagine this" |
 | `localization-professional` | UI strings, `.strings`, `.stringsdict`, `.xliff`, Tamil purity, German compounds, Spanish register, English variants |
 | `release-orchestrator` | "Release this", "ship v0.x", "draft release notes", or a readiness check on its own |
 | `github-ga4-release-dashboard` | "How is the release doing", adoption per version, download counts, "refresh the dashboard" |
@@ -115,7 +115,7 @@ The other five need nothing beyond the agent itself.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-dark.svg" />
-    <img src="assets/benchmarks-light.svg" width="760" alt="Checks passed with and without each skill: principal-apple-engineer 32 to 41 of 42, localization-professional 17 to 25 of 25, readme-writer 9 to 32 of 36, break-the-template 9 to 18 of 18" />
+    <img src="assets/benchmarks-light.svg" width="760" alt="Checks passed with and without each skill: principal-apple-engineer 32 to 41 of 42, localization-professional 17 to 25 of 25, readme 9 to 32 of 36, break 9 to 18 of 18" />
   </picture>
 </p>
 
@@ -130,8 +130,8 @@ Read the gap, not the absolute score: the only difference inside each pair of ba
 |:---|:---|:---:|:---|
 | `principal-apple-engineer` | A fitness app across iPhone, Watch and Vision Pro · a design system with Swift Testing tests · a Mac app with a Network Extension sold in and outside the App Store | 14 each | Reached for `ObservableObject`, XCTest and `DispatchQueue`; skipped `#if os()`, Reduce Motion and WatchConnectivity. Design-system task: 7 of 14 without, 14 of 14 with |
 | `localization-professional` | Five UI strings into Tamil, two Germans and LATAM Spanish · a permission dialog into three Englishes, Castilian and Tamil · plural files for Tamil and German | 8 + 9 + 8 | Transliterated English into Tamil script, used informal *tú* in system UI, and once mixed Devanagari vowel signs into a Tamil word |
-| `readme-writer` | A real 1,800-line README to modernise · an invented Rust vector database · an invented Go CLI | 14 + 12 + 10 | Bullet-list features, ASCII art instead of diagrams, install steps in three places, the headline number repeated four to six times, SVGs written to disk and never embedded |
-| `break-the-template` | A Kubernetes migration post-mortem · an About page for a pastry chef turned data scientist · a quarter's metrics that must not be a deck | 6 each | Decorated articles and stock scrollytelling; 0 of 3 respected reduced motion; and across 48 source facts the baselines invented four, the skill runs none |
+| `readme` | A real 1,800-line README to modernise · an invented Rust vector database · an invented Go CLI | 14 + 12 + 10 | Bullet-list features, ASCII art instead of diagrams, install steps in three places, the headline number repeated four to six times, SVGs written to disk and never embedded |
+| `break` | A Kubernetes migration post-mortem · an About page for a pastry chef turned data scientist · a quarter's metrics that must not be a deck | 6 each | Decorated articles and stock scrollytelling; 0 of 3 respected reduced motion; and across 48 source facts the baselines invented four, the skill runs none |
 
 </details>
 
@@ -212,7 +212,7 @@ Round 3: 41 of 42. The last miss, three `DispatchQueue.main.async` calls inside 
 </details>
 
 <details>
-<summary><b>What a README looks like with and without <code>readme-writer</code></b> — <i>the final, agent-graded round</i></summary>
+<summary><b>What a README looks like with and without <code>readme</code></b> — <i>the final, agent-graded round</i></summary>
 
 <br/>
 
@@ -226,12 +226,12 @@ Round 3: 41 of 42. The last miss, three `DispatchQueue.main.async` calls inside 
 | SVG assets | Written to disk, never embedded | Created and referenced, light and dark |
 | On a real 1,800-line README | 7 of 12 checks, same as the original it rewrote | 12 of 12 |
 
-The turn that mattered was not a rule. After two rounds that passed their own checks and were still rejected ("nothing modern or fun or interactive"), the agent went and researched what GitHub actually renders: style tags and scripts are stripped, so animation has to live inside a separate SVG embedded as an image, where CSS keyframes do run. That research became the skill's [visual patterns reference](skills/readme-writer/references/visual-patterns.md).
+The turn that mattered was not a rule. After two rounds that passed their own checks and were still rejected ("nothing modern or fun or interactive"), the agent went and researched what GitHub actually renders: style tags and scripts are stripped, so animation has to live inside a separate SVG embedded as an image, where CSS keyframes do run. That research became the skill's [visual patterns reference](skills/readme/references/visual-patterns.md).
 
 </details>
 
 <details>
-<summary><b>What the baselines invented, and <code>break-the-template</code> didn't</b> — <i>48 facts audited across three briefs</i></summary>
+<summary><b>What the baselines invented, and <code>break</code> didn't</b> — <i>48 facts audited across three briefs</i></summary>
 
 <br/>
 
@@ -265,10 +265,10 @@ Both sides kept 47 of the 48 source facts. The skill's one drop, "3 years as hea
 | `localization-professional` | Castilian UI addressed the user as *tú* | An eleven-row *tú* to *usted* conjugation table and a red-flag scan before returning |
 | `principal-apple-engineer` | The reference files used the patterns the rules forbid | References rewritten; the force-unwrap rule names the optional APIs that trap people |
 | `principal-apple-engineer` | Nobody stated where a system extension bundle lives | The path, in two references |
-| `readme-writer` | SVGs referenced that were never written | If you reference a file, create it, in both theme variants |
-| `readme-writer` | One statistic in a badge, a caption and the prose; install steps in three places | A data point appears once; installation lives in one section |
-| `break-the-template` | A seniority fact dropped while compressing | Inventory every fact before designing; verify each survived after building |
-| `break-the-template` | Baselines fabricated numbers to decorate | Invent nothing; make jokes with form, never with data |
+| `readme` | SVGs referenced that were never written | If you reference a file, create it, in both theme variants |
+| `readme` | One statistic in a badge, a caption and the prose; install steps in three places | A data point appears once; installation lives in one section |
+| `break` | A seniority fact dropped while compressing | Inventory every fact before designing; verify each survived after building |
+| `break` | Baselines fabricated numbers to decorate | Invent nothing; make jokes with form, never with data |
 | `release-orchestrator` | The agent asked three questions per release; the bare scripts asked once | Exactly one combined gate: notes plus bump level; its answer authorises the whole chain |
 | `release-orchestrator` | Dry changelog bullets, asked to fix eight times in five months | A mandatory tone gate: read the last shipped notes first, reject any bullet that could appear unchanged in any app's changelog |
 | `github-ga4-release-dashboard` | Every auto-update counted as a download | A separately named update asset, so organic and updater traffic split into their own tiles |
@@ -308,9 +308,9 @@ timeline
     February : macos-staff-engineer, one page of rules I was repeating every session
     March : principal-apple-engineer, built in 61 minutes, first benchmark the same evening
           : localization-professional, no English words in Tamil script
-          : readme-writer, rejected twice before it researched what GitHub renders
+          : readme, rejected twice before it researched what GitHub renders
     June : release-orchestrator and github-ga4-release-dashboard, after nineteen hand-cut tags in May
-         : break-the-template, from five rejected drafts of one page in one afternoon
+         : break, from five rejected drafts of one page in one afternoon
     November : published, withdrawn the same night, re-read line by line, published again
 ```
 

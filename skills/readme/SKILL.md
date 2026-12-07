@@ -1,5 +1,5 @@
 ---
-name: readme-writer
+name: readme
 description: "Extreme Pro README Writer for generating modern, visually stunning, and developer-friendly README.md files. Use this skill whenever the user wants to: create a README from scratch for any project, improve or modernize an existing README, rewrite documentation for a GitHub repo, generate a README from a codebase or project description, or make their project's first impression count. Also trigger when the user mentions 'README', 'repo documentation', 'project docs', 'GitHub landing page', wants to make their open-source project more appealing, or asks for help with any .md documentation file that serves as a project's main entry point. This skill covers all project types: mobile apps, backend services, SDKs, CLI tools, AI/ML projects, and web apps. Even if the user just says 'improve my docs' or 'make this look better' for a markdown file, use this skill. Commands: init, write, svg, critique, audit, distill, bolder, polish."
 user-invocable: true
 argument-hint: "[init | write | svg | critique | audit | distill | bolder | polish] [target]"
