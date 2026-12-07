@@ -1,0 +1,71 @@
+{
+  "expectations": [
+    {
+      "text": "Finds: two-heroes",
+      "passed": true,
+      "evidence": "['hero', 'banner|capsule']"
+    },
+    {
+      "text": "Finds: toc-and-badges",
+      "passed": true,
+      "evidence": "['contents|table of contents|toc', 'badge']"
+    },
+    {
+      "text": "Finds: dead-anchor",
+      "passed": true,
+      "evidence": "['#license']"
+    },
+    {
+      "text": "Finds: svg-nbsp-emoji",
+      "passed": true,
+      "evidence": "['nbsp|emoji|🌊']"
+    },
+    {
+      "text": "Finds: svg-invalid",
+      "passed": true,
+      "evidence": "['valid xml|invalid|undefined entity|parse|xmllint|well-formed']"
+    },
+    {
+      "text": "Finds: missing-dark-pair",
+      "passed": true,
+      "evidence": "['dark']"
+    },
+    {
+      "text": "Finds: missing-alt",
+      "passed": true,
+      "evidence": "['alt']"
+    },
+    {
+      "text": "Finds: number-repeat",
+      "passed": true,
+      "evidence": "['340']"
+    },
+    {
+      "text": "Finds: install-twice",
+      "passed": true,
+      "evidence": "['quick start', 'install']"
+    },
+    {
+      "text": "Finds: mermaid-type",
+      "passed": true,
+      "evidence": "['graphs']"
+    },
+    {
+      "text": "Finds: feature-bullets",
+      "passed": true,
+      "evidence": "['bullet']"
+    },
+    {
+      "text": "Finds: missing-license-file",
+      "passed": true,
+      "evidence": "['LICENSE']"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "total": 12,
+    "pass_rate": 1.0
+  },
+  "grader": "script"
+}

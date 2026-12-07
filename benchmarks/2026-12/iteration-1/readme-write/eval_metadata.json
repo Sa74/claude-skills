@@ -1,0 +1,5 @@
+{
+  "eval_name": "readme-write",
+  "prompt": "Write a README for the project in work/. Put README.md and any assets in outputs/.",
+  "assertions": []
+}

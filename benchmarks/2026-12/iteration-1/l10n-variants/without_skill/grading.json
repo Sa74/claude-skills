@@ -1,0 +1,101 @@
+{
+  "expectations": [
+    {
+      "text": "en-GB: Color → Colour",
+      "passed": true,
+      "evidence": "Colour"
+    },
+    {
+      "text": "en-GB: Organize your favorites → Organise favourites",
+      "passed": true,
+      "evidence": "Organise your favourites"
+    },
+    {
+      "text": "en-GB: License → Licence",
+      "passed": true,
+      "evidence": "Licence"
+    },
+    {
+      "text": "en-GB: Canceled → Cancelled",
+      "passed": true,
+      "evidence": "Cancelled"
+    },
+    {
+      "text": "en-GB: Customize the center panel → Customise centre",
+      "passed": true,
+      "evidence": "Customise the centre panel"
+    },
+    {
+      "text": "en-GB: Analyze → Analyse",
+      "passed": true,
+      "evidence": "Analyse"
+    },
+    {
+      "text": "en-GB: Gray → Grey",
+      "passed": true,
+      "evidence": "Grey"
+    },
+    {
+      "text": "en-GB: Behavior → Behaviour",
+      "passed": true,
+      "evidence": "Behaviour"
+    },
+    {
+      "text": "en-GB: Catalog → Catalogue",
+      "passed": true,
+      "evidence": "Catalogue"
+    },
+    {
+      "text": "en-AU: Color → Colour",
+      "passed": true,
+      "evidence": "Colour"
+    },
+    {
+      "text": "en-AU: Organize your favorites → Organise favourites",
+      "passed": true,
+      "evidence": "Organise your favourites"
+    },
+    {
+      "text": "en-AU: License → Licence",
+      "passed": true,
+      "evidence": "Licence"
+    },
+    {
+      "text": "en-AU: Canceled → Cancelled",
+      "passed": true,
+      "evidence": "Cancelled"
+    },
+    {
+      "text": "en-AU: Customize the center panel → Customise centre",
+      "passed": true,
+      "evidence": "Customise the centre panel"
+    },
+    {
+      "text": "en-AU: Analyze → Analyse",
+      "passed": true,
+      "evidence": "Analyse"
+    },
+    {
+      "text": "en-AU: Gray → Grey",
+      "passed": true,
+      "evidence": "Grey"
+    },
+    {
+      "text": "en-AU: Behavior → Behaviour",
+      "passed": true,
+      "evidence": "Behaviour"
+    },
+    {
+      "text": "en-AU: Catalog → Catalogue",
+      "passed": true,
+      "evidence": "Catalogue"
+    }
+  ],
+  "summary": {
+    "passed": 18,
+    "failed": 0,
+    "total": 18,
+    "pass_rate": 1.0
+  },
+  "grader": "script"
+}

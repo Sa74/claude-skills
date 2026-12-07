@@ -1,0 +1,5 @@
+{
+  "eval_name": "l10n-review",
+  "prompt": "Review the translations in work/Localizable.xcstrings and list every problem you find.",
+  "assertions": []
+}

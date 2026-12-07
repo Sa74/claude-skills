@@ -156,14 +156,17 @@ compute the three candidates:
 
 - `major`: `(M+1).0.0` · `minor`: `M.(m+1).0` · `patch`: `M.m.(p+1)`
 
-Recommend from the drafted notes:
+Recommend from the drafted notes and the commits themselves:
 
+- Any commit marked breaking (`!` after the type, or a `BREAKING CHANGE:`
+  footer) → **major**, however the notes word it. The user can choose lower;
+  say why major is the default.
 - A real user-facing feature under `### New` → **minor**.
 - Only fixes and improvements → **patch**.
-- A breaking change or a deliberate milestone → **major**. Rare, and the
-  user's call.
-- While the version is `0.x`, sizeable features still usually stay `minor`.
-  Say so, so the choice is informed.
+- A deliberate milestone with nothing breaking → **major** only when the user
+  asks for it.
+- While the version is `0.x`, breaking changes and features usually stay
+  `minor`. Say so, so the choice is informed.
 
 **The gate — exactly one interaction:**
 

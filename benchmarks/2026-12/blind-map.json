@@ -1,0 +1,10 @@
+{
+ "break-pitch": {
+  "A": "without_skill",
+  "B": "with_skill"
+ },
+ "break-check": {
+  "A": "without_skill",
+  "B": "with_skill"
+ }
+}

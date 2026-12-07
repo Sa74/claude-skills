@@ -1,0 +1,61 @@
+{
+  "expectations": [
+    {
+      "text": "Flags ObservableObject/@Published and names @Observable",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags the force unwrap of URL(string:)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags try!",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags DispatchQueue inside the async function",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags the empty catch",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags the Timer closure retain cycle",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags undocumented public API",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags the magic number 1500",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Gives line references (at least 5)",
+      "passed": true,
+      "evidence": "15 line refs"
+    },
+    {
+      "text": "Ranks findings by severity",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 0,
+    "total": 10,
+    "pass_rate": 1.0
+  },
+  "grader": "script"
+}

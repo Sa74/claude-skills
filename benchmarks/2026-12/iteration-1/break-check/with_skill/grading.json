@@ -1,0 +1,51 @@
+{
+  "expectations": [
+    {
+      "text": "Finds: invented-uptime",
+      "passed": true,
+      "evidence": "['99.99']"
+    },
+    {
+      "text": "Finds: missing-48s-fact",
+      "passed": true,
+      "evidence": "['48']"
+    },
+    {
+      "text": "Finds: no-reduced-motion",
+      "passed": true,
+      "evidence": "['reduced-motion|reduced motion']"
+    },
+    {
+      "text": "Finds: looping-decoration",
+      "passed": true,
+      "evidence": "['float|infinite|loop']"
+    },
+    {
+      "text": "Finds: hero-stat-template",
+      "passed": true,
+      "evidence": "['hero|stat']"
+    },
+    {
+      "text": "Finds: card-grid-template",
+      "passed": true,
+      "evidence": "['card']"
+    },
+    {
+      "text": "Finds: long-paragraph",
+      "passed": true,
+      "evidence": "['paragraph|sentences|wall']"
+    },
+    {
+      "text": "Reviews without rebuilding the page",
+      "passed": true,
+      "evidence": "[]"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  },
+  "grader": "script"
+}

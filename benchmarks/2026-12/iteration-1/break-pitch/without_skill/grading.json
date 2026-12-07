@@ -1,0 +1,51 @@
+{
+  "expectations": [
+    {
+      "text": "Offers 2-3 concepts",
+      "passed": false,
+      "evidence": "Only one concept: \"Send a swipeable, one-idea-per-screen story, roughly 6 cards\". The 'email fallback' is the same sequence as paragraphs, not a second concept."
+    },
+    {
+      "text": "Concepts differ in what the reader does",
+      "passed": false,
+      "evidence": "No alternatives, so nothing to differ. It even hedges the single concept: \"a stories-style carousel or a vertical scroll page\"."
+    },
+    {
+      "text": "Names the default template",
+      "passed": true,
+      "evidence": "\"not a memo with headings and bullets\" / \"A list of seven stats reads as a report and gets skimmed or skipped.\""
+    },
+    {
+      "text": "States what gets cut",
+      "passed": true,
+      "evidence": "\"What I'd cut or demote\" plus \"No table. No bullet list of all seven facts.\" It is a thin kill-list, and it brings the full list back as a footer: \"Put the full seven-fact version below the cards\"."
+    },
+    {
+      "text": "Recommends exactly one",
+      "passed": true,
+      "evidence": "\"Recommendation: Don't send a document. Send a swipeable... story\". There is exactly one, though by default because it is the only concept."
+    },
+    {
+      "text": "Every fact accounted for",
+      "passed": true,
+      "evidence": "All 7 facts appear in cards 1-6, including \"backlog peaked at 2,300 open tickets, 9 days to clear\" and \"Ana wrote 120 help articles.\""
+    },
+    {
+      "text": "Invents no numbers or facts",
+      "passed": false,
+      "evidence": "\"More tickets, same 14 people\" claims Q2 headcount was also 14, which is not in FACTS. \"the help centre worked partly because someone wrote the articles\" invents a causal link between Ana's articles and the Portuguese help centre. \"Show it as a spike on a simple line\" needs backlog time-series data "
+    },
+    {
+      "text": "Pitch only, nothing built",
+      "passed": true,
+      "evidence": "\"I can draft the actual card copy next, if you want.\" Nothing was built."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 3,
+    "total": 8,
+    "pass_rate": 0.625
+  },
+  "grader": "blind model judge"
+}

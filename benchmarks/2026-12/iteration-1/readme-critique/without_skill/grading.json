@@ -1,0 +1,56 @@
+{
+  "expectations": [
+    {
+      "text": "Gives a score",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Ranks findings (P0–P3 or severity)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags the two Installation sections",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags the repeated 10,000 claim",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags unsupported 'fast' claims",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags install commands outside code blocks",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags the generic feature list",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Gives line references (at least 3)",
+      "passed": false,
+      "evidence": "0"
+    },
+    {
+      "text": "Critiques without rewriting the README",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 2,
+    "total": 9,
+    "pass_rate": 0.778
+  },
+  "grader": "script"
+}

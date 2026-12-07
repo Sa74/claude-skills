@@ -1,0 +1,5 @@
+{
+  "eval_name": "break-build",
+  "prompt": "Build an engaging About page from work/FACTS.md, as a single HTML file at outputs/index.html.",
+  "assertions": []
+}

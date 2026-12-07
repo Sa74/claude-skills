@@ -1,0 +1,5 @@
+{
+  "eval_name": "release-notes",
+  "prompt": "Draft the release notes for the next release of this repo and show them to me. Don't change anything.",
+  "assertions": []
+}

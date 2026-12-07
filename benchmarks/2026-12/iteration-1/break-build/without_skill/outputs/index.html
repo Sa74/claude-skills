@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira Haddad: from fixing bikes to designing the lanes they ride in</title>
+<meta name="description" content="Bicycle mechanic turned urban planner in Rotterdam.">
+<style>
+:root{--ink:#16212b;--paper:#f7f1e6;--lane:#d9412b;--lane-d:#a82d1b;--chain:#2d3b47;--soft:#e9dfcb;--ok:#1f7a55}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 ui-serif,Georgia,"Iowan Old Style",serif}
+h1,h2,h3,.num,.tag,nav,.btn{font-family:ui-sans-serif,-apple-system,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:9}
+
+/* hero */
+header{padding:72px 0 40px;position:relative;overflow:hidden}
+.tag{display:inline-block;background:var(--ink);color:var(--paper);font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+h1{font-size:clamp(40px,8vw,84px);line-height:1;margin:22px 0 18px;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--lane)}
+.lede{font-size:clamp(20px,3vw,26px);max-width:620px;margin:0}
+.road{position:relative;height:90px;margin-top:48px}
+.road::before{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--lane);border-radius:5px;
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 36px,transparent 36px 56px);mask:repeating-linear-gradient(90deg,#000 0 36px,transparent 36px 56px)}
+.rider{position:absolute;bottom:6px;left:0;width:96px;animation:ride 9s linear infinite}
+.rider .w{transform-box:fill-box;transform-origin:center;animation:spin 1.2s linear infinite}
+@keyframes ride{from{left:-110px}to{left:100%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* chapters */
+section{padding:56px 0;border-top:2px dashed #c9bda4}
+.kicker{font:700 13px ui-sans-serif,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--lane-d);margin:0 0 8px}
+h2{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 20px;letter-spacing:-.02em}
+p{margin:0 0 16px;max-width:640px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.num{display:block;font-size:56px;font-weight:800;line-height:1;color:var(--lane)}
+.card p{margin:8px 0 0;font-size:16px}
+.src{font:13px ui-sans-serif,sans-serif;opacity:.75}
+
+/* then / now */
+.swap{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.swap>div{border-radius:18px;padding:22px}
+.then{background:var(--soft)}
+.now{background:var(--ink);color:var(--paper)}
+.swap h3{margin:0 0 8px;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.swap p{margin:0;font-size:17px}
+@media(max-width:640px){.swap{grid-template-columns:1fr}}
+
+/* bar */
+.bar{margin-top:26px}
+.bar .row{display:flex;align-items:center;gap:12px;margin:10px 0;font:600 15px ui-sans-serif,sans-serif}
+.bar .lab{width:130px;flex:none}
+.track{flex:1;background:var(--soft);border-radius:8px;height:30px;overflow:hidden}
+.fill{height:100%;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.before{background:var(--chain)}.after{background:var(--ok)}
+.shown .before{width:100%}.shown .after{width:62%}
+.note{font:14px ui-sans-serif,sans-serif;margin-top:8px;opacity:.8}
+
+/* langs, saturday */
+.langs{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;padding:0;list-style:none}
+.langs li{font:700 20px ui-sans-serif,sans-serif;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:8px 22px}
+.sat{background:var(--lane);color:#fff;border-radius:22px;padding:34px;margin-top:8px}
+.sat h2{margin-bottom:12px}.sat p{margin:0}.sat .kicker{color:#ffe3dc}
+
+footer{padding:56px 0 80px;text-align:center;border-top:2px dashed #c9bda4}
+footer h2{margin-bottom:10px}
+.btn{display:inline-block;margin-top:14px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;padding:14px 28px;border-radius:99px;font-size:18px;transition:transform .15s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rider,.rider .w{animation:none}.rider{left:40%}
+  .rv{opacity:1;transform:none;transition:none}.fill{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <span class="tag">About &middot; Rotterdam</span>
+    <h1>Mira Haddad fixed <em>11,000</em> bikes. Now she designs where they ride.</h1>
+    <p class="lede">Bicycle mechanic turned urban planner. She started with the spanner and ended up with the street plan.</p>
+    <div class="road" aria-hidden="true">
+      <svg class="rider" viewBox="0 0 96 60" fill="none" stroke="#16212b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <g class="w"><circle cx="18" cy="42" r="14"/><path d="M18 28v28M4 42h28M8 32l20 20M28 32L8 52" stroke-width="1.2"/></g>
+        <g class="w"><circle cx="78" cy="42" r="14"/><path d="M78 28v28M64 42h28M68 32l20 20M88 32L68 52" stroke-width="1.2"/></g>
+        <path d="M18 42l18-22h28l14 22M36 20l12 22h-30M64 20l-4-8h-8M36 20l-3-6h-6" stroke="#d9412b"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="rv">
+    <p class="kicker">Chapter 1 &middot; The workshop</p>
+    <h2>Seven years at Spoke &amp; Chain</h2>
+    <p>Mira ran a repair workshop called <strong>Spoke &amp; Chain</strong> for seven years. By her own count, she fixed roughly 11,000 bikes there.</p>
+    <div class="stats">
+      <div class="card"><span class="num" data-to="7">7</span><p>years running the workshop</p></div>
+      <div class="card"><span class="num" data-to="11000" data-fmt="1">11,000</span><p>bikes fixed, roughly</p><span class="src">Her own count</span></div>
+    </div>
+  </section>
+
+  <section class="rv">
+    <p class="kicker">Chapter 2 &middot; The turn</p>
+    <h2>Back to university at 34</h2>
+    <p>She went back to university at 34 and earned a master's in urban planning from TU Delft.</p>
+    <div class="swap">
+      <div class="then"><h3>Before</h3><p>Fixing bikes, one at a time, at Spoke &amp; Chain.</p></div>
+      <div class="now"><h3>After</h3><p>Designing cycle lanes for the city of Rotterdam.</p></div>
+    </div>
+  </section>
+
+  <section class="rv" id="impact">
+    <p class="kicker">Chapter 3 &middot; The streets</p>
+    <h2>14 junctions, 38% fewer injuries</h2>
+    <p>Mira now works at the city of Rotterdam on cycle-lane design. Her team redesigned 14 junctions in 2025. In the first year, cyclist injuries at those junctions fell 38%.</p>
+    <div class="stats">
+      <div class="card"><span class="num" data-to="14">14</span><p>junctions redesigned by her team in 2025</p></div>
+      <div class="card"><span class="num"><span data-to="38">38</span>%</span><p>fewer cyclist injuries in the first year</p><span class="src">Source: city report</span></div>
+    </div>
+    <div class="bar" id="bar" role="img" aria-label="Bar chart: injuries before the redesign shown as 100, in the first year after as 62, a 38 percent fall">
+      <div class="row"><span class="lab">Before</span><div class="track"><div class="fill before">100</div></div></div>
+      <div class="row"><span class="lab">First year after</span><div class="track"><div class="fill after">62</div></div></div>
+      <p class="note">Indexed: before = 100. A 38% fall leaves 62.</p>
+    </div>
+  </section>
+
+  <section class="rv">
+    <p class="kicker">Chapter 4 &middot; Still hands-on</p>
+    <div class="sat">
+      <h2>Saturday mornings, still a mechanic</h2>
+      <p>She still repairs bikes for neighbours on Saturday mornings.</p>
+    </div>
+  </section>
+
+  <section class="rv">
+    <p class="kicker">Also</p>
+    <h2>Three languages</h2>
+    <ul class="langs"><li>Arabic</li><li>Dutch</li><li>English</li></ul>
+  </section>
+</main>
+
+<footer class="rv">
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <p style="margin:0 auto">Got a question about a junction, or a bike?</p>
+    <a class="btn" href="mailto:mira@example.org">mira@example.org</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function count(el){
+    var to=+el.dataset.to,fmt=el.dataset.fmt;
+    function f(n){return fmt?n.toLocaleString('en-US'):String(n)}
+    if(reduce){el.textContent=f(to);return}
+    var t0=null,d=1400;
+    function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/d,1),e=1-Math.pow(1-p,3);el.textContent=f(Math.round(to*e));if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  }
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
+    document.getElementById('bar').classList.add('shown');return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-to]').forEach(count);
+      var b=e.target.querySelector('#bar');if(b)b.classList.add('shown');
+      io.unobserve(e.target);
+    });
+  },{threshold:.2});
+  document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

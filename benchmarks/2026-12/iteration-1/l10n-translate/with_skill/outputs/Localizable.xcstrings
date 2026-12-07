@@ -1,0 +1,296 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Start timer": {
+      "comment": "Button | ta: needs review - no sourced Tamil word for \"timer\"; term kept in Latin | claude-skills-disable l10n-latin-in-tamil",
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "timer-ஐத் தொடங்கு"
+          }
+        },
+        "de-CH": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timer starten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar temporizador"
+          }
+        }
+      }
+    },
+    "Pause": {
+      "comment": "Button",
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இடைநிறுத்து"
+          }
+        },
+        "de-CH": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar"
+          }
+        }
+      }
+    },
+    "Sample rate: %@ Hz": {
+      "comment": "Label in settings; %@ is a number",
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பதம் எடுப்பு வீதம்: %@ Hz"
+          }
+        },
+        "de-CH": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abtastrate: %@ Hz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frecuencia de muestreo: %@ Hz"
+          }
+        }
+      }
+    },
+    "%lld minutes left": {
+      "comment": "Menu bar title",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld minute left"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld minutes left"
+                }
+              }
+            }
+          }
+        },
+        "ta": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld நிமிடம் மீதமுள்ளது"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld நிமிடங்கள் மீதமுள்ளன"
+                }
+              }
+            }
+          }
+        },
+        "de-CH": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Minute verbleibend"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Minuten verbleibend"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Queda %lld minuto"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Quedan %lld de minutos"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Quedan %lld minutos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Allow notifications so we can tell you when time is up.": {
+      "comment": "Permission explanation",
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நேரம் முடிந்ததும் உங்களுக்குத் தெரிவிக்க அறிவிப்புகளை அனுமதியுங்கள்."
+          }
+        },
+        "de-CH": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlauben Sie Mitteilungen, damit wir Sie benachrichtigen können, wenn die Zeit abgelaufen ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permita las notificaciones para que podamos avisarle cuando se acabe el tiempo."
+          }
+        }
+      }
+    },
+    "Make sure your microphone is connected.": {
+      "comment": "Error help text",
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் ஒலிவாங்கி இணைக்கப்பட்டுள்ளதா என்பதை உறுதிசெய்யுங்கள்."
+          }
+        },
+        "de-CH": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stellen Sie sicher, dass Ihr Mikrofon angeschlossen ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asegúrese de que su micrófono esté conectado."
+          }
+        }
+      }
+    },
+    "Close": {
+      "comment": "Button",
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "மூடு"
+          }
+        },
+        "de-CH": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schliessen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
+          }
+        }
+      }
+    },
+    "Couldn't save “%@”.": {
+      "comment": "Error; %@ is a file name",
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” கோப்பைச் சேமிக்க முடியவில்லை."
+          }
+        },
+        "de-CH": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ konnte nicht gespeichert werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido guardar «%@»."
+          }
+        }
+      }
+    },
+    "Buffer size": {
+      "comment": "Settings label",
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இடையக அளவு"
+          }
+        },
+        "de-CH": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puffergrösse"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaño del búfer"
+          }
+        }
+      }
+    },
+    "Volume: %lld%%": {
+      "comment": "Accessibility value",
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஒலியளவு: %lld%%"
+          }
+        },
+        "de-CH": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lautstärke: %lld%%"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumen: %lld%%"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

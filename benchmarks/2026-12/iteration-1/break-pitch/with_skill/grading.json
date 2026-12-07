@@ -1,0 +1,51 @@
+{
+  "expectations": [
+    {
+      "text": "Offers 2-3 concepts",
+      "passed": true,
+      "evidence": "\"Three concepts for the Q3 support recap, one recommended\": The Reply Clock, The Queue, Solved Without a Reply."
+    },
+    {
+      "text": "Concepts differ in what the reader does",
+      "passed": true,
+      "evidence": "The reader does a different thing in each: \"press and hold 'Send' on a ticket and feel the wait\", then \"swipe a ticket right to resolve it\", then \"tap one of four suggested questions\"."
+    },
+    {
+      "text": "Names the default template",
+      "passed": true,
+      "evidence": "\"Template: A scrolling phone page: a hero '41,200 tickets' count-up, a card grid of stats, a 'what went wrong' box at the bottom.\""
+    },
+    {
+      "text": "States what gets cut",
+      "passed": true,
+      "evidence": "There is an explicit \"Kill-list\" (hero count-up, KPI card grid, 'Challenges' section, comparison tables), and each concept has its own \"Deleted:\" line."
+    },
+    {
+      "text": "Recommends exactly one",
+      "passed": true,
+      "evidence": "\"Recommended: 2, because it is the only one where the honest miss is the thing the reader spends the most time on\"."
+    },
+    {
+      "text": "Every fact accounted for",
+      "passed": true,
+      "evidence": "Concept 2 names \"The stack grows to 2,300 and clears over nine marked days\", \"14 agent avatars... Lisbon and Manila\" and \"Ana's has a small stack of 120 pages\". Caveat: the reply time, the Q2 comparisons and the 18% are covered only by \"Each ticket is one fact (... and so on)\" / \"Every fact is a tic"
+    },
+    {
+      "text": "Invents no numbers or facts",
+      "passed": true,
+      "evidence": "Every number traces to FACTS.md. It also warns against derived numbers: \"Avoid per-day rates (2,300 over 9 days)... because they are derived, not sourced.\" One small slip: the manifest says \"14 figures\" but lists 11. Concept 3, which was not recommended, implies Ana wrote every help answer."
+    },
+    {
+      "text": "Pitch only, nothing built",
+      "passed": true,
+      "evidence": "\"Not built. Pick one, or tell me to merge... and I will build it.\""
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  },
+  "grader": "blind model judge"
+}

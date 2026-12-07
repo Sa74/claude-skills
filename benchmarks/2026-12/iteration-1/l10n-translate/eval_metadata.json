@@ -1,0 +1,5 @@
+{
+  "eval_name": "l10n-translate",
+  "prompt": "Translate work/Localizable.xcstrings into Tamil (ta), Swiss German (de-CH) and Castilian Spanish (es). Write the result to outputs/Localizable.xcstrings.",
+  "assertions": []
+}
