@@ -3,6 +3,7 @@
 <p align="center">
   <a href="#-install"><img src="https://img.shields.io/badge/⚡_Install-0c0a09?style=for-the-badge" alt="Install" /></a>&nbsp;
   <a href="#-the-skills"><img src="https://img.shields.io/badge/✨_Skills-6366f1?style=for-the-badge" alt="Skills" /></a>&nbsp;
+  <a href="#-commands"><img src="https://img.shields.io/badge/⌨️_Commands-0ea5e9?style=for-the-badge" alt="Commands" /></a>&nbsp;
   <a href="#-benchmarks"><img src="https://img.shields.io/badge/📊_Benchmarks-f59e0b?style=for-the-badge" alt="Benchmarks" /></a>&nbsp;
   <a href="#-before-and-after"><img src="https://img.shields.io/badge/🔁_Before_%2F_After-10b981?style=for-the-badge" alt="Before and after" /></a>&nbsp;
   <a href="#-how-a-skill-gets-tuned"><img src="https://img.shields.io/badge/🛠_Method-ef4444?style=for-the-badge" alt="Method" /></a>
@@ -37,6 +38,8 @@ npx skills add Sa74/claude-skills --skill readme
 
 Add `-g` to install for every project instead of the current one.
 
+Two skills were renamed in December 2026: `readme-writer` is now `readme`, and `break-the-template` is now `break`. An install under the old name keeps working but no longer updates; install the new name and delete the old folder.
+
 <details>
 <summary><b>Requirements and where settings live</b> — <i>two skills need two CLI tools; nothing about your project is built in</i></summary>
 
@@ -67,10 +70,14 @@ The other five need nothing beyond the agent itself.
 > **📝 [`readme`](skills/readme)**
 >
 > Writing or modernising a README for any kind of project, with a library of visual patterns.
+>
+> [8 commands](#readme-commands): `init` · `write` · `svg` · `critique` · `audit` · `distill` · `bolder` · `polish`
 
 > **🎨 [`break`](skills/break)**
 >
 > Turning template-shaped work (articles, pages, decks, docs) into something people want to read or use.
+>
+> [6 commands](#break-commands): `diagnose` · `pitch` · `build` · `escalate` · `style` · `check`
 
 </td>
 <td width="50%" valign="top">
@@ -105,6 +112,66 @@ The other five need nothing beyond the agent itself.
 | `localization-professional` | UI strings, `.strings`, `.stringsdict`, `.xliff`, Tamil purity, German compounds, Spanish register, English variants |
 | `release-orchestrator` | "Release this", "ship v0.x", "draft release notes", or a readiness check on its own |
 | `github-ga4-release-dashboard` | "How is the release doing", adoption per version, download counts, "refresh the dashboard" |
+
+</details>
+
+---
+
+<a name="-commands"></a>
+
+## ⌨️ Commands
+
+Every skill still loads when you ask for something in plain words. Two of them, `readme` and `break`, also take commands, so you can ask for one exact move instead of describing it:
+
+```text
+/readme                     what can this do? (suggests the next step for this repo)
+/readme audit README.md     one command, one target
+/break pitch the Q3 recap
+```
+
+On Codex, type `$readme` instead of `/readme`.
+
+- **The skill name alone** lists the commands and recommends one or two from what is in front of it: a missing README, a draft, feedback on an earlier version. It runs nothing until you pick.
+- **A command** loads only the playbook for that move, so the agent follows its steps and its report format.
+- **A plain request** still runs the full flow, exactly as before: "write a README" runs `write`, "make this less boring" runs `build`.
+
+<a name="readme-commands"></a>
+<details>
+<summary><b><code>/readme</code> commands</b> — <i>plan, build, review, refine</i></summary>
+
+<br/>
+
+| Command | What it does |
+|:---|:---|
+| `init` | Reads the repo once and writes a fact sheet to `.skill-context/readme.md`: every number with its source, brand assets not to touch, install methods, facts to confirm. Every other command reads it |
+| `write [section]` | Writes a new README, or rebuilds an existing one or one section of it |
+| `svg <what>` | Makes one SVG asset, checks it with `xmllint`, renders it and embeds it with alt text |
+| `critique [file]` | A scored review out of 36: hook, repetition, lost content, creative value, truth. Findings ranked P0 to P3 |
+| `audit [file]` | Twelve checks you can prove with a command: missing files, invalid SVG, a number shown twice, install steps in two places, dead anchors, missing alt text |
+| `distill [section]` | Shorter and faster to scan, with every fact kept |
+| `bolder [section]` | Adds visual identity to a README that is correct but flat |
+| `polish [file]` | The last pass before publishing: audit, fix the critique's P0 and P1, check every fact, look at the render |
+
+Usual order: `init`, `write`, `critique`, `polish`.
+
+</details>
+
+<a name="break-commands"></a>
+<details>
+<summary><b><code>/break</code> commands</b> — <i>plan, build, check, escalate</i></summary>
+
+<br/>
+
+| Command | What it does |
+|:---|:---|
+| `diagnose [piece]` | Names the template the piece is about to become, lists what to delete, and writes down every fact. Builds nothing |
+| `pitch [piece]` | Two or three concepts that differ in what the audience does, and one recommendation |
+| `build [piece]` | The whole method: diagnose, pitch, pick, build, look at it, check it |
+| `escalate [piece]` | For "it's still the same": says which rung the piece is on and jumps up one |
+| `style <name> [piece]` | Builds in a named style (anime, flipbook, cartoon, notebook sketch, line) and tests 3–5 beats first |
+| `check [piece]` | Thirteen tests on a finished piece, from "every fact present" to "reduced motion freezes everything", ranked P0 to P3 |
+
+Usual order: `diagnose`, `pitch`, `build`, `check`, then `escalate` if the feedback is "same again".
 
 </details>
 
