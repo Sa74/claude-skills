@@ -1,0 +1,11 @@
+{
+  "skill": "break-the-template",
+  "commands": {
+    "diagnose": { "group": "Plan", "description": "Name the template, write the kill-list, fact manifest and time budget. No building.", "argumentHint": "[piece]" },
+    "pitch": { "group": "Plan", "description": "2-3 concepts that differ in what the audience does, one recommended.", "argumentHint": "[piece]" },
+    "build": { "group": "Build", "description": "The whole method: diagnose, pitch, pick, build, verify, check.", "argumentHint": "[piece]" },
+    "escalate": { "group": "Refine", "description": "For 'it's still the same': place the piece on the rung ladder and jump.", "argumentHint": "[piece]" },
+    "style": { "group": "Build", "description": "Build in a named style (anime, flipbook, cartoon, notebook sketch, line).", "argumentHint": "<style> [piece]" },
+    "check": { "group": "Evaluate", "description": "Self-tests and floors on a finished piece, ranked P0-P3.", "argumentHint": "[piece]" }
+  }
+}

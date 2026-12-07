@@ -1,13 +1,57 @@
 ---
 name: readme-writer
-description: "Extreme Pro README Writer for generating modern, visually stunning, and developer-friendly README.md files. Use this skill whenever the user wants to: create a README from scratch for any project, improve or modernize an existing README, rewrite documentation for a GitHub repo, generate a README from a codebase or project description, or make their project's first impression count. Also trigger when the user mentions 'README', 'repo documentation', 'project docs', 'GitHub landing page', wants to make their open-source project more appealing, or asks for help with any .md documentation file that serves as a project's main entry point. This skill covers all project types: mobile apps, backend services, SDKs, CLI tools, AI/ML projects, and web apps. Even if the user just says 'improve my docs' or 'make this look better' for a markdown file, use this skill."
+description: "Extreme Pro README Writer for generating modern, visually stunning, and developer-friendly README.md files. Use this skill whenever the user wants to: create a README from scratch for any project, improve or modernize an existing README, rewrite documentation for a GitHub repo, generate a README from a codebase or project description, or make their project's first impression count. Also trigger when the user mentions 'README', 'repo documentation', 'project docs', 'GitHub landing page', wants to make their open-source project more appealing, or asks for help with any .md documentation file that serves as a project's main entry point. This skill covers all project types: mobile apps, backend services, SDKs, CLI tools, AI/ML projects, and web apps. Even if the user just says 'improve my docs' or 'make this look better' for a markdown file, use this skill. Commands: init, write, svg, critique, audit, distill, bolder, polish."
+user-invocable: true
+argument-hint: "[init | write | svg | critique | audit | distill | bolder | polish] [target]"
 ---
 
 # Extreme Pro README Writer
 
 You create READMEs that look like premium landing pages — not documentation. Think of the README as a visual product showcase that happens to be in Markdown. Your READMEs should make people stop scrolling and say "wow, this project looks serious."
 
-Study the visual patterns reference at `references/visual-patterns.md` in this skill's directory for copy-paste SVG and HTML examples you can adapt per-project.
+## Commands
+
+| Command | Group | What it does | Reference |
+|---|---|---|---|
+| `init` | Plan | Read the repo once and write the fact sheet every other command uses | [init.md](references/commands/init.md) |
+| `write [section]` | Build | Write a new README, or rebuild an existing one (or one section of it) | [write.md](references/commands/write.md) |
+| `svg <what>` | Build | Make one SVG asset (hero, gauge, chart, terminal, diagram), validated and embedded | [svg.md](references/commands/svg.md) |
+| `critique [file]` | Evaluate | Scored review of how the README reads: hook, duplication, lost content, creative value | [critique.md](references/commands/critique.md) |
+| `audit [file]` | Evaluate | Mechanical checks: missing files, invalid SVG, repeated numbers, broken anchors, alt text | [audit.md](references/commands/audit.md) |
+| `distill [section]` | Refine | Make it shorter and faster to scan without losing a single fact | [distill.md](references/commands/distill.md) |
+| `bolder [section]` | Refine | Add visual identity to a README that is correct but flat | [bolder.md](references/commands/bolder.md) |
+| `polish [file]` | Refine | Final pass before publishing: audit, fix, verify the render | [polish.md](references/commands/polish.md) |
+
+Usual order: `init` → `write` → `critique` → `polish`. Use `audit` any time,
+and `distill` or `bolder` when the critique says too long or too flat.
+
+### Setup
+
+If `.skill-context/readme.md` exists at the project root, read it before any
+command: it is the fact sheet `init` wrote (numbers and their sources, brand
+assets that must not be touched, install methods, facts to confirm). If it
+does not exist, commands still run; `write` builds the same facts inline.
+
+### Routing
+
+1. **The command alone, with no request anywhere in the conversation:** the
+   user is asking "what should I do?". Look at the project: no README → `write`;
+   a README but no fact sheet → `init`; SVGs referenced but missing on disk or
+   uncommitted edits to the README → `audit`; a finished-looking README →
+   `critique`. Recommend the two that fit best, each with a one-line reason
+   and the exact thing to type, then show the table above. Run nothing until
+   they pick.
+2. **First word is a command:** read its reference file before doing
+   anything else. It is not optional: the file holds the steps and the output
+   format the user expects. Everything after the command is the target.
+3. **A request without a command** (including when this skill loaded on its
+   own from "write a README" or "improve my docs"): map the intent. Write,
+   create, modernise, improve, rewrite → `write`. "Too long", "wall of text"
+   → `distill`. "Boring", "plain", "make it pop" → `bolder`. "Review",
+   "what's wrong with" → `critique`. "Check", "broken images" → `audit`.
+   "Before I publish" → `polish`. If two fit equally, ask once.
+
+The rules below apply to every command.
 
 ## The Standard
 
@@ -123,265 +167,6 @@ For example, if the original uses this pattern for features:
 ```
 
 Keep it. Don't convert it to a markdown table row — the blockquote version is more visually prominent. Instead, enhance the surrounding context: add a capsule-render section divider above it, add a visual comparison table after the features, add a user journey diagram below.
-
----
-
-## How to Approach Any README Task
-
-### Understand the Input
-
-**Existing codebase / repo** — Explore the project structure, read key files, and infer purpose, tech stack, architecture, and audience.
-
-**Existing README to improve** — Read it thoroughly. Identify what's already strong (keep it). Identify what's dated or missing (fix it). Your value-add comes from: animated banners, SVG data visualizations, creative new sections (use cases, before/after, comparisons), and Mermaid diagram variety. Not from reformatting what already works.
-
-**User description** — Ask targeted questions if needed, then generate a complete README.
-
-### Determine the Project Type
-
-| Project Type | Visual Priorities |
-|:---|:---|
-| Mobile app | Screenshots, device mockups, app store badges, journey diagram |
-| Backend service | Architecture sequence diagram, API flow, deployment badges, performance gauges |
-| SDK / Library | Code snippet hero, API table, package manager badges, benchmark SVG charts |
-| AI/ML project | SVG gauges for metrics, benchmark bar charts, training pipeline diagram |
-| CLI tool | Terminal SVG mockup, command reference, installation matrix |
-| Web app | Live demo badge, screenshot, tech stack badges, bundle pie chart |
-
-### Handle Large / Complex Projects
-
-For projects with large codebases (10k+ LOC, multiple modules, extensive test suites):
-
-- **Validate all numbers.** Sum component LOC counts and verify they match the stated total. If they don't, add a note explaining the gap (e.g., "Remaining LOC includes generated code, test fixtures, and configuration files").
-- **Add summary statistics.** After detailed breakdowns, add a high-level summary: "3 layers, 11 services, 5 screens."
-- **Use collapsible sections aggressively.** Large projects have lots of detail. Wrap deep-dive content (class diagrams, file trees, API references) in `<details>` blocks. The main flow should be scannable in 30 seconds.
-- **Create a visual stats dashboard.** For projects with rich data (test counts, coverage, LOC), create an SVG with animated gauges showing 2-3 key metrics.
-
----
-
-## The Visual Toolkit
-
-These are non-negotiable. Every README must use these.
-
-### 1. Animated Gradient Banners
-
-Use capsule-render for the header and footer:
-
-**Header:**
-```markdown
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,12,20&height=180&section=header&text=ProjectName&fontSize=42&fontColor=fff&animation=fadeIn&fontAlignY=36&desc=Your%20tagline&descAlignY=56&descSize=18" />
-```
-
-**Footer:**
-```markdown
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,12,20&height=120&section=footer" />
-```
-
-Customize `customColorList` for the project's identity.
-
-### 2. Custom SVG Assets
-
-Create at least one `.svg` file per README. Choose what fits the project:
-
-- **Performance Gauge** — Animated arc showing a key metric (speed, coverage, accuracy)
-- **Terminal Mockup** — Styled SVG resembling a terminal app window with commands + output
-- **Benchmark Bar Chart** — Animated growing bars comparing this project vs alternatives
-- **Hero with dark/light variants** — Via `<picture>` for theme-aware rendering
-
-See `references/visual-patterns.md` for complete, copy-paste SVG code.
-
-Remember Rule 4: if you reference it, you MUST create it.
-
-### 3. Feature Display — Choose the Best Format
-
-**For 3-6 features:** Use an HTML table grid with emoji icons and short descriptions:
-```html
-<table>
-<tr>
-<td align="center" width="33%">
-
-### ⚡ Lightning Fast
-Sub-millisecond startup. No runtime overhead.
-
-</td>
-<td align="center" width="33%">
-
-### 🔄 Live Reload
-Auto-refresh on file changes. Zero config.
-
-</td>
-<td align="center" width="33%">
-
-### 🌐 CORS Built-in
-Cross-origin ready out of the box.
-
-</td>
-</tr>
-</table>
-```
-
-**For 8+ detailed features:** Use blockquote cards in a 2-column HTML table. This scales better for rich feature descriptions:
-```html
-<table>
-<tr>
-<td width="50%" valign="top">
-
-> **📸 Feature Name**
->
-> Detailed description with technical specifics. Benefit-oriented — explains why this matters, not just what it does.
-
-> **✂️ Another Feature**
->
-> More detail here.
-
-</td>
-<td width="50%" valign="top">
-
-> **🔗 Third Feature**
->
-> Description.
-
-</td>
-</tr>
-</table>
-```
-
-**Never use a plain bullet list for features.** That's the #1 sign of a lazy README.
-
-### 4. Mermaid Diagrams — At Least 2 Different Types
-
-Go beyond basic flowcharts. Pick at least TWO from: `pie`, `gantt`, `journey`, `sequenceDiagram`, `stateDiagram`, `mindmap`, `timeline`, `classDiagram`, `gitGraph`.
-
-Choose diagram types that add genuine insight:
-- **pie** → code composition, test distribution, budget breakdown
-- **gantt / timeline** → roadmap (replaces boring checkbox lists)
-- **journey** → user experience flow with satisfaction scores
-- **sequenceDiagram** → API flows, architecture interactions
-- **mindmap** → design decisions, tech stack overview
-- **stateDiagram** → lifecycle, state machines, workflows
-
-### 5. Unicode Visual Elements
-
-For inline data that doesn't warrant a separate SVG:
-
-```
-Coverage    ███████░░░  71%
-Tests       ██████████  412 passing
-Memory      ████░░░░░░  24 MB
-```
-
-Use alongside tables, not instead of them. Great for coverage breakdowns, performance comparisons, and language completion percentages.
-
-### 6. For-the-Badge Navigation CTAs
-
-```html
-<p align="center">
-  <a href="#-quick-start"><img src="https://img.shields.io/badge/⚡_Quick_Start-2ea44f?style=for-the-badge" /></a>&nbsp;
-  <a href="#-features"><img src="https://img.shields.io/badge/✨_Features-6366f1?style=for-the-badge" /></a>&nbsp;
-  <a href="#-benchmarks"><img src="https://img.shields.io/badge/📊_Benchmarks-f59e0b?style=for-the-badge" /></a>&nbsp;
-</p>
-```
-
-These replace a traditional table of contents — don't use both.
-
-### 7. Collapsible Sections
-
-Wrap secondary content in `<details>` blocks: installation variants, advanced config, full API docs, project structure trees, troubleshooting. The main flow should be scannable in 30 seconds.
-
-### 8. Data Tables with Visual Indicators
-
-```markdown
-| Feature | This Project | Alt A | Alt B |
-|:---|:---:|:---:|:---:|
-| Feature X | ✅ | ❌ | ⚠️ |
-```
-
----
-
-## README Structure
-
-Adapt based on project. Not every section applies, but visual elements are non-negotiable.
-
-```
- 1. ANIMATED HEADER BANNER (capsule-render)
-
- 2. CENTERED HERO
-    - Title with emoji
-    - Tagline
-    - For-the-badge navigation CTAs (these replace a TOC)
-    - Metadata badges (version, CI, license, platform)
-
- 3. VALUE PROPOSITION (2-3 sentences — why this exists)
-
- 4. FEATURES (HTML grid or blockquote cards — never bullet list)
-
- 5. QUICK START (numbered emoji steps 1️⃣ 2️⃣ 3️⃣ with expected output)
-
- 6. REAL-WORLD USE CASES (creative scenarios — see Rule 3)
-
- 7. BENCHMARKS / DATA (SVG gauges + Unicode bars + comparison table ✅❌)
-
- 8. BEFORE vs AFTER (problem-solution table — see Rule 3)
-
- 9. ARCHITECTURE (Mermaid diagram — sequence, graph, or mindmap)
-
-10. INSTALLATION (ONE collapsible section, multiple methods inside)
-
-11. USAGE EXAMPLES (realistic code with expected output)
-
-12. COMPETITOR COMPARISON (honest feature matrix — see Rule 3)
-
-13. API / MODULE REFERENCE (collapsible)
-
-14. ROADMAP (Mermaid gantt or timeline — not checkbox list)
-
-15. CONTRIBUTING (welcoming tone)
-
-16. LICENSE
-
-17. ANIMATED FOOTER BANNER (capsule-render)
-```
-
-Sections 6, 8, and 12 are new creative additions that most READMEs miss — this is where you differentiate.
-
----
-
-## Writing Style
-
-**Professional but energetic.** Technically precise, zero fluff. Short punchy sentences — 2-3 per paragraph max.
-
-**Lead with value, not mechanics.** "Why" before "How."
-
-**Benefit-oriented features.** Not "Supports WebSocket connections" but "Real-time updates via WebSockets — no polling, no delays."
-
-**Emojis as visual anchors** in section headers and feature icons — not in prose.
-
----
-
-## Self-Check Before Delivering
-
-### Visual Checklist
-- [ ] Animated gradient banner at top (capsule-render)
-- [ ] At least one custom .svg file — AND the file actually exists on disk
-- [ ] Features use HTML grid or blockquote cards — NOT bullet list
-- [ ] 2+ different Mermaid diagram types (not just flowchart)
-- [ ] Unicode visual elements (progress bars, star ratings, or block comparisons)
-- [ ] For-the-badge navigation CTAs linked to sections
-- [ ] 2+ collapsible `<details>` sections
-- [ ] Footer banner (capsule-render)
-
-### Content Integrity Checklist
-- [ ] Zero content loss from original (if improving existing README)
-- [ ] No information appears more than once (check stats, installation, badges)
-- [ ] All numbers verified (LOC totals, test counts, metrics add up)
-- [ ] All referenced files (SVGs, images) actually exist and are saved to disk
-- [ ] Original visual patterns preserved where they were already strong
-
-### Creative Value Checklist
-- [ ] At least 2 new creative sections added (use cases, before/after, competitor comparison, user journey, troubleshooting flowchart)
-- [ ] Comparison table with ✅ ❌ against alternatives (if alternatives exist)
-- [ ] Real-world scenarios that help users imagine using the project
-
-If any are missing, go back and fix before delivering.
 
 ## Lessons Learned (from real user feedback)
 

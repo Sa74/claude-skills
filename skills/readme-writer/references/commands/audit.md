@@ -1,0 +1,47 @@
+# audit
+
+Mechanical checks you can prove with a command. Run them, report, then fix
+only if the user asks (or `write`/`polish` called this step).
+
+## Checks
+
+Run from the README's folder. Each check names the rule it enforces.
+
+1. **Referenced files exist** (Rule 4). Every local `src=`, `srcset=` and
+   `](./…)` target is on disk.
+   `grep -oE '(src|srcset)="[^"]+"|\]\([^)#]+\)' README.md` then test each
+   local path.
+2. **SVGs are valid XML** (L6). `xmllint --noout` on every referenced SVG.
+3. **No emoji or `&nbsp;` in SVGs** (L6). Search each SVG for `&nbsp;` and
+   for characters above U+2600 outside numeric entities.
+4. **Light and dark pairs complete** (Rule 4). Every `-light.svg` has its
+   `-dark.svg` and the reverse.
+5. **Each number once** (Rule 2). List every number of 3+ digits or with a
+   unit or `%`; any value outside version strings and code blocks that
+   appears more than once is a finding (show each location).
+6. **Install in one place** (Rule 2). Install commands (`brew install`,
+   `npm i`, `cargo install`, `pip install`, `curl … | sh`, `go install`)
+   appear in one section only.
+7. **TOC or nav badges, not both** (Rule 2).
+8. **One hero** (Rule 2). At most one of: capsule-render header, hero SVG,
+   hero `<picture>`.
+9. **Anchors resolve.** Every `#anchor` link matches a heading (GitHub
+   slug rules: lowercase, spaces to `-`, punctuation dropped, emoji dropped
+   but the leading `-` kept).
+10. **Alt text.** Every `<img>` has a non-empty `alt` except purely
+    decorative banners, which use `alt=""`.
+11. **Mermaid fences parse.** Each ```` ```mermaid ```` block starts with a
+    known diagram type.
+12. **Features are not a bullet list** (toolkit 3).
+
+## Output
+
+```
+Audit: <n> checks, <n> passed
+FAIL  1 Referenced files: ./assets/gauge.svg missing (line 42)
+FAIL  5 Numbers: "412" ×3 (lines 8, 51, 210)
+pass  2 SVG valid (3 files)
+...
+```
+
+Every FAIL gives the line and the fix. Never report a pass you did not run.

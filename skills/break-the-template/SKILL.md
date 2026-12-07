@@ -11,7 +11,10 @@ description: >
   something is presented; and whenever you're about to produce a
   heading-paragraph-figure document for content that deserves better. Even if
   the user only hints at wanting more visual storytelling or shorter reading
-  time, use this skill before writing a single section.
+  time, use this skill before writing a single section. Commands: diagnose,
+  pitch, build, escalate, style, check.
+user-invocable: true
+argument-hint: "[diagnose | pitch | build | escalate | style | check] [target]"
 ---
 
 # Break the Template
@@ -22,6 +25,39 @@ exists because that instinct is strong, invisible to you, and almost always
 wrong for this kind of request. It was distilled from a real session where it
 took an author four rejected attempts to escape their own template — the
 lessons below are what finally worked.
+
+## Commands
+
+| Command | What it does | Reference |
+|---|---|---|
+| `diagnose [piece]` | Name the template, write the kill-list and the fact manifest. No building | [diagnose.md](references/commands/diagnose.md) |
+| `pitch [piece]` | 2–3 concepts with different consumption models, one recommended | [pitch.md](references/commands/pitch.md) |
+| `build [piece]` | The whole method: diagnose, pitch, pick, build, verify, check | [build.md](references/commands/build.md) |
+| `escalate [piece]` | The feedback was "it's still the same": find the current rung, jump one | [escalate.md](references/commands/escalate.md) |
+| `style <name> [piece]` | Build in a named style (anime, flipbook, cartoon, notebook sketch, line) | [style.md](references/commands/style.md) |
+| `check [piece]` | Run the self-tests and floors on a finished piece; ranked findings | [check.md](references/commands/check.md) |
+
+Usual order: `diagnose` → `pitch` → `build` → `check`, then `escalate` if the
+feedback is "same again". `build` runs the first two itself.
+
+### Routing
+
+1. **The command alone, with no request anywhere in the conversation:** the
+   user is asking "what can this do?". Look at what is in front of you (a
+   draft, a brief, feedback on an earlier version) and recommend the one or
+   two commands that fit, each with a one-line reason and the exact thing to
+   type. Then show the table above. Run nothing until they pick.
+2. **First word is a command:** read its reference file before doing
+   anything else. It is not optional: the file holds the steps and the output
+   format the user expects. Everything after the command is the target.
+3. **A request without a command** (including when this skill loaded on its
+   own from a request like "make this more engaging"): map the intent.
+   "Still the same", "still reads like an article" → `escalate`. A style word
+   ("anime", "flipbook", "cartoon", "sketch") → `style`. "Does this work?",
+   "review this" → `check`. "Give me ideas" → `pitch`. Anything that asks
+   for the thing itself → `build`. If two fit equally, ask once.
+
+The rest of this file is the method every command uses. Read it all.
 
 ## The trap you are in (read this first)
 
@@ -156,6 +192,17 @@ styling  →  structure  →  consumption model  →  medium
 
 Most "make it engaging" requests are solved at rung 3 or 4. If you've
 been asked twice and you're still at rung 1–2, jump straight to 4.
+
+## When a named style is requested
+
+"Anime", "flipbook", "cartoon", "notebook sketch" and similar words name a
+specific set of traits, not a palette. Use the `style` command, which reads
+`references/named-styles.md`: write the style's defining traits, make each
+one visible or interactive in the build, and if unsure, ship a very basic
+3–5-beat test first and ask whether it matches. A re-skin (new colours,
+thicker strokes, one transition) is not the style, and neither are new gags
+on the same drawing. Some words ("cartoon") cover several looks: ask which,
+or ask for a favourite example.
 
 ## Self-tests before you ship
 
