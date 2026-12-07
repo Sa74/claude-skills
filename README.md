@@ -55,13 +55,50 @@ The other four need nothing beyond the agent itself.
 
 ## ✨ The skills
 
-| Skill | Use it for | Try first |
-|:---|:---|:---|
-| 🍎 [`apple`](skills/apple) | Architecture, code and review on any Apple platform, with working rules for indie macOS apps | [`/apple review`](#apple-commands) |
-| 📝 [`readme`](skills/readme) | Writing or fixing a project README | [`/readme audit`](#readme-commands) |
-| 🎨 [`break`](skills/break) | Pages, posts and docs that read like a template | [`/break pitch`](#break-commands) |
-| 🌐 [`l10n`](skills/l10n) | App UI in Tamil, English, Spanish and German | [`/l10n audit`](#l10n-commands) |
-| 🚀 [`release`](skills/release) | Shipping a release, from notes to the update feed, and a downloads dashboard | [`/release ship`](#release-commands) |
+<table>
+<tr>
+<td width="50%" valign="top">
+
+> **🍎 [`apple`](skills/apple)**
+>
+> Principal-level engineering across macOS, iOS, iPadOS, tvOS, watchOS and visionOS: architecture, Swift, per-platform guidance, design systems, testing and distribution. 12 reference files, plus working rules for an indie macOS app: system-extension and kernel-level guidance, DMG and App Store distribution.
+>
+> [10 commands](#apple-commands): `init` · `shape` · `structure` · `build` · `test` · `modernize` · `review` · `audit` · `harden` · `ship`
+
+> **📝 [`readme`](skills/readme)**
+>
+> Writing or modernising a README for any kind of project, with a library of visual patterns.
+>
+> [8 commands](#readme-commands): `init` · `write` · `svg` · `critique` · `audit` · `distill` · `bolder` · `polish`
+
+> **🎨 [`break`](skills/break)**
+>
+> Turning template-shaped work (articles, pages, decks, docs) into something people want to read or use.
+>
+> [6 commands](#break-commands): `diagnose` · `pitch` · `build` · `escalate` · `style` · `check`
+
+</td>
+<td width="50%" valign="top">
+
+> **🌐 [`l10n`](skills/l10n)**
+>
+> Localising macOS and iOS app UI across Tamil, English (US, UK, AU), Spanish (Spain, Latin America) and German (DE, AT, CH), with a strict no-transliteration rule for Tamil.
+>
+> [6 commands](#l10n-commands): `init` · `translate` · `review` · `variants` · `glossary` · `audit`
+
+> **🚀 [`release`](skills/release)**
+>
+> Shipping an app release end to end: release notes, version bump, readiness checks, your release command, the CI build, publishing and the update-feed check. Asks about your setup on first use.
+>
+> [7 commands](#release-commands): `setup` · `preflight` · `notes` · `bump` · `ship` · `verify` · `dashboard`
+
+> **📈 [`release dashboard`](skills/release/references/commands/dashboard.md)**
+>
+> A local HTML dashboard of release downloads from GitHub Releases, with optional active users by version from Google Analytics 4 (which covers Firebase Analytics). No other release hosts or analytics tools. Part of `release`; asks about its own setup on first use.
+
+</td>
+</tr>
+</table>
 
 <details>
 <summary><b>When does each one load?</b> — <i>the trigger phrases, in one table</i></summary>
