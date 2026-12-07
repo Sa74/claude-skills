@@ -58,10 +58,6 @@ The other four need nothing beyond the agent itself.
 
 Each card quotes one run of the same task without the skill (red) and with it (green).
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
 > **🍎 [`apple`](skills/apple)**
 >
 > Principal-level engineering across macOS, iOS, iPadOS, tvOS, watchOS and visionOS: architecture, Swift, per-platform guidance, design systems, testing and distribution. 12 reference files, plus working rules for an indie macOS app: system-extension and kernel-level guidance, DMG and App Store distribution.
@@ -101,9 +97,6 @@ Each card quotes one run of the same task without the skill (red) and with it (g
 >
 > [6 commands](#break-commands): `diagnose` · `pitch` · `build` · `escalate` · `style` · `check`
 
-</td>
-<td width="50%" valign="top">
-
 > **🌐 [`l10n`](skills/l10n)**
 >
 > Localising macOS and iOS app UI across Tamil, English (US, UK, AU), Spanish (Spain, Latin America) and German (DE, AT, CH), with a strict no-transliteration rule for Tamil. Reads the app first, so each string uses its vocabulary and fits the screen it appears on.
@@ -133,10 +126,6 @@ Each card quotes one run of the same task without the skill (red) and with it (g
 > **📈 [`release dashboard`](skills/release/references/commands/dashboard.md)**
 >
 > A local HTML dashboard of release downloads from GitHub Releases, with optional active users by version from Google Analytics 4 (which covers Firebase Analytics). No other release hosts or analytics tools. Part of `release`; asks about its own setup on first use.
-
-</td>
-</tr>
-</table>
 
 <details>
 <summary><b>When does each one load?</b> — <i>the trigger phrases, in one table</i></summary>
