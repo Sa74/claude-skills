@@ -1,33 +1,51 @@
 # audit
 
-Mechanical checks you can prove with a script. Run them on the path given
-(default: every string file). Report every hit with file, key and locale;
-never report a pass you did not run.
+Mechanical checks you can prove with a script. Report every hit with file,
+key and locale; never report a pass you did not run.
 
-## Checks
+## 1. Run the script
 
-| # | Rule (SKILL.md) | Check |
+```bash
+python3 <this skill's directory>/scripts/audit.py [path] --keep "<App Name>"
+```
+
+It reads `.xcstrings`, `.strings` and `.stringsdict` (locales from the
+catalog or the `<locale>.lproj` folder). Pass every do-not-translate term from
+`.skill-context/l10n.md` as `--keep` (or one per line with `--keep-file`);
+the skill's own Do-Not-Translate list is built in. No dependencies beyond
+Python 3.9.
+
+| Rule | Skill rule | Severity |
 |---|---|---|
-| 1 | Format Specifier Preservation | Each translation has the same multiset of specifiers as its source (`%@`, `%d`, `%lld`, `%1$@`…) |
-| 2 | Positional specifiers | When a translation reorders specifiers, they are positional (`%1$@`) |
-| 3 | Zero Latin Characters (Tamil) | `[A-Za-z]` in a `ta` string outside specifiers, unit symbols and do-not-translate names |
-| 4 | Script Rules (Tamil) | Characters outside U+0B80–U+0BFF, ASCII digits, punctuation and spaces (Devanagari, Grantha, Cyrillic) |
-| 5 | de_CH | `ß` in any `de_CH` string |
-| 6 | Stringsdict plurals | Each plural rule has the CLDR categories its locale needs (es: one, many, other) |
-| 7 | Key parity | Keys in the source locale missing from a target, and keys only in a target |
-| 8 | Do-not-translate | Names on the list (SKILL.md and project file) present unchanged where the source has them |
-| 9 | Unit symbols | `ஹெர்ட்ஸ்`, `கிலோஹெர்ட்ஸ்`, `டெசிபெல்` in Tamil strings |
-| 10 | Empty or untranslated | Target string empty or identical to the source (outside names and symbols) |
+| `l10n-specifiers` | Format Specifier Preservation | error |
+| `l10n-positional` | Positional specifiers when order changes | error |
+| `l10n-latin-in-tamil` | Zero Latin Characters (Tamil) | error |
+| `l10n-tamil-script` | Script Rules (Tamil) | error |
+| `l10n-tamil-unit-transliteration` | Unit Symbols | error |
+| `l10n-de-ch-eszett` | de_CH | error |
+| `l10n-plural-categories` | CLDR plural categories (es: one, many, other) | error |
+| `l10n-key-parity` | Every key in every locale | error |
+| `l10n-untranslated` | Target identical to source | warning |
 
-Write a short script for checks 1–7 rather than reading by eye; Python's
-`plistlib` reads `.stringsdict`, `json` reads `.xcstrings`.
+A finding that is right to keep (a name, a symbol) gets
+`claude-skills-disable <rule-id>` in the key's comment, or the term goes on
+the `--keep` list and into the context file.
+
+## 2. By hand
+
+- **Do-not-translate terms changed:** names on the list present unchanged
+  wherever the source has them.
+- **Every `l10n-untranslated` warning:** a name or symbol is fine; anything
+  else is a missing translation.
+
+If Python is not available, run the same checks by reading the files and say so.
 
 ## Output
 
 ```
-Audit: 10 checks, <n> strings, <locales>
-FAIL 1 specifiers: Localizable.xcstrings "device_error" ta: source %@ %d, found %@
-FAIL 3 Latin in Tamil: "buffer_label" ta: "Buffer அளவு"
-pass 5 de_CH ß
+Audit: 9 rules, <n> files, <locales>
+error [l10n-specifiers] Localizable.xcstrings:41 "device_error" ta: source has %@ %d, found %@
+error [l10n-latin-in-tamil] Localizable.xcstrings:88 "buffer_label" ta: Latin Buffer in 'Buffer அளவு'
+pass l10n-de-ch-eszett
 ...
 ```

@@ -1,0 +1,26 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Channel": {
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "தடம்"
+          }
+        }
+      }
+    },
+    "🎙️ Microphone": {
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎙️ ஒலிவாங்கி"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

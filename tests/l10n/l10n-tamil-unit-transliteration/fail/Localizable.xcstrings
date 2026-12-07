@@ -1,0 +1,16 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ Hz": {
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ஹெர்ட்ஸ்"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
