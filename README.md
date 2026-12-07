@@ -1,13 +1,6 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=2,12,20&height=190&section=header&text=claude-skills&fontSize=46&fontColor=fff&animation=fadeIn&fontAlignY=36&desc=Five%20skills%20for%20coding%20agents%2C%20each%20one%20written%20after%20something%20broke&descAlignY=58&descSize=16" alt="" />
+# claude-skills
 
-<p align="center">
-  <a href="#-install"><img src="https://img.shields.io/badge/⚡_Install-0c0a09?style=for-the-badge" alt="Install" /></a>&nbsp;
-  <a href="#-the-skills"><img src="https://img.shields.io/badge/✨_Skills-6366f1?style=for-the-badge" alt="Skills" /></a>&nbsp;
-  <a href="#-commands"><img src="https://img.shields.io/badge/⌨️_Commands-0ea5e9?style=for-the-badge" alt="Commands" /></a>&nbsp;
-  <a href="#-benchmarks"><img src="https://img.shields.io/badge/📊_Benchmarks-f59e0b?style=for-the-badge" alt="Benchmarks" /></a>&nbsp;
-  <a href="#-before-and-after"><img src="https://img.shields.io/badge/🔁_Before_%2F_After-10b981?style=for-the-badge" alt="Before and after" /></a>&nbsp;
-  <a href="#-how-a-skill-gets-tuned"><img src="https://img.shields.io/badge/🛠_Method-ef4444?style=for-the-badge" alt="Method" /></a>
-</p>
+Five skills for coding agents, each one written after something broke.
 
 <p align="center">
   <img src="https://img.shields.io/badge/skills-5-0c0a09" alt="5 skills" />
@@ -18,11 +11,18 @@
 
 Skills for AI coding agents that read the [Agent Skills](https://agentskills.io) format: Claude Code, Cursor, Codex and others. Each skill is a folder with a `SKILL.md` and, where needed, reference files the agent loads on demand.
 
-None of them were planned. Each exists because an agent got the same thing wrong often enough that I wrote the fix down. Four of them were then benchmarked the same way: the same tasks run with the skill loaded and without it, every check graded yes or no, and every miss traced back to a line in the skill text. The numbers, and the misses, are below.
+None of them were planned. Each exists because an agent got the same thing wrong often enough that I wrote the fix down. Each was then benchmarked the same way: the same tasks run with the skill loaded and without it, every check graded yes or no, and every miss traced back to a line in the skill text. The numbers, and the misses, are below.
 
----
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-dark.svg" />
+    <img src="assets/benchmarks-light.svg" width="760" alt="Checks passed in December 2026, without and with each skill: apple 25 and 27 of 27, l10n 31 and 35 of 35, readme 26 and 29 of 31, break 11 and 13 of 14, release 17 and 16 of 17" />
+  </picture>
+</p>
 
-## ⚡ Install
+Read the gap, not the absolute score: the only difference inside each pair of bars is whether the skill was read first.
+
+## Install
 
 All skills:
 
@@ -51,9 +51,7 @@ The other four need nothing beyond the agent itself.
 
 </details>
 
----
-
-## ✨ The skills
+## The skills
 
 <table>
 <tr>
@@ -67,7 +65,7 @@ The other four need nothing beyond the agent itself.
 
 > **📝 [`readme`](skills/readme)**
 >
-> Writing or modernising a README for any kind of project, with a library of visual patterns.
+> Writing, reviewing and checking READMEs that show the project working: a screenshot, real output or a measured number taken from the project, never a banner or a badge row.
 >
 > [8 commands](#readme-commands): `init` · `write` · `svg` · `critique` · `audit` · `distill` · `bolder` · `polish`
 
@@ -82,7 +80,7 @@ The other four need nothing beyond the agent itself.
 
 > **🌐 [`l10n`](skills/l10n)**
 >
-> Localising macOS and iOS app UI across Tamil, English (US, UK, AU), Spanish (Spain, Latin America) and German (DE, AT, CH), with a strict no-transliteration rule for Tamil.
+> Localising macOS and iOS app UI across Tamil, English (US, UK, AU), Spanish (Spain, Latin America) and German (DE, AT, CH), with a strict no-transliteration rule for Tamil. Reads the app first, so each string uses its vocabulary and fits the screen it appears on.
 >
 > [6 commands](#l10n-commands): `init` · `translate` · `review` · `variants` · `glossary` · `audit`
 
@@ -115,11 +113,7 @@ The other four need nothing beyond the agent itself.
 
 </details>
 
----
-
-<a name="-commands"></a>
-
-## ⌨️ Commands
+## Commands
 
 Every skill still loads when you ask for something in plain words. Each one also takes commands, so you can ask for one exact move instead of describing it:
 
@@ -168,7 +162,7 @@ python3 skills/apple/scripts/audit.py --changed
 | `test <target>` | Swift Testing tests for a type or feature, or XCTest tests migrated |
 | `modernize <target>` | Deprecated APIs replaced with current ones, checked against the deployment target |
 | `review [diff\|file]` | A code review against the rules, findings ranked P0 to P3 with file and line |
-| `audit [path]` | Eleven checks you can prove with a command: force unwraps, `try!` and `as!`, deprecated APIs, GCD inside async code, undocumented public API |
+| `audit [path]` | Thirteen checks you can prove with a command: force unwraps, `try!` and `as!`, `fatalError` on a reachable path, deprecated APIs, GCD inside async code, App Transport Security turned off, undocumented public API |
 | `harden <target>` | Error handling, concurrency safety, edge cases and accessibility |
 | `ship` | Signing, notarization, and the App Store or DMG checklist |
 
@@ -186,14 +180,14 @@ Usual order: `init`, `shape`, `build`, `review`, `ship`.
 |:---|:---|
 | `init` | Reads the repo once and writes a fact sheet to `.skill-context/readme.md`: every number with its source, brand assets not to touch, install methods, facts to confirm. Every other command reads it |
 | `write [section]` | Writes a new README, or rebuilds an existing one or one section of it |
-| `svg <what>` | Makes one SVG asset, checks it with `xmllint`, renders it and embeds it with alt text |
-| `critique [file]` | A scored review out of 36: hook, repetition, lost content, creative value, truth. Findings ranked P0 to P3 |
-| `audit [file]` | Twelve checks you can prove with a command: missing files, invalid SVG, a number shown twice, install steps in two places, dead anchors, missing alt text |
+| `svg <what>` | Makes one SVG drawn from the project's real data or structure, checks it with `xmllint`, renders it and embeds it with alt text |
+| `critique [file]` | A scored review out of 28: the ten-second test, evidence, truth, economy, decoration, lost content, broken files. Findings ranked P0 to P3 |
+| `audit [file]` | Twelve checks you can prove with a command: missing files, invalid SVG, a number shown twice, install steps in two places, dead anchors, missing alt text, decoration |
 | `distill [section]` | Shorter and faster to scan, with every fact kept |
-| `bolder [section]` | Adds visual identity to a README that is correct but flat |
+| `bolder [section]` | Replaces claims with evidence: a capture, a measurement, real output |
 | `polish [file]` | The last pass before publishing: audit, fix the critique's P0 and P1, check every fact, look at the render |
 
-Usual order: `init`, `write`, `critique`, `polish`.
+Usual order: `init`, `write`, `polish`; `critique` when unsure.
 
 </details>
 
@@ -225,11 +219,11 @@ Usual order: `diagnose`, `pitch`, `build`, `check`, then `escalate` if the feedb
 | Command | What it does |
 |:---|:---|
 | `init` | Finds the string files and saves locales, fallbacks, project glossary and do-not-translate terms to `.skill-context/l10n.md` |
-| `translate <file> <locale>` | Translates `.strings`, `.xcstrings`, `.stringsdict` or `.xliff` into one or more locales, then audits the result |
+| `translate <file> <locale>` | Translates `.strings`, `.xcstrings`, `.stringsdict` or `.xliff` into one or more locales, fitted to where each string renders, then audits the result |
 | `review <file> [locale]` | Judges existing translations: register, gender, plurals, transliteration, glossary. Findings ranked P0 to P3 |
 | `variants <file>` | US, UK and Australian English from one source, with every difference listed |
 | `glossary <add\|check>` | Adds a term with its published source to the project glossary, or checks a file against it |
-| `audit [path]` | Ten checks you can prove with a command: format specifiers, Latin letters in Tamil, other scripts, ß in Swiss German, plural forms, key parity |
+| `audit [path]` | Ten checks you can prove with a command: format specifiers, Latin letters in Tamil, other scripts, ß in Swiss German, plural forms, key parity, length budgets |
 
 Usual order: `init`, `translate`, `review`.
 
@@ -255,21 +249,10 @@ Usual order: `setup` once, then `ship`; `dashboard` a few days later.
 
 </details>
 
----
-
-## 📊 Benchmarks
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-dark.svg" />
-    <img src="assets/benchmarks-light.svg" width="760" alt="Checks passed with and without each skill: apple 32 to 41 of 42, l10n 17 to 25 of 25, readme 9 to 32 of 36, break 9 to 18 of 18" />
-  </picture>
-</p>
-
-Read the gap, not the absolute score: the only difference inside each pair of bars is whether the skill was read first.
+## Benchmarks
 
 <details>
-<summary><b>What each benchmark actually tested</b> — <i>the tasks behind the four bars</i></summary>
+<summary><b>What each benchmark actually tested</b> — <i>the first rounds, before December</i></summary>
 
 <br/>
 
@@ -291,15 +274,15 @@ Read the gap, not the absolute score: the only difference inside each pair of ba
 - **The graders were models**, with a one-line reason per check. Two round-1 "failures" on the principal skill were the grader misreading its own evidence (`!isEmpty` counted as a force unwrap).
 - **The grader got stricter each round**, because each round added rules for what the last one had let through. A round-1 answer that passed "uses a `ButtonStyle`" with only `.buttonStyle(.plain)` fails under round-3 rules. So round-to-round deltas are soft; the with-versus-without gap inside one round is the part that holds.
 - **It measures the skill's content when read**, not whether the agent would have triggered it.
-- **The README checks were rewritten every round** to match the new bar, so its five rounds are five small benchmarks, not a trend line. The bar above is the final, agent-graded round.
-- **Two skills have no benchmark.** `release` was measured by its release log: 19 of 26 releases since June, three questions per release cut to one, the fastest clean run 24 minutes. The indie-macOS rules inside `apple` started as one page of rules; 62 of the 89 lines in my global agent instructions still come from it.
-- **The bars predate the commands.** `readme` and `break` were re-run after their commands were added (old skill against new, one run each): 38 of 41 against 36 of 41, and 24 of 24 against 24 of 24. `apple` and `l10n` have not been re-run since.
+- **The README checks were rewritten every round** to match the new bar, so its five rounds are five small benchmarks, not a trend line. The final, agent-graded round scored 9 of 36 without the skill and 32 of 36 with it.
+- **`release` had no benchmark until December 2026.** Before that it was measured by its release log: 19 of 26 releases since June, three questions per release cut to one, the fastest clean run 24 minutes. The indie-macOS rules inside `apple` started as one page of rules; 62 of the 89 lines in my global agent instructions still come from it.
+- **The first rounds predate the commands.** Their final scores, without and with the skill: `apple` 32 and 41 of 42, `l10n` 17 and 25 of 25, `break` 9 and 18 of 18 (`readme` above). `readme` and `break` were re-run after their commands were added (old skill against new, one run each): 38 of 41 against 36 of 41, and 24 of 24 against 24 of 24. All five were run again in December 2026 (below).
 
 </details>
 
----
+**December 2026, all five skills.** Fifteen tasks, three per skill, each run with the skill and without it, graded by script where a script can decide: the skill passed all 133 checks once one `release` fix was in, against 120 without. Then every skill was cut to cost less to run, in three passes, against the same tasks: the skill's extra cost per task fell from about 14k tokens and 18 s to about 7k tokens and 8 s, while it missed 4 of 124 checks against 14 without. The chart above is that final cut. `release` is the one skill that scored lower with it: one `bump` run did not list the commits it left out of the count. `break`'s pitch task has no script check and is not in the chart. The tasks, graders and every output are in [`benchmarks/2026-12`](benchmarks/2026-12) and [`benchmarks/2026-12-lean`](benchmarks/2026-12-lean).
 
-## 🔁 Before and after
+## Before and after
 
 Left column: no skill. Right column: skill loaded.
 
@@ -360,7 +343,7 @@ Round 3: 41 of 42. The last miss, three `DispatchQueue.main.async` calls inside 
 </details>
 
 <details>
-<summary><b>What a README looks like with and without <code>readme</code></b> — <i>the final, agent-graded round</i></summary>
+<summary><b>What a README looked like with and without <code>readme</code>, and why that changed</b> — <i>the March skill, then the December rewrite</i></summary>
 
 <br/>
 
@@ -372,9 +355,11 @@ Round 3: 41 of 42. The last miss, three `DispatchQueue.main.async` calls inside 
 | Installation | Scattered over three sections | One section, all methods inside |
 | Headline number | Repeated four to six times | At most twice |
 | SVG assets | Written to disk, never embedded | Created and referenced, light and dark |
-| On a real 1,800-line README | 7 of 12 checks, same as the original it rewrote | 12 of 12 |
+| On the real README from the first task | 7 of 12 checks, same as the original it rewrote | 12 of 12 |
 
 The turn that mattered was not a rule. After two rounds that passed their own checks and were still rejected ("nothing modern or fun or interactive"), the agent went and researched what GitHub actually renders: style tags and scripts are stripped, so animation has to live inside a separate SVG embedded as an image, where CSS keyframes do run. That research became the skill's visual patterns reference, removed in December 2026 because it produced decoration instead of evidence.
+
+The table above is what the March skill was graded on, and it passed. Used on a real app in December, the same rules produced a generated gradient banner, a row of badges used as navigation, emoji headings and a journey diagram with made-up scores: decoration that would fit any repo and showed nothing of the app. The skill was rewritten around one question, "does it work?", answered with evidence from the project itself: a screenshot of the app running, the command's real output, a measured number with its source. Banners, badge navigation, emoji headings and journey diagrams are now banned, and its audit flags them. On the same real app, the rewritten skill put a screenshot taken from the simulator under the first line; the run without it showed no screenshot.
 
 </details>
 
@@ -393,16 +378,14 @@ Both sides kept 47 of the 48 source facts. The skill's one drop, "3 years as hea
 
 </details>
 
----
-
-## 🛠 How a skill gets tuned
+## How a skill gets tuned
 
 <p align="center">
   <img src="assets/loop.svg" width="760" alt="The tuning loop: run with and without, grade every check, trace each miss to a line in the skill text, fix the skill rather than the test, run again" />
 </p>
 
 <details>
-<summary><b>Twelve failures and the rule each one became</b> — <i>this is the whole method</i></summary>
+<summary><b>Fifteen failures and the rule each one became</b> — <i>this is the whole method</i></summary>
 
 <br/>
 
@@ -420,6 +403,9 @@ Both sides kept 47 of the 48 source facts. The skill's one drop, "3 years as hea
 | `release` | The agent asked three questions per release; the bare scripts asked once | Exactly one combined gate: notes plus bump level; its answer authorises the whole chain |
 | `release` | Dry changelog bullets, asked to fix eight times in five months | A mandatory tone gate: read the last shipped notes first, reject any bullet that could appear unchanged in any app's changelog |
 | `release` | Every auto-update counted as a download | A separately named update asset, so organic and updater traffic split into their own tiles |
+| `readme` | Generated banners, badge navigation, emoji headings and invented diagram scores, on a real app | Show the project working; those elements are banned and the audit flags them |
+| `l10n` | Asked for `es`, wrote the Spanish under `es-ES`, so every key read as missing | Locale codes are written exactly as the user names them |
+| `apple` | A review missed `NSAllowsArbitraryLoads` in an app's `Info.plist` | An audit rule for App Transport Security turned off |
 
 </details>
 
@@ -428,27 +414,15 @@ Both sides kept 47 of the 48 source facts. The skill's one drop, "3 years as hea
 
 <br/>
 
-```mermaid
-journey
-    title One release, one question
-    section Draft
-      Notes drafted from what was merged: 5: Agent
-      Every bullet passes the tone gate: 4: Agent
-      You read the notes as plain text: 5: You
-    section Ship
-      One question, notes plus bump level: 5: You
-      Readiness checks: 4: Agent
-      Release command, CI build, publish: 4: Agent
-    section After
-      Update feed verified: 5: Agent
-      A brief of what shipped: 5: You
-```
+1. The agent drafts the notes from what was merged, and every bullet passes the tone gate.
+2. You read the notes as plain text.
+3. One question: the notes plus the bump level. Your answer authorises the rest.
+4. The agent runs the readiness checks, your release command, the CI build and the publish step.
+5. It checks the update feed, then gives you a brief of what shipped.
 
 </details>
 
----
-
-## 🗓 Where they came from
+## Where they came from
 
 ```mermaid
 timeline
@@ -461,14 +435,11 @@ timeline
          : break, from five rejected drafts of one page in one afternoon
     November : published, withdrawn the same night, re-read line by line, published again
     December : commands for every skill, short names, seven skills merged into five
+             : the readme skill rewritten around evidence, every skill cut to cost less to run
 ```
 
 The long version, with every round and every miss, is on my blog: [Things I Kept Telling the AI](https://sasimoorthy.com/blog/things-i-kept-telling-the-ai).
 
----
-
 ## Licence
 
 [MIT](LICENSE)
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=2,12,20&height=110&section=footer" alt="" />

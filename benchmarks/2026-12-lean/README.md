@@ -50,6 +50,10 @@ in the next.
 Both runs passed every check on apple-shape, l10n-review, l10n-variants,
 readme-audit and release-preflight.
 
+One check went the other way. In cut 2, release-bump with the skill scored
+3/4 against 4/4 without: it did not list the internal commits it left out of
+the count. It had passed in cut 1.
+
 ## The cost gate
 
 The target was: with the skill, no more than 10% more tokens and 10% more
