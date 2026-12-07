@@ -29,7 +29,7 @@ Python 3.9.
 | `l10n-untranslated` | Target identical to source | warning |
 
 A finding that is right to keep (a name, a symbol) gets
-`claude-skills-disable <rule-id>` in the key's comment, or the term goes on
+`errata-disable <rule-id>` in the key's comment, or the term goes on
 the `--keep` list and into the context file.
 
 ## 2. By hand

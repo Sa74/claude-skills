@@ -10,9 +10,9 @@ Usage:
 
 Exit status: 0 clean, 2 findings that fail, 1 usage error.
 
-Silence a rule on one line with `<!-- claude-skills-disable <rule-id> -->` on
+Silence a rule on one line with `<!-- errata-disable <rule-id> -->` on
 that line or the line above, or for the whole file with
-`<!-- claude-skills-disable-file <rule-id> -->`.
+`<!-- errata-disable-file <rule-id> -->`.
 """
 from __future__ import annotations
 
@@ -71,7 +71,7 @@ class Readme:
         self.dir = os.path.dirname(os.path.abspath(path))
         self.text = open(path, encoding="utf-8").read()
         self.lines = self.text.split("\n")
-        self.file_disabled = set(re.findall(r"claude-skills-disable-file\s+([a-z0-9-]+)", self.text))
+        self.file_disabled = set(re.findall(r"(?:errata|claude-skills)-disable-file\s+([a-z0-9-]+)", self.text))
         self.in_code = []  # per line: True inside a fenced block (fence lines included)
         self.fences = []   # (lang, start_line, [lines])
         fence = None
@@ -94,7 +94,7 @@ class Readme:
         if rule in self.file_disabled:
             return True
         for n in (line, line - 1):
-            if 1 <= n <= len(self.lines) and re.search(rf"claude-skills-disable\s+{re.escape(rule)}\b", self.lines[n - 1]):
+            if 1 <= n <= len(self.lines) and re.search(rf"(?:errata|claude-skills)-disable\s+{re.escape(rule)}\b", self.lines[n - 1]):
                 return True
         return False
 

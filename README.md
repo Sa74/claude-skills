@@ -1,4 +1,9 @@
-# Errata
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/errata-lockup-dark.svg" />
+    <img src="assets/brand/errata-lockup-light.svg" height="72" alt="Errata" />
+  </picture>
+</h1>
 
 Five skills for coding agents, each one written after something broke.
 
@@ -12,7 +17,7 @@ Five skills for coding agents, each one written after something broke.
 <p align="center">
   <img src="https://img.shields.io/badge/skills-5-0c0a09" alt="5 skills" />
   <img src="https://img.shields.io/badge/format-Agent%20Skills-6366f1" alt="Agent Skills format" />
-  <a href="https://www.skills.sh/sa74/claude-skills"><img src="https://img.shields.io/badge/listed_on-skills.sh-10b981" alt="Listed on skills.sh" /></a>
+  <a href="https://www.skills.sh/sa74/errata"><img src="https://img.shields.io/badge/listed_on-skills.sh-10b981" alt="Listed on skills.sh" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-a8a29e" alt="MIT licence" /></a>
 </p>
 
@@ -25,13 +30,13 @@ None of them were planned. Each exists because an agent got the same thing wrong
 All skills:
 
 ```bash
-npx skills add Sa74/claude-skills
+npx skills add Sa74/errata
 ```
 
 One skill:
 
 ```bash
-npx skills add Sa74/claude-skills --skill readme
+npx skills add Sa74/errata --skill readme
 ```
 
 Add `-g` to install for every project instead of the current one.
@@ -178,7 +183,7 @@ python3 skills/l10n/scripts/audit.py App/ --keep "My App"
 python3 skills/apple/scripts/audit.py --changed
 ```
 
-`--github` prints annotations for a pull request, `--json` prints findings for other tools, `--list-rules` shows every rule. The exit status is 2 when an error-level rule fails. A finding that is right to keep gets a `claude-skills-disable <rule-id>` comment on its line. Every rule has a passing and a failing fixture under [`tests/`](tests), run on each pull request.
+`--github` prints annotations for a pull request, `--json` prints findings for other tools, `--list-rules` shows every rule. The exit status is 2 when an error-level rule fails. A finding that is right to keep gets an `errata-disable <rule-id>` comment on its line (the older `claude-skills-disable` still works). Every rule has a passing and a failing fixture under [`tests/`](tests), run on each pull request.
 
 </details>
 
