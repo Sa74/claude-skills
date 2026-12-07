@@ -14,8 +14,8 @@ Usage:
 
 Exit status: 0 clean, 2 findings that fail, 1 usage error.
 
-Silence a rule on one line with `// claude-skills-disable <rule-id>` on that
-line or the line above, or for a file with `// claude-skills-disable-file <rule-id>`.
+Silence a rule on one line with `// errata-disable <rule-id>` on that
+line or the line above, or for a file with `// errata-disable-file <rule-id>`.
 """
 from __future__ import annotations
 
@@ -130,13 +130,13 @@ class Source:
         code, comments = blank(self.text)
         self.code = code.split("\n")
         self.comments = comments.split("\n")
-        self.file_disabled = set(re.findall(r"claude-skills-disable-file\s+([a-z0-9-]+)", self.text))
+        self.file_disabled = set(re.findall(r"(?:errata|claude-skills)-disable-file\s+([a-z0-9-]+)", self.text))
 
     def disabled(self, rule, line):
         if rule in self.file_disabled:
             return True
         for k in (line, line - 1):
-            if 1 <= k <= len(self.comments) and re.search(rf"claude-skills-disable\s+{re.escape(rule)}\b", self.comments[k - 1]):
+            if 1 <= k <= len(self.comments) and re.search(rf"(?:errata|claude-skills)-disable\s+{re.escape(rule)}\b", self.comments[k - 1]):
                 return True
         return False
 
@@ -230,14 +230,14 @@ def check_gcd(f, s):
 
 
 class Plist:
-    """An Info.plist, checked as text. Disable with a claude-skills-disable comment."""
+    """An Info.plist, checked as text. Disable with a errata-disable comment."""
 
     def __init__(self, path):
         self.path = path
         self.text = open(path, encoding="utf-8", errors="replace").read()
 
     def disabled(self, rule, line):
-        return re.search(rf"claude-skills-disable\s+{re.escape(rule)}\b", self.text) is not None
+        return re.search(rf"(?:errata|claude-skills)-disable\s+{re.escape(rule)}\b", self.text) is not None
 
 
 def plists(paths):

@@ -30,7 +30,7 @@ before counting it (`--list-rules` shows all rules and severities).
 | `apple-empty-catch` | Code quality | error |
 | `apple-platform-branch-in-domain` | Cross-platform architecture | warning |
 
-A finding that is right to keep gets `// claude-skills-disable <rule-id>` on
+A finding that is right to keep gets `// errata-disable <rule-id>` on
 its line or the line above, with the reason in the same comment.
 
 ## 2. By hand

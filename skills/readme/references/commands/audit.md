@@ -12,7 +12,7 @@ python3 <this skill's directory>/scripts/audit.py README.md
 It runs checks 1–12 below (`--list-rules` shows the rule ids and severities;
 numbers repeated, install in two places and decoration are warnings).
 No dependencies beyond Python 3.9. A finding that is right to keep gets
-`<!-- claude-skills-disable <rule-id> -->` on its line or the line above.
+`<!-- errata-disable <rule-id> -->` on its line or the line above.
 If Python is not available, run the checks below with `grep` and `xmllint`
 and say so.
 

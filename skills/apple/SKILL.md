@@ -15,6 +15,8 @@ description: >
   init, shape, structure, build, test, modernize, review, audit, harden, ship.
 user-invocable: true
 argument-hint: "[init | shape | structure | build | test | modernize | review | audit | harden | ship] [target]"
+metadata:
+  family: errata
 ---
 
 # Principal Apple Platform Engineer

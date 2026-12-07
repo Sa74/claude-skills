@@ -3,6 +3,8 @@ name: readme
 description: "Writes, rebuilds, reviews and checks README files that show what a project is and prove it works, using evidence taken from the project itself (screenshots, real output, measured numbers) instead of decoration. Use it whenever the user wants a README written from scratch, an existing one improved, shortened or checked, repo docs for GitHub, or says 'README', 'project docs', 'make my repo look good', 'improve my docs', even for any .md file that is a project's main entry point. Covers apps, CLIs, libraries, services and ML projects. Commands: init, write, svg, critique, audit, distill, bolder, polish."
 user-invocable: true
 argument-hint: "[init | write | svg | critique | audit | distill | bolder | polish] [target]"
+metadata:
+  family: errata
 ---
 
 # README

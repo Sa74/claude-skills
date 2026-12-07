@@ -19,6 +19,8 @@ description: >
   preflight, notes, bump, ship, verify, dashboard.
 user-invocable: true
 argument-hint: "[setup | preflight | notes | bump | ship | verify | dashboard] [version]"
+metadata:
+  family: errata
 ---
 
 # Release Orchestrator

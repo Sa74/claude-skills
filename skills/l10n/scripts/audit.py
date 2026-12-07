@@ -17,9 +17,9 @@ Usage:
 Exit status: 0 clean, 2 findings that fail, 1 usage error.
 
 Silence a rule for one entry with a comment containing
-`claude-skills-disable <rule-id>` (the comment above a .strings entry, or the
+`errata-disable <rule-id>` (the comment above a .strings entry, or the
 key's comment in a String Catalog), or for a whole file with
-`claude-skills-disable-file <rule-id>` anywhere in it.
+`errata-disable-file <rule-id>` anywhere in it.
 """
 from __future__ import annotations
 
@@ -90,7 +90,7 @@ def is_de_ch(locale):
 
 
 def disabled_in(text):
-    return set(re.findall(r"claude-skills-disable\s+([a-z0-9-]+)", text or ""))
+    return set(re.findall(r"(?:errata|claude-skills)-disable\s+([a-z0-9-]+)", text or ""))
 
 
 def specifiers(value):
@@ -414,7 +414,7 @@ def run(args):
     count = 0
     for path in files:
         text = read_text(path)
-        f.file_disabled[path] = set(re.findall(r"claude-skills-disable-file\s+([a-z0-9-]+)", text))
+        f.file_disabled[path] = set(re.findall(r"(?:errata|claude-skills)-disable-file\s+([a-z0-9-]+)", text))
         try:
             if path.endswith(".xcstrings"):
                 audit_xcstrings(f, path, text, keep)

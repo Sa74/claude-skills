@@ -14,6 +14,7 @@ description: >
 user-invocable: true
 argument-hint: "[init | translate | review | variants | glossary | audit] [file] [locale]"
 metadata:
+  family: errata
   version: "2.1.0"
 ---
 

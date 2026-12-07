@@ -13,6 +13,6 @@ struct Note {
     }
 
     func legacy(_ value: Int?) -> Int {
-        value! // claude-skills-disable apple-force-unwrap
+        value! // errata-disable apple-force-unwrap
     }
 }

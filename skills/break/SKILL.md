@@ -15,6 +15,8 @@ description: >
   pitch, build, escalate, style, check.
 user-invocable: true
 argument-hint: "[diagnose | pitch | build | escalate | style | check] [target]"
+metadata:
+  family: errata
 ---
 
 # Break the Template
