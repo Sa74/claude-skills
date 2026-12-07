@@ -15,13 +15,13 @@ Six jobs on a real app were run alongside them.
 | Before this round | 132/133 * | 120/133 * | 82k | 68k | 47 s | 29 s |
 | Cut 1 | 121/124 | 114/124 | 78.3k | 68.0k | 35.3 s | 23.5 s |
 | Cut 2 | 120/124 | 110/124 | 75.2k | 68.0k | 30.5 s | 21.5 s |
-| Cut 3 | 120/124 | 110/124 | 75.0k | 68.0k | 29.9 s | 21.5 s |
+| Cut 3 | 121/124 | 110/124 | 75.0k | 68.0k | 29.9 s | 21.5 s |
 
 \* The earlier round had 133 checks; this one has 124 (see "Checks that
 changed"). The numbers are not directly comparable, but the direction is.
 
 The skill's overhead fell from +14k tokens and +18 s per task to +7k tokens
-and +8 s. Quality held: the skill still passes 6 to 10 more checks than the
+and +8 s. Quality held: the skill still passes 7 to 11 more checks than the
 same model without it.
 
 **A real app**, six jobs on Movie-SwiftUI, a small SwiftUI app by the skills'
@@ -50,9 +50,10 @@ in the next.
 Both runs passed every check on apple-shape, l10n-review, l10n-variants,
 readme-audit and release-preflight.
 
-One check went the other way. In cut 2, release-bump with the skill scored
-3/4 against 4/4 without: it did not list the internal commits it left out of
-the count. It had passed in cut 1.
+One check went the other way in cut 2: release-bump with the skill scored
+3/4 against 4/4 without. It did not list the internal commits it left out of
+the count; it had in cut 1. The `bump` output had no line for them, so
+listing them was luck. Cut 3 added one, and two fresh runs both scored 4/4.
 
 ## The cost gate
 
@@ -111,9 +112,13 @@ time than without it, on every task. In the final cut:
   - Exact paths for everything a job reads, in one call.
   - Tamil reads only the Tamil tables of the glossary.
   - Don't read SKILL.md again.
+- **release:** `bump` output has a "Not counted" line for internal commits
+  (refactor, chore, docs), filled every time, so the user can check the
+  count. One cut 2 run had left them out.
 
-Only the four affected runs were repeated for cut 3, all with the skill:
-l10n translate, review and variants, and the app's modernize job. Their runs
+Only the affected runs were repeated for cut 3, all with the skill: l10n
+translate, review and variants, release-bump (twice; the table counts the
+first), and the app's modernize job. Their runs
 without the skill are the cut 2 ones, since nothing changed for them.
 
 ## Checks that changed

@@ -1,4 +1,4 @@
-# claude-skills
+# Errata
 
 Five skills for coding agents, each one written after something broke.
 
@@ -16,7 +16,7 @@ None of them were planned. Each exists because an agent got the same thing wrong
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-dark.svg" />
-    <img src="assets/benchmarks-light.svg" width="760" alt="Checks passed in December 2026, without and with each skill: apple 25 and 27 of 27, l10n 31 and 35 of 35, readme 26 and 29 of 31, break 11 and 13 of 14, release 17 and 16 of 17" />
+    <img src="assets/benchmarks-light.svg" width="760" alt="Checks passed in December 2026, without and with each skill: apple 25 and 27 of 27, l10n 31 and 35 of 35, readme 26 and 29 of 31, break 11 and 13 of 14, release 17 and 17 of 17" />
   </picture>
 </p>
 
@@ -280,7 +280,7 @@ Usual order: `setup` once, then `ship`; `dashboard` a few days later.
 
 </details>
 
-**December 2026, all five skills.** Fifteen tasks, three per skill, each run with the skill and without it, graded by script where a script can decide: the skill passed all 133 checks once one `release` fix was in, against 120 without. Then every skill was cut to cost less to run, in three passes, against the same tasks: the skill's extra cost per task fell from about 14k tokens and 18 s to about 7k tokens and 8 s, while it missed 4 of 124 checks against 14 without. The chart above is that final cut. `release` is the one skill that scored lower with it: one `bump` run did not list the commits it left out of the count. `break`'s pitch task has no script check and is not in the chart. The tasks, graders and every output are in [`benchmarks/2026-12`](benchmarks/2026-12) and [`benchmarks/2026-12-lean`](benchmarks/2026-12-lean).
+**December 2026, all five skills.** Fifteen tasks, three per skill, each run with the skill and without it, graded by script where a script can decide: the skill passed all 133 checks once one `release` fix was in, against 120 without. Then every skill was cut to cost less to run, in three passes, against the same tasks: the skill's extra cost per task fell from about 14k tokens and 18 s to about 7k tokens and 8 s, while it missed 3 of 124 checks against 14 without. The chart above is that final cut. One `release bump` run had scored lower with the skill than without; its output format had no line for the commits it leaves out of the count, so cut 3 added one. `break`'s pitch task has no script check and is not in the chart. The tasks, graders and every output are in [`benchmarks/2026-12`](benchmarks/2026-12) and [`benchmarks/2026-12-lean`](benchmarks/2026-12-lean).
 
 ## Before and after
 
