@@ -1,0 +1,46 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Sample rate: %@ Hz": {
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பதம் எடுப்பு வீதம்: %@ Hz"
+          }
+        }
+      }
+    },
+    "Open ${note}": {
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${note} ஐத் திற"
+          }
+        }
+      }
+    },
+    "Export as .wav": {
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ".wav ஆக ஏற்றுமதி செய்"
+          }
+        }
+      }
+    },
+    "Send to iPhone": {
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone க்கு அனுப்பு"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

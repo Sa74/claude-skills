@@ -1,30 +1,52 @@
 # audit
 
-Mechanical checks you can prove with a command. Run them on the path given
-(default: the files changed in `git diff`, else all `*.swift`). Report every
-hit with file and line; never report a pass you did not run.
+Mechanical checks you can prove with a command. Report every hit with file
+and line; never report a pass you did not run.
 
-## Checks
+## 1. Run the script
 
-| # | Rule | Find |
+```bash
+python3 <this skill's directory>/scripts/audit.py --changed   # files changed against HEAD
+python3 <this skill's directory>/scripts/audit.py Sources/     # or a path
+```
+
+No dependencies beyond Python 3.9. It blanks strings and comments before
+matching, but it has no type checker: read every `apple-force-unwrap` hit
+before counting it (`--list-rules` shows all rules and severities).
+
+| Rule | Skill rule | Severity |
 |---|---|---|
-| 1 | No force unwrap (Rule 6) | `[A-Za-z0-9_)\]]!` used as unwrap, excluding `!=` and boolean `!x`; read each hit before counting it |
-| 2 | No `try!` / `as!` (Rule 6) | `try!`, `as!` |
-| 3 | No `fatalError` placeholders (Rule 5) | `fatalError("not implemented` and `TODO`, `FIXME` |
-| 4 | Modern observation (Rule 4) | `ObservableObject`, `@Published`, `@StateObject`, `@ObservedObject` in new code |
-| 5 | Deprecated APIs (Rule 4) | each left side of the Rule 4 map: `UIWebView`, `UIAlertView`, `ALAssetsLibrary`, `SMJobBless`, `altool`, `unarchiveObject(`… |
-| 6 | No GCD in async code | `DispatchQueue` inside a function marked `async` or a `Task {}` |
-| 7 | Swift Testing for new tests | `import XCTest` in test files without `XCUIApplication` |
-| 8 | Public API documented | `public`/`open` declarations without a `///` line above |
-| 9 | No empty catch | `catch {}` or `catch { }` |
-| 10 | No platform branches in domain code | `#if os(` under Domain/ or Core/ modules |
-| 11 | Compiler warnings | build once and list deprecation and concurrency warnings |
+| `apple-force-unwrap` | Rule 6 | warning |
+| `apple-try-as-bang` | Rule 6 | error |
+| `apple-placeholder` | Rule 5 | error |
+| `apple-todo` | Rule 5 | warning |
+| `apple-observable-object` | Rule 4 | warning |
+| `apple-deprecated-api` | Rule 4 map | error |
+| `apple-gcd-in-async` | Concurrency model | warning |
+| `apple-xctest` | Testing | warning |
+| `apple-undocumented-public` | Code quality | error |
+| `apple-empty-catch` | Code quality | error |
+| `apple-platform-branch-in-domain` | Cross-platform architecture | warning |
+
+A finding that is right to keep gets `// claude-skills-disable <rule-id>` on
+its line or the line above, with the reason in the same comment.
+
+## 2. By hand
+
+- **Compiler warnings:** build once and list deprecation and concurrency
+  warnings. The script cannot see them.
+- **Deprecated APIs outside the script's list:** check the Rule 4 map for
+  anything the project uses that the script does not name.
+
+If Python is not available, run the same checks with `grep` and say so.
 
 ## Output
 
 ```
-Audit: 11 checks on <n> files
-FAIL 1 force unwrap: Sources/App/Health.swift:42 `quantityType(forIdentifier: .heartRate)!`
-pass 2 try!/as!
+Audit: 11 rules on <n> files, plus compiler warnings
+error [apple-try-as-bang] Sources/App/Loader.swift:12 try! Data(contentsOf:)
+warning [apple-force-unwrap] Sources/App/Health.swift:42 quantityType(forIdentifier: .heartRate)!
+pass apple-empty-catch
 ...
+Compiler: <n> warnings (list)
 ```

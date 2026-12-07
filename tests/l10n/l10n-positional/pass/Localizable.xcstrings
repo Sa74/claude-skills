@@ -1,0 +1,16 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ shared %@": {
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ ஐ %1$@ பகிர்ந்தார்"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

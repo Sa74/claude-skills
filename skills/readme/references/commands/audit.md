@@ -3,9 +3,28 @@
 Mechanical checks you can prove with a command. Run them, report, then fix
 only if the user asks (or `write`/`polish` called this step).
 
+## 1. Run the script
+
+```bash
+python3 <this skill's directory>/scripts/audit.py README.md
+```
+
+It runs checks 1–12 below (`--list-rules` shows the rule ids and severities;
+numbers repeated, install in two places and bullet features are warnings).
+No dependencies beyond Python 3.9. A finding that is right to keep gets
+`<!-- claude-skills-disable <rule-id> -->` on its line or the line above.
+If Python is not available, run the checks below with `grep` and `xmllint`
+and say so.
+
+## 2. Then look
+
+The script cannot judge a render: open the README where it will be read
+(GitHub, the package page) and confirm the images, SVG animation and dark
+mode.
+
 ## Checks
 
-Run from the README's folder. Each check names the rule it enforces.
+What the script checks, with the rule each one enforces.
 
 1. **Referenced files exist** (Rule 4). Every local `src=`, `srcset=` and
    `](./…)` target is on disk.
@@ -19,7 +38,7 @@ Run from the README's folder. Each check names the rule it enforces.
 5. **Each number once** (Rule 2). List every number of 3+ digits or with a
    unit or `%`; any value outside version strings and code blocks that
    appears more than once is a finding (show each location).
-6. **Install in one place** (Rule 2). Install commands (`brew install`,
+6. **Install in one place** (Rule 2). Install commands in code blocks (`brew install`,
    `npm i`, `cargo install`, `pip install`, `curl … | sh`, `go install`)
    appear in one section only.
 7. **TOC or nav badges, not both** (Rule 2).

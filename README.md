@@ -136,6 +136,23 @@ On Codex, type `$readme` instead of `/readme`.
 - **A command** loads only the playbook for that move, so the agent follows its steps and its report format.
 - **A plain request** still runs the full flow, exactly as before: "write a README" runs `write`, "make this less boring" runs `build`.
 
+<details>
+<summary><b>Run the audits without an agent</b> — <i>three scripts, no dependencies, for CI or a pre-commit hook</i></summary>
+
+<br/>
+
+The `audit` commands of `apple`, `l10n` and `readme` are plain Python scripts (3.9 or later, standard library only, no network). The agent runs them first; you can run them yourself:
+
+```bash
+python3 skills/readme/scripts/audit.py README.md
+python3 skills/l10n/scripts/audit.py App/ --keep "My App"
+python3 skills/apple/scripts/audit.py --changed
+```
+
+`--github` prints annotations for a pull request, `--json` prints findings for other tools, `--list-rules` shows every rule. The exit status is 2 when an error-level rule fails. A finding that is right to keep gets a `claude-skills-disable <rule-id>` comment on its line. Every rule has a passing and a failing fixture under [`tests/`](tests), run on each pull request.
+
+</details>
+
 <a name="apple-commands"></a>
 <details>
 <summary><b><code>/apple</code> commands</b> — <i>plan, build, review, ship</i></summary>

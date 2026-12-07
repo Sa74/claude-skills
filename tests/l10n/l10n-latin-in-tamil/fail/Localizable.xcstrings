@@ -1,0 +1,16 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Buffer size": {
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buffer அளவு"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

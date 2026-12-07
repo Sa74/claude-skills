@@ -1,0 +1,16 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%d samples": {
+      "localizations": {
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d மாதिरிகள்"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
