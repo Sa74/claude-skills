@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Q3: the wait got shorter</title>
+<style>
+:root{--ink:#10282b;--teal:#0f5c5c;--lime:#d8f24a;--paper:#fff8e6;--red:#e8452c;--muted:#5d7a78}
+@media (prefers-color-scheme:dark){:root{--ink:#f3ecd8;--paper:#16302f;--muted:#9bb8b4}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal);color:var(--ink);font:17px/1.35 ui-rounded,"SF Pro Rounded",system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:0 0 60px}
+.hero{background:var(--teal);color:#fff;padding:28px 22px 34px}
+.hero small{letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--lime)}
+.big{font-size:clamp(84px,27vw,132px);line-height:.9;font-weight:900;letter-spacing:-.04em;margin:10px 0 4px}
+.big span{font-size:.42em;letter-spacing:0}
+.hero p{margin:0 0 18px;font-size:20px;font-weight:600}
+.race{background:rgba(0,0,0,.25);border-radius:18px;padding:14px}
+.row{display:grid;grid-template-columns:34px 1fr 62px;gap:10px;align-items:center;margin:8px 0;font-weight:700;font-size:14px}
+.track{height:22px;background:rgba(255,255,255,.14);border-radius:11px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:11px;background:#9fb;}
+.fill.q3{background:var(--lime)}
+.fill.q2{background:#ffb199}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:14px 20px;background:var(--lime);color:#10282b;width:100%;margin-top:8px;touch-action:none;-webkit-user-select:none;user-select:none}
+button:active{transform:translateY(1px)}
+.hint{font-size:13px;opacity:.8;margin-top:6px}
+.sheet{background:var(--paper);margin:0 12px 14px;border-radius:22px;padding:20px;position:relative}
+.sheet .lab{font-weight:700;margin:0 0 6px;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sheet .n{font-size:56px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.sheet p{margin:6px 0 0}
+.perf{border-top:3px dashed var(--muted);margin:0 -20px;position:absolute;left:20px;right:20px;top:-2px;opacity:.0}
+.vol .b{height:26px;border-radius:6px;margin:6px 0;display:flex;align-items:center;padding-left:10px;font-weight:800;font-size:13px}
+.ring{display:flex;gap:16px;align-items:center}
+.ring svg{flex:none}
+.miss{background:var(--red);color:#fff}
+.miss .lab{color:#ffe0d8}
+canvas{width:100%;display:block;border-radius:10px;background:rgba(0,0,0,.18);margin:10px 0}
+.miss button{background:#fff;color:#10282b}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:12px 0}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--muted);opacity:.35}
+.dots i.on{background:var(--teal);opacity:1}
+.pt{display:flex;flex-wrap:wrap;gap:3px;margin-top:12px}
+.pt i{width:9px;height:12px;background:var(--teal);border-radius:1px}
+.team{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.team i{width:22px;height:22px;border-radius:50%;background:var(--muted);opacity:.6}
+.team i.ana{background:var(--lime);opacity:1;outline:3px solid var(--ink)}
+.city{font-size:13px;font-weight:700;color:var(--muted);margin-top:10px}
+.stack{display:flex;flex-wrap:wrap;gap:2px;margin:12px 0}
+.stack i{width:14px;height:18px;background:#fff;border:1.5px solid var(--ink);border-radius:2px;transform:rotate(var(--r))}
+@media (prefers-color-scheme:dark){.stack i{background:var(--paper)}}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <small>Support, Q3 · 14 of us, Lisbon + Manila</small>
+  <div class="big" id="big" aria-label="Median first reply: 2 hours 10 minutes">2<span>h</span>10<span>m</span></div>
+  <p>Median first reply. Last quarter you waited 3 h 45 min.</p>
+  <div class="race" role="group" aria-label="Wait race">
+    <div class="row"><span>Q2</span><div class="track"><div class="fill q2" id="f2"></div></div><span id="t2">3h45</span></div>
+    <div class="row"><span>Q3</span><div class="track"><div class="fill q3" id="f3"></div></div><span id="t3">2h10</span></div>
+    <button id="wait">Hold to send a ticket and wait</button>
+    <div class="hint">One second here is half an hour there.</div>
+  </div>
+</header>
+
+<section class="sheet vol" aria-label="Tickets">
+  <div class="lab">Tickets answered</div>
+  <div class="n">41,200</div>
+  <div class="b" style="width:100%;background:var(--teal);color:#fff">Q3 41,200</div>
+  <div class="b" style="width:89.6%;background:var(--muted);color:#fff">Q2 36,900</div>
+  <p>More tickets, faster replies. Both at once.</p>
+</section>
+
+<section class="sheet" aria-label="Satisfaction">
+  <div class="lab">Satisfaction</div>
+  <div class="ring">
+    <svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="91 percent, target 90 percent">
+      <circle cx="60" cy="60" r="48" fill="none" stroke="var(--muted)" stroke-opacity=".3" stroke-width="14"/>
+      <circle id="sat" cx="60" cy="60" r="48" fill="none" stroke="var(--teal)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 302" transform="rotate(-90 60 60)"/>
+      <line x1="60" y1="6" x2="60" y2="22" stroke="var(--red)" stroke-width="4" transform="rotate(324 60 60)" />
+    </svg>
+    <div><div class="n">91%</div><p>Target was 90%. Cleared.</p></div>
+  </div>
+</section>
+
+<section class="sheet miss" aria-label="The miss">
+  <div class="lab">The miss</div>
+  <div class="n" id="bl">2,300</div>
+  <p>open tickets, the week of the August outage. It took 9 days to clear.</p>
+  <canvas id="cv" width="420" height="150" aria-label="2,300 dots, one per open ticket"></canvas>
+  <button id="clear">Clear the backlog (9 days)</button>
+  <div class="hint" id="day" aria-live="polite">Day 0</div>
+</section>
+
+<section class="sheet" aria-label="Portuguese help centre">
+  <div class="lab">Help centre in Portuguese</div>
+  <div class="n">18%</div>
+  <p>of Brazilian tickets now solve themselves. No reply needed.</p>
+  <div class="dots" id="pt" aria-hidden="true"></div>
+</section>
+
+<section class="sheet" aria-label="Ana">
+  <div class="lab">One person: Ana</div>
+  <div class="n">120</div>
+  <p>help articles, written by her.</p>
+  <div class="stack" id="stack" aria-hidden="true"></div>
+  <div class="team" aria-hidden="true" id="team"></div>
+  <div class="city">14 people. Ana is the lime one.</div>
+</section>
+</main>
+<script>
+(function(){
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $=function(i){return document.getElementById(i)};
+// wait race: 225 min vs 130 min at 30 min per second
+var f2=$("f2"),f3=$("f3"),btn=$("wait"),raf=0,t0=0,held=0;
+function setBars(s){f2.style.width=Math.min(100,s/7.5*100)+"%";f3.style.width=Math.min(100,s/(130/30)*100)+"%"}
+function loop(now){held=(now-t0)/1000;setBars(held);if(held<7.5)raf=requestAnimationFrame(loop)}
+function start(e){e.preventDefault();cancelAnimationFrame(raf);t0=performance.now();raf=requestAnimationFrame(loop)}
+function stop(){cancelAnimationFrame(raf)}
+btn.addEventListener("pointerdown",start);
+["pointerup","pointerleave","pointercancel"].forEach(function(n){btn.addEventListener(n,stop)});
+btn.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){if(!e.repeat)start(e)}});
+btn.addEventListener("keyup",stop);
+if(reduce){setBars(130/30);f2.style.width="100%"}
+// satisfaction ring
+$("sat").setAttribute("stroke-dasharray",(302*.91)+" 302");
+// backlog canvas
+var cv=$("cv"),c=cv.getContext("2d"),N=2300,cols=60,rows=Math.ceil(N/cols),W=cv.width,H=cv.height;
+var cw=W/cols,ch=H/rows,order=[];for(var i=0;i<N;i++)order.push(i);
+for(i=N-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}
+var gone=new Uint8Array(N);
+function draw(remaining){c.clearRect(0,0,W,H);c.fillStyle="#fff";
+ for(var k=0;k<N;k++){if(gone[k])continue;var x=(k%cols)*cw,y=Math.floor(k/cols)*ch;c.fillRect(x+.5,y+.5,cw-1,ch-1)}}
+draw();
+var cb=$("clear"),run=0,DUR=9;
+function setDay(p){var n=Math.round(N*(1-p));for(var k=0;k<N;k++)gone[order[k]]=k<N-n?1:0;draw();
+ $("day").textContent=p>=1?"Day 9: clear":"Day "+Math.floor(p*DUR)}
+cb.addEventListener("click",function(){
+ cancelAnimationFrame(run);if(reduce){setDay(1);return}
+ var s=performance.now();(function step(now){var p=Math.min(1,(now-s)/4500);setDay(p);if(p<1)run=requestAnimationFrame(step)})(s)});
+// portuguese dots
+var pt=$("pt");for(i=0;i<100;i++){var d=document.createElement("i");if(i<18)d.className="on";pt.appendChild(d)}
+// stack of 120
+var st=$("stack");for(i=0;i<120;i++){var a=document.createElement("i");a.style.setProperty("--r",((i*37%9)-4)+"deg");st.appendChild(a)}
+var tm=$("team");for(i=0;i<14;i++){var p=document.createElement("i");if(i===0)p.className="ana";tm.appendChild(p)}
+})();
+</script>
+</body>
+</html>

@@ -1,17 +1,11 @@
-You're right. v2 kept the same article and only changed how it looked. New headings, a gradient and a fade-in don't change that you still read four paragraphs from top to bottom. This version drops the paragraphs.
+You were right, and tweaking v2 again would have failed the same way. v2 was still the four-paragraph article with decoration added: stage names, emoji and fade-ins. This time I rebuilt the structure, and the new version is at outputs/index.html.
 
-New page: `outputs/index.html`
+What changed:
+- **Numbers first.** A four-cell strip opens the page: 7 years, ~11,000 bikes, 14 junctions, -38% injuries.
+- **A route, not paragraphs.** A dashed route line runs Spoke & Chain, TU Delft (age 34), City of Rotterdam, then Saturday mornings. Each stop has a few words and no prose.
+- **The 38% shown as a picture.** It sits on a dark panel next to a grid of 100 dots, 38 of them outlined. The caption says the grid illustrates the percentage.
+- **Saturdays as a repair-tag card.** Languages are chips, and the email is a large mailto footer.
+- **Removed.** The gradient header, the emoji, the fade-in animation and the "Stage 1-4" labels are gone.
+- **Mobile.** It is responsive, and the route turns vertical on phones.
 
-**What changed**
-- **No prose sections.** The page is built around her numbers. Words are only labels.
-- **Two scales, side by side.** On the left is the workshop: a dark "Spoke & Chain, 7 years" panel where about 11,000 dots fill in, one for each bike she fixed (marked "Roughly. Her own count."). On the right is the city: 14 crossroads icons for the junctions her team redesigned in 2025, and an injuries bar that drops by 38% (marked as the city report's figure).
-- **The career change sits between the two panels.** "Back to university at 34, MSc urban planning, TU Delft" connects them with an arrow, instead of being a "Stage 2" paragraph.
-- **Her role in one line at the top:** "~~Bicycle mechanic~~ Urban planner", next to her name and Rotterdam.
-- **Saturdays are a shop sign** ("Still open, Sat a.m.") with the three languages as chips, written in their own scripts. Her email is a clickable luggage tag.
-- Works on mobile: the panels stack and the arrow points down. With reduced motion turned on, the dots and the bar show in their final state with no animation.
-
-**Things I removed on purpose**
-- The bike emoji, the "Stage 1–4" labels and the gradient header.
-- v2's line "Every one of them taught her something about how people actually ride through the city." It wasn't in the facts, so it's gone. Everything on the page comes from FACTS.md.
-
-**One honest caveat:** the injury bars show a relative drop from 100% to 62%. The facts give no absolute injury counts, so there are no axis numbers.
+Every fact comes from FACTS.md, and I added none. I did not open the page in a browser, so I haven't checked how it renders.

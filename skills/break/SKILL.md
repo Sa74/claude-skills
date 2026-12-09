@@ -80,6 +80,26 @@ from the inside:
 The tell that you're trapped: your plan describes *sections* before it
 describes *what the audience does*.
 
+## What a finished piece does
+
+People come for the subject: the product, the person, the findings. The
+piece exists so their first seconds are not wasted on something they have
+seen a thousand times. Every piece must do two things in the first ten
+seconds, both, every time:
+
+1. **Awe.** Something fresh, built from the subject's crux (step 2), that
+   they have not seen presented this way.
+2. **Understanding.** They can say what the subject is and what it does for
+   them, and it is true.
+
+A template fails the first; a gimmick fails the second. A gimmick is a
+mechanic the subject doesn't have: a contest, quiz or game for a product
+that offers none, a race in a report about a steady quarter. It looks
+inventive and misleads. Every layer is held to both: the visuals, the
+words, what the audience does, and the facts. Elevating one layer while
+another drops below the plain version is a failure, however good the
+strong layer is.
+
 ## The method
 
 ### 1. Name the template you're about to follow
@@ -97,9 +117,38 @@ hero-sections with count-up stats, card grids, vertical timelines, tabbed
 panels. In benchmarked head-to-heads these are exactly what capable models
 produce *without* this skill. If your "new" structure appears on a
 component-library homepage, it's a template with confidence. A card grid
-relabelled "ticket stubs" or "closed doors" is still a card grid.
+relabelled "ticket stubs" or "closed doors" is still a card grid: three or
+more sibling boxes with the same shape are a grid, whatever they are called,
+and `scripts/audit.py` fails them. You will not see this in your own work,
+which is why the script exists. Rebuilding the product's own UI is not a
+concept either: it is one object inside one, and the facts around it still
+need a form the audience does something with. Deleting a form never
+deletes an answer: the kill-list removes paragraph walls, not what the
+reader came to learn.
 
-### 2. Find the medium's native superpower
+There is a second template, quieter than the first: a pale neutral page, a
+big black sans headline, rows of tinted boxes, small grey captions. It
+reads as tasteful restraint to you and as unfinished to everyone else.
+Escaping the dark hero into this is not an escape.
+
+### 2. Find the crux, and hunt for it
+
+Every subject has one thing its audience knows it by, and it is the
+strongest material you will get: a film's poster, a dish on the plate, a
+person's face, a building, a product's main screen, a quarter's one number,
+a charity's before-and-after, a dataset's shape. Build the piece around it,
+not without it. When the crux is a picture, search everything the source
+comes with before deciding it is missing: attached files and folders,
+documents and decks, linked pages and brand kits, screenshots, and image
+references inside data, code or exports. Material the subject itself
+publishes may be used where it publishes it, with the credit it gives.
+Conclude that the crux is missing only after that search, and say where
+you looked. When it truly is absent, or the subject has no picture at all
+(a service, a policy, a method), the crux is the moment of value: make it
+happen on the page. Dropping the crux because finding it took effort is
+the dullest choice available.
+
+### 3. Find the medium's native superpower
 
 Ask: what can THIS medium do that the template ignores? A browser can make
 sound, respond to clicks, know where you've scrolled, run a simulation. A
@@ -109,7 +158,7 @@ feel the subject**, not read about it: a piece about typography should let
 you set the type; a post about latency should make you wait and feel it; a
 doc about a maze-solver should let you race it.
 
-### 3. Find the conceit — one governing metaphor, fully committed
+### 4. Find the conceit — one governing metaphor, fully committed
 
 A conceit is a world the content lives in, drawn FROM the subject itself:
 a making-of told as a workshop you walk through; a migration story told as a
@@ -119,13 +168,18 @@ work:
 - **It must come from the subject.** A photo app's story belongs in a
   darkroom; a random "space theme" is a gimmick. If the metaphor
   could be stapled onto any topic, it's wallpaper, not a conceit.
+- **It must be true to what the subject does.** What the audience does
+  inside it is something the subject really does for them, staged bigger
+  than its own screen or page, or the real way to grasp it. Build the
+  conceit from the subject's value, not from its name or one decoration:
+  a feature it lacks, implied by the layout, is a false claim.
 - **Total commitment.** Translate EVERY element into the conceit's
   vocabulary — headings become signage, the org chart becomes a parody of
   the product's own UI, trade secrets become a safe with torn-off cards,
   the FAQ becomes the complaints box. The moment you fall back to a plain
   section, the spell breaks. Half a conceit reads worse than none.
 
-### 4. Decide what the audience does, and budget their time
+### 5. Decide what the audience does, and budget their time
 
 Write one sentence: "The reader spends N minutes doing X." (e.g. "3 minutes
 walking through a room, pressing two things.") Then enforce a copy budget —
@@ -133,6 +187,15 @@ the sticky-note rule: **no unit of text longer than two sentences**, total
 words counted and capped. Long-form prose is what the template wants; resist
 it everywhere. Information you'd have written as paragraphs becomes labels,
 speech bubbles, captions on artifacts, marginalia.
+
+Short is not thin. **Words get the same bar as visuals.** The page still
+says, in its own lines, what the subject is, what it does for this reader
+and why this one, in the register the audience expects. Write lines worth
+quoting: true, specific, playing on the subject itself (its name, its
+crux, its one number), the way a good headline does. A page of labels,
+titles and dates, a disclaimer standing in for a line, or words only a
+developer knows (endpoint paths, internal names, implementation verbs) in
+front of a public reader all fail.
 
 **Compression must cost zero load-bearing facts.** Before designing
 anything, write a fact manifest: every number, name, date, and claim in the
@@ -157,7 +220,7 @@ card), never with data; if a gag seems to need a number that isn't in the
 source, the gag is wrong, not the source. Creativity spends on form; the
 facts are not its budget.
 
-### 5. Pitch before you build
+### 6. Pitch before you build
 
 Generate **2–3 genuinely distinct concepts**. Distinct means different
 *consumption models* — explore vs. scroll vs. play — not three skins of the
@@ -167,18 +230,29 @@ one vivid detail that proves you've imagined it (the detail sells the pitch:
 present, let them pick or merge; if not, choose, and ship a short note with
 the deliverable naming the concept and the alternatives you rejected.
 
-### 6. Build with craft rules
+### 7. Build with craft rules
 
 - **Never lower the visual bar.** Breaking the template changes what the
   audience does; it is not permission to look plain. Be consistent: one
-  card style, one type scale, each fact shown once. The first screen needs
+  type scale, one surface style, each fact shown once. Facts live on
+  objects from the conceit, each with its own form, not in rows of
+  identical boxes. The first screen needs
   one striking moment (usually the product itself, large and real), a clear
-  type scale, and colour and imagery drawn from the subject. With no host
-  design system, take the identity from the subject: an app's own colours
-  and its own UI, rebuilt in HTML with its real sample data.
+  type scale, and colour and imagery drawn from the subject. Large and real
+  means at page scale, not inside a device frame: a phone mockup in the
+  middle of the page is the baseline, whatever surrounds it. Make what the
+  product does happen on the page, inside the conceit's world. Rebuild the
+  product once, as one object, and mark it `data-product-ui` so the audit
+  lets its own repeated rows (a feed, a list) through; the audit allows one
+  such region, and everything outside it is held to the card-grid rule.
+  With no host design system, take the identity from the subject: an app's
+  own colours covering real area (not a border on a pale box), its own UI
+  rebuilt in HTML with its real sample data, display type sized for the
+  screen, not for a document.
 - **No holes.** Never ship empty boxes, grey letters standing in for
-  posters, or "blank until…" cards. If an image can't be had, rebuild it
-  from the product's own UI and data, or drop the slot.
+  posters, or "blank until…" cards. Search for the real image first
+  (method step 2); only if it truly does not exist, rebuild it from the
+  product's own UI and data, or drop the slot.
 - **Motion must teach or be physical.** An animation earns its place by
   demonstrating a fact (a progress bar that really waits the full delay) or by
   behaving like a real object (a sticky note lifting). Looping decoration is
@@ -194,9 +268,11 @@ the deliverable naming the concept and the alternatives you rejected.
 - **Floors that are not optional:** respect `prefers-reduced-motion`
   (freeze everything), make sound strictly opt-in, keep semantic structure
   and alt text for what screen readers need.
-- **Verify with your eyes.** Render every visual and look at it before
-  calling it done. Layout collisions, clipped text, and wrong content
-  survive in code that compiles.
+- **Verify with your eyes.** `python3 scripts/shot.py <page.html>` renders
+  the first screen with a headless browser and prints the PNG path; open it
+  and look. Layout collisions, clipped text, wrong content and dullness all
+  survive in code that compiles. If no browser is found, the delivery note
+  says the page was not looked at; never claim it was.
 
 ## When the user hands you a reference
 
@@ -244,6 +320,21 @@ or ask for a favourite example.
 
 ## Self-tests before you ship
 
+- **The audit:** `python3 scripts/audit.py <page.html> --facts <source>`.
+  Point `--facts` at the source as it is; never edit the source or write
+  a facts file to make the audit pass (rounded source values already
+  count). It checks what you cannot judge in your own work: card grids, article
+  shape, units over two sentences, reduced motion, published secrets or
+  internals, holes, alt text, invented numbers. Every error is fixed
+  before anything else; a card-grid error means a new form for those
+  facts, not new labels or colours.
+
+- **The first-screen test:** look at the screenshot from `scripts/shot.py`.
+  Would someone send it to a friend? It needs the crux (method step 2) at
+  page scale, inside the conceit, the subject's colours over a real share
+  of the screen, and type that is sized for display. A pale page of boxes
+  under a headline fails, however clean. If it fails, rebuild the first screen
+  before touching anything else.
 - **The baseline test:** picture the page a capable model builds without
   this skill: a dark hero, a gradient headline, a phone mockup, feature
   chips. Yours must differ in what the audience does, and be at least as
@@ -261,9 +352,19 @@ or ask for a favourite example.
   survive intact? Then it's a template wearing a costume.
 - **The ten-second test:** what does the audience do in the first ten
   seconds? If the honest answer is "begin reading", reconsider the opening.
+  Then both halves from "What a finished piece does": write the awe (what
+  is fresh) and the understanding (what they now know the subject does for
+  them). Either half missing or untrue sends you back to the concept.
+- **The words-only test:** read the page's text alone, with the visuals
+  stripped out. Picture the baseline's text next to it. If the baseline
+  says more about the subject, or says it better, rewrite the words before
+  anything else ships.
 - **The retelling test:** can someone describe the piece in one sentence
   that makes a stranger smile? ("Her About page is a recipe card, and you
-  can tear a tab off the bottom.")
+  can tear a tab off the bottom.") If the sentence only describes the
+  subject itself ("the product's site is the product", "the report is its
+  numbers"), there is no concept yet: go back to the pitch. If it describes
+  something the subject doesn't do, it's a gimmick: go back too.
 
 ## Worked example (compressed)
 
@@ -279,7 +380,8 @@ Accepted. The difference between v2 and v4 was not effort — it was rungs.
 
 - Read the source material once; write the fact manifest from it.
 - Load a command's reference file only when that command runs.
-- Build once, render once, fix, render again only if something changed.
+- Build once, screenshot once with `scripts/shot.py`, fix, screenshot again
+  only if something changed.
 - With no one to choose, pick a concept instead of writing three pitches.
 - Make independent calls together in one turn: the command file and the
   source material in one read, all output files in one write.

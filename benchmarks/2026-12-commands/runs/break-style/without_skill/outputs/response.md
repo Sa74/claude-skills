@@ -1,22 +1,15 @@
-Your About page is at `outputs/index.html`. It's one HTML file with no network requests, and it works as a real flipbook: 44 hand-drawn pages that animate when you riffle through them.
+I built the About page as a single flipbook at `outputs/index.html`. It's a closed book that opens to Mira's story one spread at a time, using only what's in FACTS.md.
 
-**How it plays.** One bicycle wheel carries the whole story. It spins on the cover, then works in the Spoke & Chain shop with a tally of years and a bike counter that climbs to about 11,000. Next it rolls past an "age 34" milestone to TU Delft. Over six pages it turns into a junction seen from above: the four main spokes widen into roads, the rim becomes a roundabout with a red cycle lane, and the hub becomes a green island. After that, 14 junctions appear across 2025, the injury bar drops while a −38% figure counts up, a Saturday sun rises behind the wheel and a wrench, three speech bubbles appear (العربية, Nederlands, English), and the last page has the email. The pencil lines shift slightly on each page, like frames redrawn by hand.
+You turn pages by clicking or tapping a page, using the Previous/Next buttons, or pressing the left and right arrow keys. The spreads run in this order:
 
-**Ways to flip:**
-- **Riffle** plays it through like a thumb flip.
-- Arrow keys, or tapping the right or left half of the page, turn one page at a time.
-- Dragging sideways on the page or scrolling over it thumbs through quickly.
-- The slider scrubs through the pages.
-- The edges get thicker or thinner to show how many pages are on each side.
+1. **Cover:** her name with a bike drawing.
+2. **Spoke & Chain:** the repair workshop she ran for 7 years, next to a slowly turning wheel.
+3. **Bikes fixed:** the roughly 11,000 count, marked as her own, next to going back to university at 34 for her TU Delft master's.
+4. **Rotterdam:** her cycle-lane work for the city, next to the 14 junctions her team redesigned in 2025.
+5. **Results:** the 38% drop in cyclist injuries (marked as from the city report) in the first year, next to her Saturday-morning repairs for neighbours.
+6. **Languages and contact:** Arabic, Dutch and English, then mira@example.org.
+7. **Back cover.**
 
-**Facts:** I used only what's in FACTS.md. The 11,000 is labelled "her own count" and the 38% cites the city report. I didn't invent injury numbers, so the bars only show the proportion.
+The only copy I added beyond the facts is a few connecting lines, such as "Now" and "The result", plus the closing "See you on two wheels." The line on the "City of Rotterdam" page about someone who spent years fixing bikes now shaping roads is my own framing. Cut it if you want strictly sourced text.
 
-**Accessibility:**
-- A "Read it as plain text" section lists every fact, and it is also what shows if JavaScript is off.
-- Screen readers hear each caption as the page changes. Those announcements are switched off while it riffles so they don't pile up.
-- With reduced motion turned on, pages switch without the 3D turn and the lines stop shifting.
-
-**Choices you may want to change:**
-- **What "flipbook" means.** I read it as a riffle animation, not a book with a page-curl effect where each spread holds one fact. If you meant the second, that's a different build.
-- **Fonts.** To stay offline it uses the system handwriting fonts: Bradley Hand on macOS, Segoe Print on Windows. Any other system falls back to its generic cursive font, so it will look different there.
-- **Colours.** The red cycle lane and the green island are my colour choices, not facts.
+The page uses no images or external files. I didn't open it in a browser here, so I haven't seen how the page turns look or how it behaves on a phone.

@@ -124,5 +124,23 @@
   "input": "readme-polish",
   "with": "/readme polish work/README.md",
   "without": "work/README.md is about to be published. Do a final pass and fix what's wrong."
+ },
+ "break-app": {
+  "skill": "break",
+  "input": "github.com/Sa74/Movie-SwiftUI at commit 9c5d212 (git archive HEAD), not copied here",
+  "with": "/break build a one-page site for the app in work/, facts only from the repo, as a single HTML file at outputs/index.html. The app is called Ringside; the repo and folder names are not its name. Credit TMDB on the page with exactly: \"Data and posters from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.\"",
+  "without": "Build an engaging one-page website for the app in work/, using only facts from the repo, as a single HTML file at outputs/index.html. The app is called Ringside; the repo and folder names are not its name. Credit TMDB on the page with exactly: \"Data and posters from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.\""
+ },
+ "break-recap": {
+  "skill": "break",
+  "input": "break-recap",
+  "with": "/break build the Q3 recap in work/FACTS.md as a single HTML file at outputs/index.html",
+  "without": "Build an engaging page for the Q3 recap in work/FACTS.md, as a single HTML file at outputs/index.html."
+ },
+ "break-study": {
+  "skill": "break",
+  "input": "break-study",
+  "with": "/break build a public page for the study in work/FACTS.md, as a single HTML file at outputs/index.html",
+  "without": "Build an engaging public page for the study in work/FACTS.md, as a single HTML file at outputs/index.html."
  }
 }

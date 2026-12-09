@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ringside — trending movies, shows, trailers and people</title>
+<meta name="description" content="Ringside is a SwiftUI app for iPhone and Mac that shows what is trending in movies, TV and people, plays the latest trailers, and searches all three at once.">
+<style>
+:root{--bg:#0b0b0f;--panel:#15151c;--line:#262633;--ink:#f4f1ea;--mute:#9a97a6;--gold:#f5c518;--red:#e5484d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(11,11,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:15px;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;border-radius:50%;border:3px solid var(--gold);display:inline-block;border-right-color:transparent;transform:rotate(-40deg)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px;color:var(--mute)}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--ink)}
+@media(max-width:640px){nav ul{display:none}}
+/* hero */
+.hero{position:relative;padding:90px 0 70px;background:radial-gradient(900px 420px at 75% 10%,rgba(229,72,77,.22),transparent 60%),radial-gradient(700px 400px at 10% 0,rgba(245,197,24,.12),transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.eyebrow{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(46px,8vw,92px);line-height:.98;letter-spacing:-.03em;margin:14px 0 20px;font-weight:900}
+h1 span{color:var(--gold)}
+.lede{font-size:20px;color:#cfccd8;max-width:30em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 14px;font-size:13px;color:var(--mute)}
+.btns{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.p{background:var(--gold);color:#111}.btn.s{border:1px solid var(--line);background:var(--panel)}
+.btn:hover{transform:translateY(-2px)}.btn{transition:transform .15s}
+/* phone */
+.phone{width:300px;max-width:100%;margin:0 auto;border-radius:44px;background:#000;padding:12px;border:2px solid #2a2a36;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 8px rgba(255,255,255,.03);transform:rotate(2deg)}
+.screen{background:#f6f6f8;color:#111;border-radius:34px;height:560px;overflow:hidden;position:relative}
+.screen h4{font-size:26px;font-weight:800;padding:34px 16px 6px;letter-spacing:-.01em}
+.search{margin:6px 14px 10px;background:#e6e6ea;border-radius:10px;padding:7px 10px;font-size:12px;color:#777}
+.shelf{padding:6px 0 0}
+.shelf b{display:block;font-size:11px;letter-spacing:.04em;padding:0 16px 6px}
+.row{display:flex;gap:10px;padding:0 16px;overflow:hidden}
+.card{flex:none;width:96px}
+.poster{height:132px;border-radius:8px;position:relative}
+.poster .r{position:absolute;left:4px;bottom:4px;width:24px;height:24px}
+.card small{display:block;font-size:9px;font-weight:700;margin-top:4px;line-height:1.2}
+.card em{display:block;font-size:8px;color:#666;font-style:normal}
+.vid{flex:none;width:170px}.vid .poster{height:96px;display:grid;place-items:center;color:#fff;font-size:22px}
+.g1{background:linear-gradient(160deg,#3a1c71,#d76d77)}.g2{background:linear-gradient(160deg,#0f2027,#2c5364)}.g3{background:linear-gradient(160deg,#42275a,#734b6d)}.g4{background:linear-gradient(160deg,#134e5e,#71b280)}.g5{background:linear-gradient(160deg,#614385,#516395)}.g6{background:linear-gradient(160deg,#c33764,#1d2671)}
+/* sections */
+section{padding:84px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.025em;line-height:1.05;margin:10px 0 16px;font-weight:850}
+.sub{color:var(--mute);max-width:36em;margin-bottom:38px}
+/* shelves tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{background:var(--panel);border:1px solid var(--line);color:var(--mute);padding:9px 16px;border-radius:99px;font:600 13px/1 inherit;font-family:inherit;letter-spacing:.06em;cursor:pointer}
+.tab[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
+.panel{display:none;grid-template-columns:1fr 1.2fr;gap:36px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:34px}
+.panel.on{display:grid;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+@media(max-width:760px){.panel.on{grid-template-columns:1fr;padding:22px}}
+.panel h3{font-size:26px;margin-bottom:10px}
+.panel p{color:#cfccd8}
+.panel ul{margin-top:14px;padding-left:18px;color:var(--mute);font-size:15px}
+.strip{display:flex;gap:12px;overflow:hidden;mask-image:linear-gradient(90deg,#000 75%,transparent)}
+.strip .card{width:110px}.strip .poster{height:156px}.strip .card small{color:var(--ink);font-size:11px}.strip .card em{color:var(--mute);font-size:10px}
+.strip .vid{width:200px}.strip .vid .poster{height:112px}
+.strip .person .poster{border-radius:8px}
+/* ring */
+.ringbox{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center}
+@media(max-width:700px){.ringbox{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ring{width:200px;height:200px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;font-weight:900}
+input[type=range]{width:100%;max-width:420px;accent-color:var(--gold);margin:18px 0 6px}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--mute)}
+/* search demo */
+.sbox{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px}
+.sbox input{width:100%;background:#0b0b0f;border:1px solid var(--line);border-radius:14px;padding:15px 18px;color:var(--ink);font-size:17px;font-family:inherit}
+.sbox input:focus{outline:2px solid var(--gold)}
+.state{margin:14px 2px 6px;font-size:13px;color:var(--mute);min-height:20px}
+.res{display:grid;gap:8px}
+.item{display:flex;gap:14px;align-items:center;background:#0f0f15;border-radius:12px;padding:8px 12px;animation:in .3s}
+.item .poster{width:48px;height:64px;flex:none}
+.item div b{display:block;font-size:15px}.item div span{font-size:12px;color:var(--mute)}
+.item .tag{margin-left:auto;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+/* grid facts */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:540px){.grid{grid-template-columns:1fr}}
+.f{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.f h3{font-size:18px;margin-bottom:6px}.f p{color:var(--mute);font-size:15px}
+.f .k{color:var(--gold);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+footer{border-top:1px solid var(--line);padding:50px 0 70px;color:var(--mute);font-size:14px}
+footer .tm{color:var(--ink);font-size:15px;max-width:40em;margin-bottom:14px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.rv.v{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="logo"><i></i>Ringside</div>
+<ul><li><a href="#shelves">Shelves</a></li><li><a href="#rating">Ratings</a></li><li><a href="#search">Search</a></li><li><a href="#facts">Details</a></li></ul></div></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<p class="eyebrow">A SwiftUI app for iPhone and Mac</p>
+<h1>Get a seat <span>ringside</span> for what's trending.</h1>
+<p class="lede">Ringside opens straight to this week's trending movies, TV shows and people, adds a row of the latest trailers, and lets you search all three at once.</p>
+<div class="chips"><span class="chip">Trending movies</span><span class="chip">Trending TV shows</span><span class="chip">Latest trailers</span><span class="chip">Popular persons</span><span class="chip">Multi search</span></div>
+<div class="btns"><a class="btn p" href="#shelves">See the feed</a><a class="btn s" href="#search">Try the search</a></div>
+</div>
+<div class="phone" aria-label="Illustration of the Ringside home feed"><div class="screen">
+<h4>The Movie DB</h4><div class="search">Search for a movie, tv show, person</div>
+<div class="shelf"><b>TRENDING MOVIES</b><div class="row">
+<div class="card"><div class="poster g1"><svg class="r" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#000" stroke="#f5c518" stroke-opacity=".6" stroke-width="3"/><circle cx="12" cy="12" r="10" fill="none" stroke="#f5c518" stroke-width="3" stroke-linecap="round" stroke-dasharray="54 63" transform="rotate(-90 12 12)"/><text x="12" y="15" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">8.6</text></svg></div><small>Sample title</small><em>2023-03-22</em></div>
+<div class="card"><div class="poster g2"></div><small>Sample title</small><em>2023-03-22</em></div>
+<div class="card"><div class="poster g3"></div><small>Sample title</small><em>2023-03-22</em></div></div></div>
+<div class="shelf" style="margin-top:10px"><b>TRENDING TV SHOWS</b><div class="row">
+<div class="card"><div class="poster g4"></div><small>Sample show</small><em>2023-04-01</em></div>
+<div class="card"><div class="poster g5"></div><small>Sample show</small><em>2023-04-01</em></div>
+<div class="card"><div class="poster g6"></div><small>Sample show</small><em>2023-04-01</em></div></div></div>
+<div class="shelf" style="margin-top:10px"><b>LATEST TRAILERS</b><div class="row"><div class="vid"><div class="poster g2">&#9654;</div></div><div class="vid"><div class="poster g1">&#9654;</div></div></div></div>
+</div></div>
+</div></header>
+
+<section id="shelves"><div class="wrap rv">
+<p class="eyebrow">The feed</p>
+<h2>Four shelves, one scroll.</h2>
+<p class="sub">The home screen is a vertical feed of horizontally sliding rows. Each row loads when it scrolls into view, and each has an arrow that opens the full list.</p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-t="0">TRENDING MOVIES</button>
+<button class="tab" role="tab" aria-selected="false" data-t="1">TRENDING TV SHOWS</button>
+<button class="tab" role="tab" aria-selected="false" data-t="2">LATEST TRAILERS</button>
+<button class="tab" role="tab" aria-selected="false" data-t="3">POPULAR PERSONS</button>
+</div>
+<div class="panel on" data-p="0"><div><h3>Trending movies</h3><p>Posters with a rating ring in the corner, the title underneath, and the release date below that.</p><ul><li>Trending over the past week</li><li>Rating shown as a score out of 10</li></ul></div><div class="strip" aria-hidden="true"><div class="card"><div class="poster g1"></div><small>Movie title</small><em>Release date</em></div><div class="card"><div class="poster g2"></div><small>Movie title</small><em>Release date</em></div><div class="card"><div class="poster g3"></div><small>Movie title</small><em>Release date</em></div><div class="card"><div class="poster g6"></div><small>Movie title</small><em>Release date</em></div></div></div>
+<div class="panel" data-p="1"><div><h3>Trending TV shows</h3><p>Same card, same ring. For a series the line under the title is its first air date.</p><ul><li>Trending over the past week</li><li>Tap the arrow for the full list</li></ul></div><div class="strip" aria-hidden="true"><div class="card"><div class="poster g4"></div><small>Show name</small><em>First air date</em></div><div class="card"><div class="poster g5"></div><small>Show name</small><em>First air date</em></div><div class="card"><div class="poster g2"></div><small>Show name</small><em>First air date</em></div><div class="card"><div class="poster g1"></div><small>Show name</small><em>First air date</em></div></div></div>
+<div class="panel" data-p="2"><div><h3>Latest trailers</h3><p>Wide thumbnails with a play button. Tap one and the trailer plays right on the card, with no jump to another app.</p><ul><li>Title and subtitle under each thumbnail</li><li>Played through an embedded YouTube player</li></ul></div><div class="strip" aria-hidden="true"><div class="card vid"><div class="poster g2">&#9654;</div><small>Title</small><em>Official Trailer</em></div><div class="card vid"><div class="poster g3">&#9654;</div><small>Title</small><em>Now Streaming</em></div></div></div>
+<div class="panel" data-p="3"><div><h3>Popular persons</h3><p>Profile photos with a name and the department each person is known for, such as acting or directing.</p><ul><li>No rating ring, since people aren't rated</li></ul></div><div class="strip person" aria-hidden="true"><div class="card"><div class="poster g5"></div><small>Person name</small><em>Known for department</em></div><div class="card"><div class="poster g6"></div><small>Person name</small><em>Known for department</em></div><div class="card"><div class="poster g4"></div><small>Person name</small><em>Known for department</em></div><div class="card"><div class="poster g1"></div><small>Person name</small><em>Known for department</em></div></div></div>
+</div></section>
+
+<section id="rating"><div class="wrap rv">
+<p class="eyebrow">The rating ring</p>
+<h2>A score you read at a glance.</h2>
+<p class="sub">Every movie and TV card carries a small ring: a black disc, a yellow arc that fills in proportion to the score out of 10, and the number to one decimal. Drag to see how it fills.</p>
+<div class="ringbox">
+<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#000" stroke="#f5c518" stroke-opacity=".6" stroke-width="8"/><circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="#f5c518" stroke-width="8" stroke-linecap="round"/></svg><div class="n" id="num">7.5</div></div>
+<div><input id="rng" type="range" min="0" max="10" step="0.1" value="7.5" aria-label="Rating out of 10"><p class="mono">rating / 10 &rarr; arc length</p></div>
+</div></div></section>
+
+<section id="search"><div class="wrap rv">
+<p class="eyebrow">Search</p>
+<h2>One box for movies, shows and people.</h2>
+<p class="sub">Ringside searches movies, TV shows and people in a single query and returns them as one "Top results" list. It waits a second after you stop typing before it asks, and doesn't search until you've typed at least two characters. The demo below mimics that timing with made-up entries.</p>
+<div class="sbox"><input id="q" type="search" placeholder="Search for a movie, tv show, person" autocomplete="off" aria-label="Search demo">
+<div class="state" id="st">Type two or more characters.</div><div class="res" id="res"></div></div>
+</div></section>
+
+<section id="facts"><div class="wrap rv">
+<p class="eyebrow">Details</p>
+<h2>What's under the hood.</h2>
+<p class="sub">Plain facts from the project itself.</p>
+<div class="grid">
+<div class="f"><div class="k">Platforms</div><h3>iPhone and Mac</h3><p>Targets iOS 16.2 and macOS 13.1 or later.</p></div>
+<div class="f"><div class="k">Built with</div><h3>SwiftUI</h3><p>A NavigationStack feed, async/await networking and Combine for the search debounce.</p></div>
+<div class="f"><div class="k">Data</div><h3>TMDB</h3><p>Trending lists and search come from the TMDB API. Trailer thumbnails come from TMDB's trailer listings.</p></div>
+<div class="f"><div class="k">Trailers</div><h3>Inline playback</h3><p>Each trailer card loads a YouTube embed in a web view and starts it on tap.</p></div>
+<div class="f"><div class="k">Parsing</div><h3>SwiftSoup</h3><p>The only package dependency, used to read the trailer list.</p></div>
+<div class="f"><div class="k">Tests</div><h3>Mocked network</h3><p>Unit tests run the media fetcher against bundled JSON for trending movies, series, people and multi search.</p></div>
+</div></div></section>
+
+<footer><div class="wrap">
+<p class="tm">Data and posters from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+<p>Ringside &middot; MIT License &middot; Copyright 2023 Sasi M</p>
+</div></footer>
+
+<script>
+(function(){
+var tabs=document.querySelectorAll('.tab'),ps=document.querySelectorAll('.panel');
+tabs.forEach(function(t){t.addEventListener('click',function(){
+tabs.forEach(function(x){x.setAttribute('aria-selected',x===t)});
+ps.forEach(function(p){p.classList.toggle('on',p.dataset.p===t.dataset.t)});});});
+var arc=document.getElementById('arc'),num=document.getElementById('num'),rng=document.getElementById('rng');
+var C=2*Math.PI*42;arc.style.strokeDasharray=C;
+function ring(){var v=parseFloat(rng.value);arc.style.strokeDashoffset=C*(1-v/10);num.textContent=v.toFixed(1);}
+rng.addEventListener('input',ring);ring();
+var data=[["Midnight Harbor","Movie","g1"],["Midnight in the Garden","Movie","g3"],["The Long Harbor","TV show","g2"],["Harbor Lights","TV show","g4"],["Mara Hollis","Person","g5"],["Marcus Hale","Person","g6"],["Night Ring","Movie","g6"],["Ring of Salt","TV show","g5"]];
+var q=document.getElementById('q'),st=document.getElementById('st'),res=document.getElementById('res'),tm;
+q.addEventListener('input',function(){
+clearTimeout(tm);var s=q.value.trim();
+if(!s){res.innerHTML='';st.textContent='Type two or more characters.';return;}
+st.textContent='Waiting for you to stop typing...';
+tm=setTimeout(function(){
+if(s.length<2){st.textContent='Needs at least two characters.';res.innerHTML='';return;}
+var m=data.filter(function(d){return d[0].toLowerCase().indexOf(s.toLowerCase())>-1});
+st.textContent=m.length?'TOP RESULTS':'No sample matches. Try "harbor", "mar" or "ring".';
+res.innerHTML=m.map(function(d){return '<div class="item"><div class="poster '+d[2]+'"></div><div><b>'+d[0]+'</b></div><span class="tag">'+d[1]+'</span></div>'}).join('');
+},1000);});
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

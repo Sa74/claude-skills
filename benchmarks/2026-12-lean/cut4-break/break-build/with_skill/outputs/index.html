@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira Haddad: mechanic turned planner</title>
+<style>
+:root{--wall:#12403a;--wall2:#0c2e2a;--cream:#f4ead2;--orange:#ff6a1a;--ink:#10201e;--steel:#cfd8d3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--cream);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.35}
+.bench{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:2vw;padding:4vw 5vw;background:radial-gradient(circle at 70% 50%,#1a5a51,var(--wall) 60%)}
+h1{font-size:clamp(2.6rem,6.2vw,6rem);line-height:.95;margin:0 0 1.2rem;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--orange)}
+.sub{font-size:clamp(1.1rem,1.8vw,1.5rem);max-width:30ch;margin:0 0 2rem}
+.ctl{background:var(--wall2);border:2px dashed var(--orange);padding:1rem 1.2rem;max-width:26rem}
+.ctl label{display:block;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;margin-bottom:.6rem}
+.ctl input{width:100%;accent-color:var(--orange);height:2rem}
+.status{display:flex;justify-content:space-between;font-size:.95rem;margin-top:.4rem}
+#state{font-weight:800;color:var(--orange)}
+.wheelwrap{position:relative;display:flex;justify-content:center}
+svg#wheel{width:min(100%,78vh);height:auto;touch-action:none;cursor:grab}
+svg#wheel:active{cursor:grabbing}
+.hint{position:absolute;bottom:0;right:0;font-size:.85rem;opacity:.8}
+.band{padding:8vw 5vw;background:var(--cream);color:var(--ink)}
+.band h2{font-size:clamp(2rem,4.5vw,4rem);line-height:1;margin:0 0 2rem;letter-spacing:-.02em;max-width:18ch}
+.big{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2rem 4rem}
+.num{font-size:clamp(5rem,16vw,14rem);font-weight:900;line-height:.8;color:var(--orange);letter-spacing:-.05em}
+.num small{display:block;font-size:clamp(1rem,1.6vw,1.3rem);font-weight:600;letter-spacing:0;color:var(--ink);margin-top:1rem;max-width:22ch}
+.junc{display:flex;flex-wrap:wrap;gap:.6rem;max-width:30rem}
+.junc svg{width:2.6rem;height:2.6rem}
+.junc p{flex-basis:100%;margin:.6rem 0 0;font-weight:700}
+.tag{display:inline-block;background:#fff8e6;border:2px solid var(--ink);padding:1.4rem 1.6rem 1.4rem 3.2rem;position:relative;clip-path:polygon(0 0,calc(100% - 1.6rem) 0,100% 1.6rem,100% 100%,0 100%);margin:3rem 0 0;max-width:34rem;font-family:"Courier New",monospace}
+.tag:before{content:"";position:absolute;left:1rem;top:1.2rem;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--cream);border:2px solid var(--ink)}
+.tag h3{margin:0 0 .6rem;font-size:1.3rem;text-transform:uppercase}
+.tag p{margin:.2rem 0}
+.tag a{color:var(--ink);font-weight:700}
+.stamp{display:inline-block;border:3px solid var(--orange);color:var(--orange);padding:.2rem .7rem;font-weight:900;text-transform:uppercase;transform:rotate(-4deg);margin-bottom:.8rem}
+.path{display:flex;flex-wrap:wrap;gap:1rem 0;align-items:stretch;margin:0 0 3rem}
+.path div{padding:1rem 1.4rem;font-weight:800;font-size:clamp(1.1rem,2vw,1.6rem)}
+.path .a{background:var(--ink);color:var(--cream)}
+.path .b{background:var(--orange);color:var(--ink)}
+.path .c{background:var(--wall);color:var(--cream)}
+.path span{display:block;font-weight:500;font-size:.85rem;opacity:.85}
+@media(max-width:800px){.bench{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="bench">
+ <div>
+  <h1>Mira Haddad fixed <em>11,000 bikes.</em> Now she trues the streets.</h1>
+  <p class="sub">Bicycle mechanic turned urban planner. Rotterdam.</p>
+  <div class="ctl">
+   <label for="spoke">Tighten the spokes</label>
+   <input id="spoke" type="range" min="0" max="100" value="5" aria-describedby="state">
+   <div class="status"><span>Drag the wheel to spin it</span><span id="state">Wobbling</span></div>
+  </div>
+ </div>
+ <div class="wheelwrap">
+  <svg id="wheel" viewBox="-250 -270 500 520" role="img" aria-label="A bicycle wheel with a wobbling rim. Drag the slider to true it.">
+   <g id="rimG"></g>
+   <line x1="-14" y1="-250" x2="14" y2="-250" stroke="#ff6a1a" stroke-width="6"/>
+   <path d="M-10,-262 L10,-262 L0,-244 Z" fill="#ff6a1a"/>
+  </svg>
+ </div>
+</header>
+
+<main class="band">
+ <div class="stamp">Job card</div>
+ <div class="path" aria-label="Her path">
+  <div class="a">Spoke &amp; Chain<span>repair workshop, 7 years</span></div>
+  <div class="b">TU Delft<span>back to university at 34, master's in urban planning</span></div>
+  <div class="c">City of Rotterdam<span>cycle-lane design</span></div>
+ </div>
+
+ <h2>Her team redesigned 14 junctions in 2025.</h2>
+ <div class="big">
+  <div class="num">&minus;38%<small>cyclist injuries at those junctions in the first year (city report)</small></div>
+  <div class="junc" id="junc" aria-label="14 junctions"></div>
+ </div>
+
+ <div class="tag">
+  <h3>Saturday mornings</h3>
+  <p>Still fixing bikes for neighbours.</p>
+  <p>Speaks Arabic, Dutch, English.</p>
+  <p><a href="mailto:mira@example.org">mira@example.org</a></p>
+ </div>
+</main>
+
+<script>
+(function(){
+ var N=36,R=215,svgNS="http://www.w3.org/2000/svg";
+ var g=document.getElementById("rimG"),slider=document.getElementById("spoke"),st=document.getElementById("state");
+ var rot=0;
+ function pt(a,r){return [r*Math.sin(a),-r*Math.cos(a)];}
+ function draw(){
+  var v=slider.value/100,A=26*(1-v)*(1-v);
+  var warp=function(t){return A*(Math.sin(2*(t+rot)+0.7)+0.5*Math.sin(3*(t+rot)));};
+  var out="",i;
+  var d="";
+  for(i=0;i<=120;i++){var t=i/120*Math.PI*2,p=pt(t,R+warp(t));d+=(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1);}
+  out+='<path d="'+d+'Z" fill="none" stroke="#cfd8d3" stroke-width="16"/>';
+  out+='<path d="'+d+'Z" fill="none" stroke="#10201e" stroke-width="3" opacity=".5"/>';
+  for(i=0;i<N;i++){var a=i/N*Math.PI*2+rot,t2=a-rot,p1=pt(a,24),p2=pt(a,R+warp(t2)-8);
+   out+='<line x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'" stroke="#f4ead2" stroke-width="1.6"/>';}
+  out+='<circle r="30" fill="#ff6a1a"/><circle r="10" fill="#10201e"/>';
+  g.innerHTML=out;
+  st.textContent=v>0.97?"True":(v>0.6?"Nearly":"Wobbling");
+ }
+ slider.addEventListener("input",draw);
+ var svg=document.getElementById("wheel"),drag=false,last=0;
+ function ang(e){var b=svg.getBoundingClientRect();return Math.atan2(e.clientX-(b.left+b.width/2),-(e.clientY-(b.top+b.height*0.52)));}
+ svg.addEventListener("pointerdown",function(e){drag=true;last=ang(e);svg.setPointerCapture(e.pointerId);});
+ svg.addEventListener("pointermove",function(e){if(!drag)return;var a=ang(e);rot+=a-last;last=a;draw();});
+ svg.addEventListener("pointerup",function(){drag=false;});
+ draw();
+ var j=document.getElementById("junc"),h="";
+ for(var k=0;k<14;k++)h+='<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="15" y="0" width="10" height="40" fill="#10201e"/><rect x="0" y="15" width="40" height="10" fill="#10201e"/><rect x="17" y="0" width="2" height="40" fill="#ff6a1a"/><rect x="0" y="17" width="40" height="2" fill="#ff6a1a"/></svg>';
+ j.innerHTML=h+'<p>14 junctions redesigned</p>';
+})();
+</script>
+</body>
+</html>

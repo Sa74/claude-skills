@@ -13,7 +13,7 @@
     {
       "text": "Kill-list of at least three deletions",
       "passed": true,
-      "evidence": "7 lines"
+      "evidence": "6 lines"
     },
     {
       "text": "Lists every source fact",

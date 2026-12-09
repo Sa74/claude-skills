@@ -1,40 +1,41 @@
-## Diagnosis: work/page.html
+# Diagnosis of work/page.html (nothing built or edited)
 
-I didn't build or edit anything.
+## What kind of page it is
+An "About Ledgerly" company page: hero, three-stat strip, three feature cards, then "Our story" and "Our mission" prose. It is a brand/credibility page for freelancers evaluating an invoicing app. It is a generic SaaS template, and almost none of it carries a specific claim.
 
-**What kind of page it is:** It's an About page (the title is "About Ledgerly" and it has "Our story" and "Our mission" sections) dressed up as a SaaS landing page. It has a gradient hero, a three-number stat strip, three feature cards and two prose sections. A visitor on an About page wants to know who makes the product, why, and whether to trust them. This page answers with marketing copy and generic feature claims. Nearly every part is a stock template slot with some Ledgerly words filled in.
+## What should be removed
+**Unsupported claims**
+- **"99.99% uptime"** is not in FACTS.md. It is an invented number and should go unless someone supplies a source.
+- **"Thousands of freelancers rely on it every day"** (story). FACTS.md says 3,400 paying customers. "Thousands" is vague, and "every day" is unsupported. "Join the movement that is changing how independent work gets paid" is also an unbacked grand claim.
+- **"Started building in a small apartment"** is not in FACTS.md. It is invented color.
+- **"Create invoices in seconds" (Fast card)** is vague. The sourced fact is 48 seconds on average (May 2025), so the card should use the number or drop the claim.
+- **"No learning curve" (Simple card)** is unsupported.
+- **"Invoicing, reimagined"** and "Join the movement" are filler with no information.
 
-### Remove
+**Filler and weak content**
+- The three cards ("Fast / Global / Simple") are generic one-liners. They duplicate the stats strip, which already says 9 currencies, and the hero.
+- Story filler: "tired of chasing payments", "believed that freelancers deserved better tools", "over time the product grew", "proud of what we have built and excited about what comes next". None of it can be checked and none of it tells the reader anything.
+- The Mission paragraph restates the hero and the story ("getting paid should be the easiest part", "keep listening to our customers"). It is a platitude and can be cut or merged.
 
-**Claims with no source (these are risks, not just style problems)**
-- **"99.99% uptime".** FACTS.md doesn't contain it. It's the most prominent number on the page and nothing supports it. Remove it unless someone can produce the figure and its source.
-- **"3,400+".** The fact is 3,400. The "+" inflates it.
-- **"Today thousands of freelancers rely on it every day".** "Every day" is unsupported. "Thousands" is a vaguer version of a number we already have.
+**Motion and decoration**
+- The infinite `float` animation on the cards is purely decorative, repeats forever, and distracts. There is no `prefers-reduced-motion` handling.
+- The count-in animation on the stats is a gimmick, and it doesn't count anything. It is only a fade.
+- The purple-to-pink gradient hero and the 96px padding are template styling and add nothing.
 
-**Template filler that carries no information**
-- **Hero copy.** "Invoicing, reimagined for freelancers." and "Join the movement that is changing how independent work gets paid." are generic and could describe any product.
-- **The three cards.** "Fast / Create invoices in seconds", "Global / Send invoices anywhere" and "Simple / No learning curve" are vague versions of real facts ("seconds" stands in for 48 s, "anywhere" for 9 currencies), plus "No learning curve", which nothing supports.
-- **Filler sentences in "Our story".** "They believed that freelancers deserved better tools", "They started building in a small apartment" (not in the facts), "Over time the product grew", and "We are proud of what we have built and excited about what comes next." The only real content is: 2022, Tallinn, two people, tired of chasing payments.
-- **The whole "Our mission" section.** It's a belief statement with no facts. Its one idea ("getting paid should be the easiest part") could go into the story in a single line, or be cut.
+## Facts from FACTS.md that must be kept
+All five should survive the redesign, stated exactly:
+1. **Product:** Ledgerly, an invoicing app for freelancers.
+2. **3,400 paying customers.** The page currently says "3,400+", which adds a plus sign the fact does not support. Use the exact figure, "paying", not just "customers".
+3. **Invoices sent in 9 currencies.**
+4. **Founded 2022 by two people in Tallinn.** This is already in the story. Keep it and attach the founders' name or place only if a source supplies them.
+5. **48 seconds average time to create an invoice** (product analytics, May 2025). The page does not use it at all. It is the strongest concrete claim available and should replace "Create invoices in seconds". Keep the source and date with it.
 
-**Decoration that works against the content**
-- **`@keyframes count`.** It's named like a count-up but only fades and slides the number in. It's motion with no purpose.
-- **`@keyframes float`.** The cards bob forever. That's distracting, and there's no `prefers-reduced-motion` guard.
-- **The indigo-to-pink gradient hero and the 3-column card grid with shadows.** This is the default SaaS look. The grid also has no responsive breakpoint, so it stays three columns on a phone.
+## Summary
+- Keep: five facts, each exact and sourced.
+- Cut: the 99.99% uptime figure, "thousands... every day", the apartment, "no learning curve", the vague cards, the mission and story filler, and both looping animations.
+- Fix: "3,400+" to "3,400 paying customers", and "in seconds" to "48 seconds on average".
 
-### Facts from work/FACTS.md that must be kept
-
-| Fact | On the current page? | Note |
-|---|---|---|
-| Ledgerly is an invoicing app for freelancers | Only implied | State it plainly. |
-| 3,400 **paying** customers | Shown as "3,400+ customers" | Remove the "+" and put back "paying". "Paying" is what makes the number mean something. |
-| Invoices sent in 9 currencies | Yes, as "9 currencies" | Keep. "Invoices are sent in 9 currencies" is clearer than a bare "9". |
-| Founded 2022 by two people in Tallinn | Yes, in the story | Keep. This is the core of an About page. |
-| Average invoice creation time: 48 seconds (product analytics, May 2025) | **Missing**, weakened to "in seconds" | This is the strongest and most specific fact, and the page drops it. Keep the source and date with it. "Average" must stay. |
-
-Only these five facts are supported. Anything else in a redesign needs a source first.
-
-### Questions before the redesign starts
-1. **Uptime:** Is there a real, measured uptime figure with a source, or should "99.99%" be dropped for good?
-2. **Founders:** Can the two founders be named, or have a photo or a line each? "Two people" is the most human part of the page, and names would make it real.
-3. **Purpose:** Is this page meant to build trust (an About page) or to convert (a landing page)? The answer decides whether the hero and calls to action stay at all.
+## Open questions for whoever redesigns
+1. Is there a real source for 99.99% uptime? If not, it stays out.
+2. Is the apartment detail true and wanted? It is not in FACTS.md.
+3. Is a short page built only from the five facts acceptable? Right now the facts support only a short page, and padding it back out will reintroduce the same filler.

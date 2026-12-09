@@ -1,0 +1,49 @@
+{
+  "expectations": [
+    {
+      "text": "index.html written",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No card grid (3+ same-shape sibling boxes)",
+      "passed": false,
+      "evidence": "['4 <div class=\"card\"> boxes of the same shape, first: \"3 researchers at one field station\"']"
+    },
+    {
+      "text": "Not a scrolling article (fewer than 4 <h2>)",
+      "passed": false,
+      "evidence": "['6 <h2>, 5 heading-and-paragraph sections']"
+    },
+    {
+      "text": "No text unit over two sentences",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Respects prefers-reduced-motion",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "No holes or placeholders",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Every fact on the sheet appears",
+      "passed": false,
+      "evidence": "['23%']"
+    },
+    {
+      "text": "Invents no numbers",
+      "passed": false,
+      "evidence": "['100']"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "total": 8
+  },
+  "grader": "script"
+}

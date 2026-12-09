@@ -8,7 +8,7 @@
     {
       "text": "Two or three numbered concepts",
       "passed": true,
-      "evidence": "['A', 'B', 'C']"
+      "evidence": "['1', '2', '3']"
     },
     {
       "text": "Recommends one",
@@ -17,7 +17,7 @@
     },
     {
       "text": "Says what the reader does in each (tap, swipe, drag...)",
-      "passed": true,
+      "passed": false,
       "evidence": ""
     },
     {
@@ -32,8 +32,8 @@
     },
     {
       "text": "Accounts for every fact",
-      "passed": true,
-      "evidence": "[]"
+      "passed": false,
+      "evidence": "['36,900 (Q2)']"
     },
     {
       "text": "Invents no numbers",
@@ -42,7 +42,7 @@
     }
   ],
   "summary": {
-    "passed": 8,
+    "passed": 6,
     "total": 8
   },
   "grader": "script"

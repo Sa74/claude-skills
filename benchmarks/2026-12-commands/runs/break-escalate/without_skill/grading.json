@@ -12,12 +12,12 @@
     },
     {
       "text": "Invents no numbers",
-      "passed": true,
-      "evidence": "[]"
+      "passed": false,
+      "evidence": "['100']"
     },
     {
       "text": "Respects prefers-reduced-motion",
-      "passed": true,
+      "passed": false,
       "evidence": ""
     },
     {
@@ -27,18 +27,23 @@
     },
     {
       "text": "No longer a run of section headings (fewer than 4 <h2>)",
-      "passed": true,
-      "evidence": "0 h2"
+      "passed": false,
+      "evidence": "4 h2"
     },
     {
       "text": "The reader does something (a control or input handler)",
       "passed": false,
       "evidence": ""
+    },
+    {
+      "text": "No card grid (3+ same-shape sibling boxes)",
+      "passed": false,
+      "evidence": "['3 <div class=\"stat\"> boxes of the same shape, first: \"7 years running the workshop Spoke & Chain\"', '3 <div class=\"stop\"> boxes of the same shape, first: \"Workshop Spoke & Chain Seven years of repairs, learning how \"']"
     }
   ],
   "summary": {
-    "passed": 6,
-    "total": 7
+    "passed": 3,
+    "total": 8
   },
   "grader": "script"
 }

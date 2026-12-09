@@ -88,7 +88,7 @@ Each card quotes one run of the same task without the skill (red) and with it (g
 >
 > Turns any piece of content into something people experience, not read. It finds the one idea only that subject has and builds the whole piece around it.
 >
-> <img src="assets/break-movie.png" width="100%" alt="The same app website without the skill: a dark hero, a headline and a phone mockup. With it: a cinema letter board you spell your search on, which pauses one second, like the app, before it answers." />
+> <img src="assets/break-movie.png" width="100%" alt="The same app website, for Ringside. Left, without the skill: a dark hero reading Get a seat ringside for what's trending, beside a phone mockup with blank posters. Right, with it: a real poster of The Last of Us at page size with its 8.8 score ring, RINGSIDE in gold, the line The best seat for what's trending, and a row of real posters." />
 >
 > **Give it** the material (a repo, a facts file, a draft) and who it is for.
 > **Type** `/break build a one-page site for the app in ./ — facts only from the repo`.
@@ -320,7 +320,7 @@ Read the gap, not the absolute score: the only difference inside each pair of ba
 
 **December 2026, all five skills.** Fifteen tasks, three per skill, each run with the skill and without it, graded by script where a script can decide: the skill passed all 133 checks once one `release` fix was in, against 120 without. Then every skill was cut to cost less to run, in three passes, against the same tasks: the skill's extra cost per task fell from about 14k tokens and 18 s to about 7k tokens and 8 s, while it missed 3 of 124 checks against 14 without. The chart above is that final cut. `break`'s pitch task has no script check and is not in the chart. The tasks, graders and every output are in [`benchmarks/2026-12`](benchmarks/2026-12) and [`benchmarks/2026-12-lean`](benchmarks/2026-12-lean).
 
-**Command by command.** One task per command, each run with the command and with the same request in plain words and no skill. `break`: 35 of 36 checks with the skill, 32 without. The one miss with the skill is the grader's: it read "all 12 have a place" (the skill's own count of the 12 facts that matter most) as an invented number. Graders were written before the runs; four fixes after the first grading (code and SVG path data read as copy, lettered concepts, native-script language names) are noted in the grader and applied to both sides.
+**Command by command.** One task per command, each run with the command and with the same request in plain words and no skill. `break`, run again on 9 December after its pages passed every check and still looked like templates: 36 of 38 checks with the skill, 26 without. Its two misses are on the flipbook: "34" appears without what it means, and it never asks whether the style is the one you meant. Graders were written before the runs; six fixes after the first grading (code and SVG path data read as copy, lettered concepts, native-script language names, `<path>` read as a paragraph, short labels in scripts missed) are noted in the grader and applied to both sides.
 
 | Command | With the skill | Without | What the skill added | Tokens, with / without |
 |:---|:---:|:---:|:---|:---:|
@@ -361,7 +361,7 @@ Read the gap, not the absolute score: the only difference inside each pair of ba
 | `bolder` | 7/7 | 7/7 | 78.67k / 74.1k |
 | `polish` | 7/7 | 7/7 | 77.3k / 72.5k |
 
-The sixth `break` command, `build`, is the movie site in the `break` card above: 26 of 26 checks with the skill, 23 without. Tasks, graders and every output for the five: [`benchmarks/2026-12-commands`](benchmarks/2026-12-commands).
+The sixth `break` command, `build`, ran on three subjects far apart. The movie site in the `break` card above, for an app called Ringside: 12 of 12 checks with the skill, 8 without. A support team's quarter, for a phone: 7 of 8 each. A made-up bee study, for the public: 7 of 8 against 4; its homing rates appear only once you release the bees. Tasks, graders and every output for the five: [`benchmarks/2026-12-commands`](benchmarks/2026-12-commands).
 
 ## Before and after
 
@@ -393,13 +393,13 @@ The grader had no Tamil references. Checked later against the Tamil Virtual Acad
 
 <br/>
 
-`/break escalate`, the second time someone says "it still reads like an article". Without the skill: still panels, a counting stat and an empty box. With it: hold the pedal and ride her route across Rotterdam, one fact at each stop.
+`/break escalate`, the second time someone says "it still reads like an article". Without the skill: a stats row and a timeline, still an article. With it: a wheel out of true; tighten four spokes to read her story, and the last one runs it true.
 
-<img src="assets/break-escalate.png" width="760" alt="Left, without the skill: an About page of two panels, a stat counting up and a grid of junction icons. Right, with /break: a map of Rotterdam with a dotted route, a bicycle at the start and a Hold to pedal button" />
+<img src="assets/break-escalate.png" width="760" alt="Left, without the skill: a large name, a row of four stat boxes and a timeline. Right, with /break: a bicycle wheel on a truing stand, rubbing, with four Tighten tags around it" />
 
-`/break style flipbook`. Both built a real flipbook. Only the skill asked afterwards whether it was the look you meant.
+`/break style flipbook`. Without the skill: a book cover with Next buttons. With it: a hand-drawn sketchbook on a desk, 24 pages you flip by scrolling. Neither asked whether it was the look you meant.
 
-<img src="assets/break-style.png" width="760" alt="Left, without the skill: a 44-page flipbook with a bicycle wheel on the cover. Right, with /break: a 68-page pencil flipbook on a workbench, a thumb on the corner, Mira at the Spoke and Chain stand" />
+<img src="assets/break-style.png" width="760" alt="Left, without the skill: a small teal book cover with a bike icon and Previous and Next buttons. Right, with /break: a hand-drawn sketchbook on a desk, a stick figure beside a bike, page 1 of 24 and a thumb at the corner" />
 
 </details>
 

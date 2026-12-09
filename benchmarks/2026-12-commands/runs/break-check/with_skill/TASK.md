@@ -10,6 +10,6 @@ The user's message:
 /break check work/page.html against the facts in work/FACTS.md
 """
 
-There is no user available to answer questions. If your method calls for asking the user something, write the questions in your final reply and stop at that point, as you would in a real session. Do not use the network.
+There is no user available to answer questions. If your method calls for asking the user something, write the questions in your final reply and stop at that point, as you would in a real session. Do not download anything or use web tools yourself. Opening your page in a local headless browser is fine, and the page may load what it links to.
 
 When you are done, write your final reply to the user, exactly as you would send it, to outputs/response.md in the working directory. Then reply here with one line: done.

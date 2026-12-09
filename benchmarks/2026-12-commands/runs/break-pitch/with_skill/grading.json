@@ -37,12 +37,12 @@
     },
     {
       "text": "Invents no numbers",
-      "passed": false,
-      "evidence": "['12']"
+      "passed": true,
+      "evidence": "[]"
     }
   ],
   "summary": {
-    "passed": 7,
+    "passed": 8,
     "total": 8
   },
   "grader": "script"

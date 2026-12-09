@@ -21,9 +21,14 @@ Report first; fix only when asked, or when `build` called this step.
 | Sound | Strictly opt-in, or none |
 | Access | Semantic structure and alt text for what screen readers need |
 | Native | Uses the host design system; correct in light and dark |
-| Rendered | You have looked at a render; no clipping or collisions |
+| Rendered | You have looked at `scripts/shot.py` output; no clipping or collisions; the first screen passes the first-screen test |
+| Ten seconds | Both halves hold: something fresh from the crux, and a true sense of what the subject does for the reader; nothing implies a feature or result the subject lacks |
+| Words | The text alone says what it is, what it does for the reader and why this one, at least as well as the plain version would |
 
 If there is no fact manifest yet, build one from the source before testing.
+For an HTML page, run `python3 scripts/audit.py <page> --facts <source>`
+first: its errors are evidence for the tests above (card grid → Template,
+security or invented number → Manifest, long unit → Copy budget).
 
 ## Output
 

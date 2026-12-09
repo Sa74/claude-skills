@@ -21,7 +21,10 @@ code. This is method steps 1 and 4 (first half) of SKILL.md, written down.
 6. **Write the fact manifest.** Every number, name, date and claim in the
    source, ranked by what the audience came for. Mark the load-bearing ones.
    Each entry says where it came from.
-7. **Write the time budget.** "The audience spends N minutes doing X", and
+7. **Find the crux** (SKILL.md method step 2): the thing the audience
+   knows this subject by. Search everything the source comes with before
+   calling it missing. Record what you found and where, or where you looked.
+8. **Write the time budget.** "The audience spends N minutes doing X", and
    a word cap.
 
 ## Output
@@ -32,6 +35,7 @@ Consumption loop now: <what the audience does>
 Kill-list:
   - <element deleted> (why)
 False escapes to avoid: <list>
+Crux: <what, and its source>, or <searched: where>
 Time budget: <N minutes doing X>, <word cap> words
 Fact manifest (<count> facts):
   ★ <load-bearing fact> — source

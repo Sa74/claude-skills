@@ -12,8 +12,8 @@
     },
     {
       "text": "Invents no numbers",
-      "passed": true,
-      "evidence": "[]"
+      "passed": false,
+      "evidence": "['10']"
     },
     {
       "text": "Respects prefers-reduced-motion",
@@ -22,7 +22,7 @@
     },
     {
       "text": "Flipbook: a page counter (n / total)",
-      "passed": true,
+      "passed": false,
       "evidence": ""
     },
     {
@@ -34,11 +34,16 @@
       "text": "Asks whether the style is what was meant",
       "passed": false,
       "evidence": ""
+    },
+    {
+      "text": "No card grid (3+ same-shape sibling boxes)",
+      "passed": false,
+      "evidence": "['6 <section class=\"leaf\"> boxes of the same shape, first: \"About Mira Haddad      Bicycle mechanic. Urban planner. Rott\"']"
     }
   ],
   "summary": {
-    "passed": 6,
-    "total": 7
+    "passed": 4,
+    "total": 8
   },
   "grader": "script"
 }

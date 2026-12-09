@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How bumblebees find their way home</title>
+<style>
+:root{--ink:#2a2418;--paper:#fbf5e3;--honey:#f2b705;--deep:#b9780a;--sky:#bfe0ee;--grey:#aab4ba;--moss:#4f6b3a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Iowan Old Style",serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:18px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header{background:linear-gradient(180deg,var(--sky),var(--paper));padding:64px 0 40px;text-align:center}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+.sub{font-size:20px;max-width:640px;margin:0 auto;color:#4a4130}
+.kicker{font:600 13px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);margin-bottom:18px}
+.bee{display:inline-block;font-size:56px;animation:fly 5s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translate(-30px,0) rotate(-6deg)}50%{transform:translate(30px,-14px) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.bee{animation:none}}
+section{padding:44px 0}
+h2{font-size:clamp(26px,4vw,38px);margin:0 0 10px;line-height:1.15}
+p.lead{max-width:680px;margin:0 0 24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.card b{display:block;font-size:42px;line-height:1;color:var(--deep);font-family:system-ui,sans-serif}
+.card span{font:15px/1.4 system-ui,sans-serif;color:#5a5039}
+.lab{background:#fff;border-radius:20px;padding:28px;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px;font-family:system-ui,sans-serif}
+.controls button{border:2px solid var(--ink);background:#fff;color:var(--ink);padding:10px 18px;border-radius:999px;font-size:16px;cursor:pointer;font-family:inherit}
+.controls button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.controls button:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.controls .grp{display:flex;gap:8px;flex-wrap:wrap}
+.glabel{width:100%;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#6b6149}
+.readout{display:flex;align-items:baseline;gap:14px;margin:6px 0 14px;font-family:system-ui,sans-serif}
+.readout .n{font-size:72px;font-weight:700;line-height:1;color:var(--deep)}
+.readout .t{font-size:18px;color:#4a4130}
+.grid{display:grid;grid-template-columns:repeat(20,1fr);gap:6px;max-width:640px}
+.dot{aspect-ratio:1;border-radius:50%;background:var(--grey);transition:background .35s,transform .35s}
+.dot.home{background:var(--honey);box-shadow:inset 0 0 0 2px var(--deep)}
+.note{font:15px/1.5 system-ui,sans-serif;color:#5a5039;margin-top:14px;max-width:640px}
+.legend{display:flex;gap:18px;font:14px system-ui,sans-serif;margin-top:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.bars{display:grid;gap:14px;font-family:system-ui,sans-serif}
+.bar{display:grid;grid-template-columns:110px 1fr 56px;align-items:center;gap:12px}
+.track{background:#eadfbd;border-radius:999px;height:22px;overflow:hidden}
+.fill{height:100%;background:var(--honey);border-radius:999px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.fill.dim{background:var(--grey)}
+.bar b{text-align:right;font-size:20px}
+.verdict{background:var(--ink);color:var(--paper);border-radius:24px;padding:36px;text-align:center}
+.verdict h2{color:var(--honey)}
+.verdict p{max-width:620px;margin:0 auto}
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.limits div{border:2px dashed var(--deep);border-radius:16px;padding:18px;text-align:center}
+.limits b{font-size:28px;display:block}
+footer{padding:30px 0 60px;font:14px/1.5 system-ui,sans-serif;color:#6b6149;text-align:center}
+.sr{position:absolute;left:-9999px}
+@media(max-width:560px){.bar{grid-template-columns:80px 1fr 48px}body{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">A field study from the Scottish Highlands</div>
+    <div class="bee" aria-hidden="true">🐝</div>
+    <h1>How do bumblebees<br>find their way home?</h1>
+    <p class="sub">Three researchers tagged 212 bees, carried them away from the nest and let them go. Did they follow the sun, the landmarks, or both?</p>
+  </div>
+</header>
+
+<main class="wrap">
+<section>
+  <h2>The experiment</h2>
+  <p class="lead">At a university field station, the team fitted each bee with a radio tag weighing 0.25 g, less than a tenth of the bee's own weight. Then they released the bees at three distances from the nest and waited to see who made it back.</p>
+  <div class="cards">
+    <div class="card"><b>3</b><span>researchers at one field station</span></div>
+    <div class="card"><b>212</b><span>bumblebees fitted with radio tags</span></div>
+    <div class="card"><b>0.25 g</b><span>weight of a tag, under a tenth of a bee</span></div>
+    <div class="card"><b>400 m &middot; 800 m &middot; 1.2 km</b><span>the three release distances</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Try it: send 100 bees out</h2>
+  <p class="lead">Pick a release distance and the weather. Each dot stands for 1 bee in every 100, a way to picture the percentages, not a count of the real bees.</p>
+  <div class="lab">
+    <div class="controls">
+      <div class="glabel">Distance from the nest</div>
+      <div class="grp" id="dist">
+        <button data-d="400" aria-pressed="true">400 m</button>
+        <button data-d="800" aria-pressed="false">800 m</button>
+        <button data-d="1200" aria-pressed="false">1.2 km</button>
+      </div>
+      <div class="glabel">Sky</div>
+      <div class="grp" id="sky">
+        <button data-s="clear" aria-pressed="true">Sun visible</button>
+        <button data-s="over" aria-pressed="false">Overcast</button>
+      </div>
+    </div>
+    <div class="readout" aria-live="polite"><span class="n" id="pct">84%</span><span class="t" id="txt">found the nest</span></div>
+    <div class="grid" id="grid" aria-hidden="true"></div>
+    <div class="legend"><span><i style="background:var(--honey);box-shadow:inset 0 0 0 2px var(--deep)"></i>made it home</span><span><i style="background:var(--grey)"></i>did not</span></div>
+    <p class="note" id="note"></p>
+  </div>
+</section>
+
+<section>
+  <h2>Distance wears bees down</h2>
+  <p class="lead">With the sun out, the farther the release, the fewer bees got home.</p>
+  <div class="bars" id="bars1"></div>
+</section>
+
+<section>
+  <h2>Take away the sun, and they struggle</h2>
+  <p class="lead">At 800 m, clouds cut the return rate from 61% to 38%. The researchers then moved three tall landmarks around, and the result barely changed.</p>
+  <div class="bars" id="bars2"></div>
+</section>
+
+<section>
+  <div class="verdict">
+    <h2>Sun first, landmarks second</h2>
+    <p>Cloud cover hurt the bees' homing far more than shifting landmarks did, so the team concludes that bumblebees lean on the sun first and landmarks second.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What this study can't tell you</h2>
+  <p class="lead">Be careful with the headline. The limits are real.</p>
+  <div class="limits">
+    <div><b>One summer</b>a single season of data</div>
+    <div><b>One site</b>a single field station</div>
+    <div><b>One species</b><i>Bombus terrestris</i></div>
+  </div>
+  <p class="note" style="margin-top:22px">Animal welfare: the tags are removed after 48 hours, and no bee was harmed.</p>
+</section>
+</main>
+<footer>A made-up study, written as a fact sheet for a benchmark.</footer>
+
+<script>
+const rate={clear:{400:84,800:61,1200:23},over:{800:38}};
+let d=400,s='clear';
+const grid=document.getElementById('grid');
+for(let i=0;i<100;i++){const e=document.createElement('div');e.className='dot';grid.appendChild(e)}
+const dots=[...grid.children];
+const names={400:'400 m',800:'800 m',1200:'1.2 km'};
+function render(){
+  const r=rate[s][d];
+  const note=document.getElementById('note');
+  if(r===undefined){
+    document.getElementById('pct').textContent='n/a';
+    document.getElementById('txt').textContent='not measured';
+    note.textContent='The study only reports overcast results from 800 m, so there is no figure to show here.';
+    dots.forEach(x=>x.classList.remove('home'));
+    return;
+  }
+  document.getElementById('pct').textContent=r+'%';
+  document.getElementById('txt').textContent='found the nest from '+names[d]+(s==='over'?' under cloud':'');
+  // scatter home dots in a fixed shuffled order so it looks organic yet stays stable
+  dots.forEach((x,i)=>x.classList.toggle('home',order[i]<r));
+  note.textContent=s==='over'?'Under cloud, the return rate from 800 m fell from 61% to 38%.':(d===800?'Switch to Overcast to see what clouds do at this distance.':'Sun visible, as on most release days.');
+}
+// deterministic shuffle
+const order=[...Array(100).keys()];let seed=7;
+for(let i=99;i>0;i--){seed=(seed*9301+49297)%233280;const j=Math.floor(seed/233280*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+function wire(id,attr,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset[attr]);render()}))}
+wire('dist','d',v=>d=+v);wire('sky','s',v=>s=v);
+render();
+
+function bars(id,rows){
+  const el=document.getElementById(id);
+  el.innerHTML=rows.map(r=>`<div class="bar"><span>${r[0]}</span><div class="track"><div class="fill ${r[2]||''}" data-w="${r[1]}"></div></div><b>${r[1]}%</b></div>`).join('');
+}
+bars('bars1',[['400 m',84],['800 m',61],['1.2 km',23]]);
+bars('bars2',[['800 m, sun',61],['800 m, overcast',38,'dim']]);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll('.bars').forEach(b=>io.observe(b));
+</script>
+</body>
+</html>

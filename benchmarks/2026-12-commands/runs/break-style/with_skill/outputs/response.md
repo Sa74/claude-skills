@@ -1,27 +1,22 @@
-Built a short test of the flipbook first: `outputs/index.html`, one file, no network.
+I built the About page as a flipbook, at `outputs/index.html`. I ran the audit (0 findings) and looked at the first screen and a few later pages in a headless browser. I haven't tried scrolling it in a live browser.
 
-**What it is.** A small pencil flipbook lying on a workbench, held by a thumb at the corner. Scrolling is the thumb: each step of scroll turns one page, so how fast you scroll sets how fast the drawings move, and if you stop you're holding one still page. ← → step one page at a time. 68 pages, 5 beats:
+You asked for the flipbook style, so I wrote its traits down first and gave each one a place on the page.
 
-1. **Workshop.** Mira at the Spoke & Chain stand, spinning a wheel, with a tally of years on the wall that reaches 7 and fixed bikes lining up by the door. Caption: "Roughly 11,000 bikes fixed. (her own count)"
-2. **Delft.** She walks past a milestone marked 34 to the TU Delft columns, and the mortarboard goes up.
-3. **City.** A junction seen from above gets red cycle lanes pencilled in. A tally counts to 14 junctions in 2025, then a hatched bar shrinks by 38% (city report).
-4. **Saturday.** The sun comes up over the rooftops, a neighbour wheels a bike over, and Mira's speech bubble changes between مرحبا / Hallo / Hello from page to page.
-5. **Contact.** She rides off the page. mira@example.org is a real, clickable link.
+**How it works**
+- The page is a small cream-paper book lying on a desk. There are 24 pages, each one drawing of Mira, and your scroll position picks which page is on top. One step of scroll is one page, scrolling fast riffles through them, and stopping holds a single frame.
+- Each page is redrawn from scratch, so the pencil lines shimmer slightly from page to page.
+- A thumb holds the corner, and the right-hand page edge thins as the left pile grows. There's a "5 / 24" counter, and ← → or a click on the book also turn pages.
+- The story runs in drawings. The 11,000 bikes line up across the pages, and a wheel spins as you flip.
+- At 34 she walks to a university hall. Her orange pencil then draws a cycle lane onto a junction.
+- Fourteen small junctions appear, and red injury marks are rubbed out. The last page is an envelope with her email as a link.
 
-**Style: flipbook.** Here is each trait and where it shows up:
-- Every frame is a page → scroll position maps to a page index. Nothing moves except by turning pages.
-- The object is visible → stacked page edges, a taped binding with staples, a thumb on the curled corner.
-- Riffle → on each change, the old page flicks over the binding in about 150 ms. When you scroll fast, up to 3 pages are in the air at once.
-- Redrawn jitter → every line wobbles a little from page to page. The wobble is fixed for each page, so a page looks the same every time you return to it.
-- Page counter + handwritten captions → "23 / 68" at the bottom left, captions in a hand font.
-- Materials → pencil on cream paper, stick figures, red pencil used only for the cycle lanes.
+**Facts and copy**
+- All 10 facts from `work/FACTS.md` are on the pages and nothing else is added. The only text is short handwritten captions, about 60 words in total.
+- The red marks on the junction drawing (8 down to 5) are only a rough picture of the 38% drop. The 38% itself is in the caption.
 
-**Facts:** I checked every line of FACTS.md against the page and all of them are there. I didn't add any numbers, names or dates that aren't in the file. The greetings are only a visual gag for "speaks three languages".
+**Details**
+- It loads the Caveat handwriting font from Google Fonts, with system handwriting fonts as fallback.
+- Reduced-motion turns off the page-turn animation, and nothing loops. There's no sound, and every drawing has alt text. Dark mode darkens the desk only, since the paper is a physical object.
+- The faint bridge on the cover is the Erasmus bridge in Rotterdam, drawn from my own knowledge rather than anything in your facts file.
 
-**Floors.** With reduced motion turned on, the riffle and the wobble are off and pages change instantly. A screen reader gets the full text and the mail link. Nothing makes sound. In dark mode the bench gets darker and the paper stays cream.
-
-**Concept.** I chose a life told by thumbing through it. I ruled out two alternatives: a repair-tag ticket (it reads like a card) and a route map (it reads like a timeline). The user named the style anyway.
-
-**Known rough edges.** I checked it in desktop light mode and in a narrow dark-mode screenshot. Headless Chrome's minimum window width meant I couldn't confirm a true 375 px phone. The figures are deliberately basic: this is the test pass before investing in the drawing.
-
-Is this what you meant by flipbook? If yes, the next pass would add more in-between pages for smoother motion, give Mira more expressive poses, and add a cover. If not, tell me which part is off: the object, the scroll-to-page mechanics, or the pencil look. A flipbook you love would help most.
+I did not pitch alternatives: the style was named, so I built it directly. This was a first full build, not the 3 to 5 page test the style guide suggests. If it isn't the flipbook you pictured, tell me what you imagined.
