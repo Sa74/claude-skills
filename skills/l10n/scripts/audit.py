@@ -43,6 +43,7 @@ RULES = {
     "l10n-key-parity": ("error", "Every source key exists in every target locale, and no target has extra keys"),
     "l10n-length": ("warning", "A short label stays within its length budget: source +30% (de, es), +60% (ta), +20% (en)"),
     "l10n-untranslated": ("warning", "Target string identical to the source (check it is a name or symbol)"),
+    "l10n-fixed-room": ("warning", "A label in fixed room (tab item, segment, fixed width, one line, toolbar): see it on screen in every locale"),
 }
 
 SPECIFIER = re.compile(
@@ -275,6 +276,49 @@ def check_pair(f, src, tgt, keep):
 
 LENGTH_BUDGET = {"de": 1.3, "es": 1.3, "ta": 1.6, "en": 1.2}
 
+# Where each key renders, from --src: key -> room ("tab item", "segment", ... or "free").
+ROOMS = {}
+SOURCE_SEEN = {}
+ROOM_MARKERS = [
+    (r"\.tabItem\b|\bTab\s*\(", "tab item"),
+    (r"pickerStyle\(\s*\.segmented", "segment"),
+    (r"\.frame\(\s*width:\s*\d|\.frame\(\s*maxWidth:\s*\d", "fixed width"),
+    (r"\.lineLimit\(\s*1\s*\)", "one line"),
+    (r"ToolbarItem|\.toolbar\b", "toolbar"),
+]
+
+
+def find_rooms(src_dir, keys):
+    """Classify each key by the SwiftUI code around its literal: fixed room, free, or unknown (not found)."""
+    swift = []
+    for root, dirs, names in os.walk(src_dir):
+        dirs[:] = [d for d in dirs if not d.startswith(".") and d not in ("build", "DerivedData", "Pods")]
+        swift += [os.path.join(root, n) for n in names if n.endswith(".swift")]
+    texts = {p: read_text(p).splitlines() for p in swift}
+    rooms = {}
+    for key in keys:
+        lit = '"' + key.replace("\\", "\\\\").replace('"', '\\"') + '"'
+        found = None
+        for p, lines in texts.items():
+            for i, line in enumerate(lines):
+                if lit not in line:
+                    continue
+                window = "\n".join(lines[max(0, i - 3): i + 8])
+                whole = "\n".join(lines)
+                for pattern, room in ROOM_MARKERS:
+                    hay = whole if room == "segment" and "Picker" in window else window
+                    if re.search(pattern, hay):
+                        found = room
+                        break
+                found = found or "free"
+                if found != "free":
+                    break
+            if found and found != "free":
+                break
+        if found:
+            rooms[key] = found
+    return rooms
+
 
 def visible_length(value):
     """Characters a reader sees: specifiers dropped, non-spacing marks (the Tamil pulli) not counted."""
@@ -283,6 +327,11 @@ def visible_length(value):
 
 
 def check_length(f, src, tgt):
+    room = ROOMS.get(src.key)
+    if room and room != "free":
+        SOURCE_SEEN.setdefault(src.key, (src.path, src.line, room, set(), src.disabled))[3].add(tgt.locale)
+    if room == "free":
+        return  # the code gives it the full width; a character budget would only add noise
     factor = LENGTH_BUDGET.get(lang_of(tgt.locale or ""))
     n = visible_length(src.value)
     if not factor or not src.value or n > 30 or "\n" in src.value or src.value.rstrip().endswith((".", "!", "?")):
@@ -291,8 +340,9 @@ def check_length(f, src, tgt):
     got = visible_length(tgt.value)
     if got > budget and got - n >= 4:
         where = f'"{tgt.key}"{" " + tgt.variant if tgt.variant else ""} {tgt.locale}'
+        room_note = f" in fixed room ({room})" if room else ""
         f.add("l10n-length", tgt.path, tgt.line,
-              f"{where}: {got} characters for a {n}-character label (budget {budget}); check it fits where it renders, or shorten",
+              f"{where}: {got} characters for a {n}-character label (budget {budget}){room_note}; check it fits where it renders, or shorten",
               tgt.disabled)
 
 
@@ -410,6 +460,18 @@ def run(args):
     if args.keep_file:
         keep |= {l.strip() for l in open(args.keep_file, encoding="utf-8") if l.strip() and not l.startswith("#")}
     files = collect(args.paths or ["."])
+    ROOMS.clear()
+    SOURCE_SEEN.clear()
+    src = args.src or next((p for p in (args.paths or ["."]) if os.path.isdir(p) and any(
+        n.endswith(".swift") for _, _, names in os.walk(p) for n in names)), None)
+    if src:
+        keys = set()
+        for path in files:
+            if path.endswith(".xcstrings"):
+                keys |= set(json.loads(read_text(path)).get("strings", {}))
+            elif path.endswith(".strings"):
+                keys |= {e.key for e in parse_strings(path, read_text(path))}
+        ROOMS.update(find_rooms(src, keys))
     groups = defaultdict(list)
     count = 0
     for path in files:
@@ -436,6 +498,9 @@ def run(args):
         count += 1
     for (_, name), group in groups.items():
         audit_lproj_group(f, group, name, args.source, keep)
+    for key, (path, line, room, locales, disabled) in sorted(SOURCE_SEEN.items()):
+        f.add("l10n-fixed-room", path, line,
+              f'"{key}" renders in fixed room ({room}): see it on screen in {", ".join(sorted(locales))}', disabled)
     return f, count, 0
 
 
@@ -470,6 +535,7 @@ def main(argv=None):
     ap.add_argument("--json", action="store_const", const="json", dest="fmt")
     ap.add_argument("--github", action="store_const", const="github", dest="fmt")
     ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--src", help="app source folder: find where each key renders (fixed room or free); default: a scanned folder with .swift files")
     ap.add_argument("--list-rules", action="store_true")
     args = ap.parse_args(argv)
     if args.list_rules:

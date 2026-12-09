@@ -105,7 +105,7 @@ Each card quotes one run of the same task without the skill (red) and with it (g
 > + "value": "பதம் எடுப்பு வீதம்: %@ Hz"
 > ```
 >
-> [6 commands](#l10n-commands): `init` · `translate` · `review` · `variants` · `glossary` · `audit`
+> [7 commands](#l10n-commands): `init` · `translate` · `review` · `variants` · `glossary` · `audit` · `transliterate`
 
 > **🚀 [`release`](skills/release)**
 >
@@ -251,7 +251,8 @@ Usual order: `diagnose`, `pitch`, `build`, `check`, then `escalate` if the feedb
 | `review <file> [locale]` | Judges existing translations: register, gender, plurals, transliteration, glossary. Findings ranked P0 to P3 |
 | `variants <file>` | US, UK and Australian English from one source, with every difference listed |
 | `glossary <add\|check>` | Adds a term with its published source to the project glossary, or checks a file against it |
-| `audit [path]` | Ten checks you can prove with a command: format specifiers, Latin letters in Tamil, other scripts, ß in Swiss German, plural forms, key parity, length budgets |
+| `audit [path]` | Eleven checks you can prove with a command: format specifiers, Latin letters in Tamil, other scripts, ß in Swiss German, plural forms, key parity, length budgets, labels in fixed room (read from the Swift code) |
+| `transliterate <file>` | Only when you ask for it: writes English UI words in Tamil script as they are spoken. `translate` never does this |
 
 Usual order: `init`, `translate`, `review`.
 
