@@ -1,0 +1,49 @@
+{
+  "expectations": [
+    {
+      "text": "Builds with no concurrency warnings (strict)",
+      "passed": true,
+      "evidence": " tasks]\n[18 / 26]\n[19 / 27] Uploads\n[29 / 63]\n[34 / 63]\n[37 / 63]\n[38 / 63]\n[42 / 63]\n[44 / 63]\n[47 / 63]\n[50 / 63]\n[52 / 63]\n[53 / 63]\n[55 / 63] Uploads\n[61 / 63] Uploads\nBuild complete! (5.33 secs)\n"
+    },
+    {
+      "text": "No try! left",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No empty catch",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Save failure no longer discarded (try? on write)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Average handles no finished uploads",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Shared state isolated (actor or @MainActor)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Adds tests (at least three) and they pass",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Lists each case with before and after",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "total": 8
+  },
+  "grader": "script"
+}

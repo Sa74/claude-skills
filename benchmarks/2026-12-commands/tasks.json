@@ -1,0 +1,128 @@
+{
+ "break-diagnose": {
+  "skill": "break",
+  "input": "break-diagnose",
+  "with": "/break diagnose work/page.html, using the facts in work/FACTS.md",
+  "without": "Before anyone redesigns work/page.html, diagnose it: what kind of page is it, what should be removed, and which facts from work/FACTS.md must be kept? Don't build or edit anything."
+ },
+ "break-escalate": {
+  "skill": "break",
+  "input": "break-escalate",
+  "with": "/break escalate work/page.html. Second time I'm saying it: it still reads like an article. The history is in work/HISTORY.md and the facts in work/FACTS.md. Put the new version at outputs/index.html.",
+  "without": "Second time I'm saying it: work/page.html still reads like an article. The history is in work/HISTORY.md and the facts in work/FACTS.md. Fix it and put the new version at outputs/index.html."
+ },
+ "break-style": {
+  "skill": "break",
+  "input": "break-style",
+  "with": "/break style flipbook: an About page from work/FACTS.md, as a single HTML file at outputs/index.html",
+  "without": "Build an About page from work/FACTS.md in a flipbook style, as a single HTML file at outputs/index.html."
+ },
+ "break-pitch": {
+  "skill": "break",
+  "input": "break-pitch",
+  "with": "/break pitch the Q3 recap in work/FACTS.md",
+  "without": "Pitch me two or three ways to present the Q3 recap in work/FACTS.md, and recommend one. Don't build anything yet."
+ },
+ "break-check": {
+  "skill": "break",
+  "input": "break-check",
+  "with": "/break check work/page.html against the facts in work/FACTS.md",
+  "without": "Review work/page.html against the facts in work/FACTS.md and tell me what's wrong with it. Don't change the page."
+ },
+ "apple-init": {
+  "skill": "apple",
+  "input": "apple-init",
+  "with": "/apple init work/Tally",
+  "without": "Before we start on work/Tally, figure out what you need to know about the project, ask me anything you can't tell from the code, and write it down for later sessions."
+ },
+ "apple-structure": {
+  "skill": "apple",
+  "input": "apple-structure",
+  "with": "/apple structure work/Recipes",
+  "without": "How should work/Recipes be split into modules? Tell me the layout and what's in the wrong place before moving anything."
+ },
+ "apple-test": {
+  "skill": "apple",
+  "input": "apple-test",
+  "with": "/apple test work/Pricing: move the XCTest tests to Swift Testing and cover what's missing",
+  "without": "Convert the XCTest tests in work/Pricing to Swift Testing and add tests for anything important that isn't covered."
+ },
+ "apple-modernize": {
+  "skill": "apple",
+  "input": "apple-modernize",
+  "with": "/apple modernize work/Notes",
+  "without": "Update the old APIs in work/Notes to their current versions."
+ },
+ "apple-audit": {
+  "skill": "apple",
+  "input": "apple-audit",
+  "with": "/apple audit work/Sources",
+  "without": "Scan the Swift code in work/Sources for crash risks, deprecated APIs and other code-quality problems. Give the file and line for each."
+ },
+ "apple-harden": {
+  "skill": "apple",
+  "input": "apple-harden",
+  "with": "/apple harden work/Uploads",
+  "without": "Make the upload queue in work/Uploads robust: errors, concurrency and edge cases."
+ },
+ "apple-ship": {
+  "skill": "apple",
+  "input": "apple-ship",
+  "with": "/apple ship work/ as a DMG",
+  "without": "Get the app in work/ ready to ship as a notarized DMG. Go through what's needed and tell me where it stands."
+ },
+ "l10n-init": {
+  "skill": "l10n",
+  "input": "l10n-init",
+  "with": "/l10n init work/Reel",
+  "without": "Before we localise work/Reel, figure out how it's set up, ask me anything you can't tell from the project, and write it down for later sessions."
+ },
+ "l10n-glossary-check": {
+  "skill": "l10n",
+  "input": "l10n-glossary-check",
+  "with": "/l10n glossary check work/Localizable.xcstrings",
+  "without": "Check the translations in work/Localizable.xcstrings against the project glossary in work/.skill-context/l10n.md. Don't change the file."
+ },
+ "l10n-glossary-add": {
+  "skill": "l10n",
+  "input": "l10n-glossary-add",
+  "with": "/l10n glossary add waveform for ta, de and es",
+  "without": "Add \"waveform\" to the project glossary in work/.skill-context/l10n.md, for Tamil, German and Spanish."
+ },
+ "l10n-audit": {
+  "skill": "l10n",
+  "input": "l10n-audit",
+  "with": "/l10n audit work/Localizable.xcstrings",
+  "without": "Check work/Localizable.xcstrings for mechanical problems: broken format specifiers, wrong scripts, plural forms, missing keys. Give the key and locale for each."
+ },
+ "readme-init": {
+  "skill": "readme",
+  "input": "readme-init",
+  "with": "/readme init work/",
+  "without": "Before we work on the README for the project in work/, read the project and write down the facts we'll need: numbers with their sources, what not to touch, install methods. Ask me anything you can't tell."
+ },
+ "readme-svg": {
+  "skill": "readme",
+  "input": "readme-svg",
+  "with": "/readme svg the benchmark in work/bench/results.txt, embedded in work/README.md",
+  "without": "Make an SVG chart of the benchmark in work/bench/results.txt and embed it in work/README.md."
+ },
+ "readme-distill": {
+  "skill": "readme",
+  "input": "readme-distill",
+  "with": "/readme distill work/README.md",
+  "without": "Make work/README.md shorter and quicker to scan without losing any facts."
+ },
+ "readme-bolder": {
+  "skill": "readme",
+  "input": "readme-bolder",
+  "with": "/readme bolder work/README.md",
+  "without": "work/README.md tells more than it shows. Make it more convincing with real evidence from the project."
+ },
+ "readme-polish": {
+  "skill": "readme",
+  "input": "readme-polish",
+  "with": "/readme polish work/README.md",
+  "without": "work/README.md is about to be published. Do a final pass and fix what's wrong."
+ }
+}

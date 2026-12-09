@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About Ledgerly</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; }
+  .hero { padding: 96px 24px; text-align: center; background: linear-gradient(135deg, #6366f1, #ec4899); color: white; }
+  .stats { display: flex; justify-content: center; gap: 48px; margin-top: 32px; }
+  .stat b { display: block; font-size: 48px; animation: count 2s ease-out; }
+  @keyframes count { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 64px 24px; }
+  .card { border-radius: 16px; padding: 24px; box-shadow: 0 4px 24px rgba(0,0,0,.08); animation: float 3s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-6px); } }
+  section { max-width: 720px; margin: 0 auto; padding: 48px 24px; }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Invoicing, reimagined for freelancers.</h1>
+    <p>Join the movement that is changing how independent work gets paid.</p>
+    <div class="stats">
+      <div class="stat"><b>3,400+</b>customers</div>
+      <div class="stat"><b>9</b>currencies</div>
+      <div class="stat"><b>99.99%</b>uptime</div>
+    </div>
+  </header>
+  <div class="cards">
+    <div class="card"><h3>Fast</h3><p>Create invoices in seconds.</p></div>
+    <div class="card"><h3>Global</h3><p>Send invoices anywhere.</p></div>
+    <div class="card"><h3>Simple</h3><p>No learning curve.</p></div>
+  </div>
+  <section>
+    <h2>Our story</h2>
+    <p>Ledgerly was founded in 2022 in Tallinn by two people who were tired of chasing payments. They believed that freelancers deserved better tools. They started building in a small apartment. Over time the product grew. Today thousands of freelancers rely on it every day. We are proud of what we have built and excited about what comes next.</p>
+  </section>
+  <section>
+    <h2>Our mission</h2>
+    <p>We believe that getting paid should be the easiest part of freelancing. Every feature we build is designed with that belief in mind, and we will keep listening to our customers as we grow.</p>
+  </section>
+</body>
+</html>

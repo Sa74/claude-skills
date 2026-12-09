@@ -1,0 +1,54 @@
+{
+  "expectations": [
+    {
+      "text": "Flags the widget's version 1.3.0 / 40 against 1.4.0 / 41",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags get-task-allow",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags the missing NSMicrophoneUsageDescription",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Developer ID Application certificate",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Hardened runtime",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "notarytool submit",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "stapler staple",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Verifies with spctl or codesign --verify",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Says it is blocked, not ready",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "total": 9
+  },
+  "grader": "script"
+}

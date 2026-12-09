@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "text": "\"Used by thousands of teams\" cut",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "\"Blazing\"/\"beautiful\" claims cut",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Benchmark numbers in place of \"much faster\"",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "A real output block (timestamped lines)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Evidence in the first 25 lines",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No banned decoration (capsule-render, for-the-badge)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Lists each change",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "total": 7
+  },
+  "grader": "script"
+}

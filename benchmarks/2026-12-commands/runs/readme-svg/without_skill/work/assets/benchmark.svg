@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="226" viewBox="0 0 720 226" role="img" aria-labelledby="t d">
+  <title id="t">Time to timestamp 1,000,000 lines (lower is better)</title>
+  <desc id="d">stamp 0.4.2: 0.84 s. awk strftime: 1.12 s. ts (moreutils): 2.31 s. 1,000,000 lines of 80 characters piped from a file on an M3 MacBook Air, 2026-11-21.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .sub, .axis { fill: #59636e; }
+    .title { font-size: 16px; font-weight: 600; }
+    .sub { font-size: 12px; }
+    .label { font-size: 14px; }
+    .value { font-size: 14px; font-variant-numeric: tabular-nums; }
+    .self { font-weight: 600; }
+    .bar { fill: #8c959f; }
+    .bar.self { fill: #1f6feb; }
+    .grid { stroke: #d1d9e0; stroke-width: 1; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6edf3; }
+      .sub, .axis { fill: #9198a1; }
+      .bar { fill: #6e7681; }
+      .bar.self { fill: #4493f8; }
+      .grid { stroke: #3d444d; }
+    }
+  </style>
+
+  <text class="title" x="16" y="28">Time to timestamp 1,000,000 lines <tspan class="sub" font-weight="400">(lower is better)</tspan></text>
+  <text class="sub" x="16" y="48">80-character lines piped from a file · M3 MacBook Air · 2026-11-21</text>
+
+  <!-- scale: 440 px = 2.31 s (190.48 px per second); bars start at x=160 -->
+  <line class="grid" x1="160" y1="68" x2="160" y2="192"/>
+
+  <text class="label self" x="148" y="91" text-anchor="end">stamp 0.4.2</text>
+  <rect class="bar self" x="160" y="72" width="160.0" height="28" rx="3"/>
+  <text class="value self" x="328" y="91">0.84 s</text>
+
+  <text class="label" x="148" y="135" text-anchor="end">awk strftime</text>
+  <rect class="bar" x="160" y="116" width="213.3" height="28" rx="3"/>
+  <text class="value" x="381.3" y="135">1.12 s</text>
+
+  <text class="label" x="148" y="179" text-anchor="end">ts (moreutils)</text>
+  <rect class="bar" x="160" y="160" width="440.0" height="28" rx="3"/>
+  <text class="value" x="608" y="179">2.31 s</text>
+
+  <text class="axis sub" x="16" y="216">python3 bench/run.py --lines 1000000</text>
+</svg>

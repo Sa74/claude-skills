@@ -16,9 +16,10 @@ or a Mermaid block would show it as well, use that instead and say so.
    `prefers-reduced-motion`.
 3. **Valid XML:** no emoji, no `&nbsp;`; numeric entities only. Run
    `xmllint --noout <file>.svg`.
-4. **Render it once** and look: nothing clipped or overlapping.
+4. **Render it on a light and a dark background** and look at both: every
+   label readable, nothing clipped or overlapping.
 5. **Embed** with alt text that states what it shows, numbers included.
 
 ## Output
 
-Path(s), the embed snippet, and: `source: <...>, xmllint ok, rendered`.
+Path(s), the embed snippet, and: `source: <...>, xmllint ok, rendered light and dark`.

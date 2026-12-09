@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira Haddad: pedal her route</title>
+<style>
+  :root {
+    --paper: #f3eee2;
+    --land: #e8e1cf;
+    --water: #a9cbd6;
+    --road: #cfc6b2;
+    --lane: #b7372f;          /* Dutch red bike-lane asphalt */
+    --lane-ridden: #d8443a;
+    --ink: #1f2a2e;
+    --muted: #5e6a6d;
+    --sign: #ffffff;
+    --sign-ink: #b7372f;      /* Dutch cycle signposts: white board, red letters */
+    --blue: #1f5aa6;          /* round blue "bikes only" sign */
+    --metal: #3a4447;
+    --shadow: rgba(31, 42, 46, .18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #141b1e;
+      --land: #1b2428;
+      --water: #243e48;
+      --road: #34403f;
+      --lane: #8e2f29;
+      --lane-ridden: #f0574b;
+      --ink: #ecebe4;
+      --muted: #9aa6a8;
+      --sign: #f4f1ea;
+      --sign-ink: #b7372f;
+      --blue: #3b7bd1;
+      --metal: #c9d0d2;
+      --shadow: rgba(0, 0, 0, .45);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- the map ---------- */
+  main { position: relative; display: grid; place-items: center; padding: 12px; }
+  .map {
+    position: relative;
+    width: min(100%, calc((100vh - 170px) * 1200 / 680));
+    aspect-ratio: 1200 / 680;
+  }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  /* the name tag, hung on the map like a repair tag on a handlebar */
+  .tag {
+    position: absolute; left: 1.5%; top: 2%;
+    background: var(--sign); color: var(--ink);
+    padding: 14px 20px 14px 34px;
+    border-radius: 6px 22px 22px 6px;
+    box-shadow: 0 6px 18px var(--shadow);
+    max-width: 44%;
+    transform: rotate(-2deg);
+    transform-origin: 0 50%;
+  }
+  .tag::before {               /* the tag's eyelet */
+    content: ""; position: absolute; left: 12px; top: 50%;
+    width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
+    background: var(--paper); box-shadow: inset 0 1px 2px var(--shadow);
+  }
+  .tag h1 { margin: 0; font-size: clamp(22px, 3.4vw, 44px); letter-spacing: -.02em; line-height: 1; color: #1f2a2e; }
+  .tag p { margin: 6px 0 0; font-size: clamp(12px, 1.25vw, 16px); color: #4b5659; }
+
+  /* Dutch-style cycle signposts: white board, red letters, on a post */
+  .sign {
+    position: absolute;
+    transform: translate(-50%, calc(-100% - 22px)) scale(.6);
+    transform-origin: 50% 100%;
+    opacity: 0;
+    transition: opacity .35s ease, transform .45s cubic-bezier(.2, 1.6, .4, 1);
+    pointer-events: none;
+    width: max-content; max-width: 230px;
+  }
+  .sign.reached { opacity: 1; transform: translate(-50%, calc(-100% - 22px)) scale(1); pointer-events: auto; }
+  .board {
+    background: var(--sign); color: var(--sign-ink);
+    border: 3px solid var(--sign-ink); border-radius: 5px;
+    padding: 8px 12px;
+    box-shadow: 0 5px 14px var(--shadow);
+    font-size: clamp(11px, 1.05vw, 14px); line-height: 1.3;
+  }
+  .board strong {
+    display: block; font-size: clamp(13px, 1.35vw, 18px); letter-spacing: .01em;
+    margin-bottom: 2px;
+  }
+  .board .big { font-size: clamp(22px, 2.6vw, 34px); font-weight: 800; line-height: 1; }
+  .board a { color: var(--sign-ink); font-weight: 700; }
+  .post { width: 4px; height: 22px; margin: 0 auto; background: var(--metal); }
+
+  .bell {
+    margin-top: 6px; font: inherit; font-size: clamp(11px, 1vw, 13px);
+    color: var(--sign); background: var(--sign-ink); border: 0; border-radius: 999px;
+    padding: 4px 10px; cursor: pointer;
+  }
+  .bell:focus-visible, .pedal:focus-visible, .skip:focus-visible, .crank:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+  /* ---------- the drivetrain ---------- */
+  footer {
+    display: flex; align-items: center; justify-content: center; gap: 22px;
+    padding: 6px 16px 16px;
+  }
+  .crank { width: 128px; height: 128px; touch-action: none; cursor: grab; border-radius: 50%; }
+  .crank:active { cursor: grabbing; }
+  .controls { display: grid; gap: 8px; justify-items: start; }
+  .hint { margin: 0; font-size: 15px; color: var(--muted); max-width: 26ch; }
+  .pedal {
+    font: inherit; font-weight: 700; font-size: 16px;
+    background: var(--lane); color: #fff; border: 0; border-radius: 10px;
+    padding: 10px 18px; cursor: pointer; user-select: none; touch-action: none;
+    box-shadow: 0 3px 0 rgba(0,0,0,.25);
+  }
+  .pedal:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+  .skip { font: inherit; font-size: 13px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
+
+  @media (max-width: 720px) {
+    .tag { max-width: 70%; }
+    .sign { max-width: 150px; }
+    .crank { width: 96px; height: 96px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="map" id="map">
+    <svg viewBox="0 0 1200 680" role="img" aria-labelledby="mapTitle">
+      <title id="mapTitle">A hand-drawn map of Mira Haddad's route: from her repair workshop, to TU Delft, to the city of Rotterdam, through 14 redesigned junctions, and home to her Saturday repair stand.</title>
+      <rect width="1200" height="680" fill="var(--land)"/>
+      <!-- water -->
+      <path d="M0,330 C180,300 260,360 420,340 S700,280 860,330 S1080,390 1200,360 L1200,400 C1080,430 980,370 860,372 S620,330 430,380 S170,350 0,372 Z" fill="var(--water)"/>
+      <path d="M560,0 C570,90 540,160 590,250 L606,250 C560,160 588,90 578,0 Z" fill="var(--water)"/>
+      <!-- background streets -->
+      <g stroke="var(--road)" stroke-width="10" fill="none" stroke-linecap="round">
+        <path d="M40,600 L1160,620"/>
+        <path d="M300,80 L250,660"/>
+        <path d="M720,70 L760,660"/>
+        <path d="M980,60 L1040,660"/>
+        <path d="M60,200 L1140,150"/>
+      </g>
+      <!-- junction cross streets are drawn by script -->
+      <g id="junctions"></g>
+      <!-- the route: unridden lane, then the ridden lane drawn over it -->
+      <path id="route" d="M160,610 C260,610 330,440 430,430 S600,300 760,250 S1000,140 1100,300 S1060,560 880,560 S680,620 600,620"
+            fill="none" stroke="var(--road)" stroke-width="16" stroke-linecap="round"/>
+      <path id="routeLane" d="M160,610 C260,610 330,440 430,430 S600,300 760,250 S1000,140 1100,300 S1060,560 880,560 S680,620 600,620"
+            fill="none" stroke="var(--lane)" stroke-width="10" stroke-linecap="round" opacity=".45" stroke-dasharray="2 14"/>
+      <path id="ridden" d="M160,610 C260,610 330,440 430,430 S600,300 760,250 S1000,140 1100,300 S1060,560 880,560 S680,620 600,620"
+            fill="none" stroke="var(--lane-ridden)" stroke-width="10" stroke-linecap="round"/>
+      <!-- stop markers: round blue "bicycles only" signs -->
+      <g id="stops"></g>
+      <!-- the bike -->
+      <g id="bike">
+        <g id="bikeBody" transform="translate(-28,-34)">
+          <g id="wheelBack" transform="translate(12,26)">
+            <circle r="11" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+            <path d="M-11,0H11M0,-11V11M-7.8,-7.8L7.8,7.8M-7.8,7.8L7.8,-7.8" stroke="var(--ink)" stroke-width=".8"/>
+          </g>
+          <g id="wheelFront" transform="translate(46,26)">
+            <circle r="11" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+            <path d="M-11,0H11M0,-11V11M-7.8,-7.8L7.8,7.8M-7.8,7.8L7.8,-7.8" stroke="var(--ink)" stroke-width=".8"/>
+          </g>
+          <path d="M12,26 L24,26 L38,10 L20,10 Z M24,26 L18,6 M38,10 L46,26 M36,4 L40,4 L38,10" fill="none" stroke="var(--lane-ridden)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M14,6 H23" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M34,4 H42" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="tag">
+      <h1>Mira Haddad</h1>
+      <p>Bicycle mechanic turned urban planner. Rotterdam.</p>
+    </div>
+
+    <!-- Signposts. Positions are set by script from the route. All text stays in the DOM for screen readers. -->
+    <div class="sign" data-x="160" data-y="610">
+      <div class="board"><strong>Spoke &amp; Chain</strong>Her repair workshop, 7 years.<br><span class="big">~11,000</span> bikes fixed, by her own count.</div>
+      <div class="post"></div>
+    </div>
+    <div class="sign" data-x="430" data-y="430">
+      <div class="board"><strong>TU Delft</strong>Back to university at 34. Master's in urban planning.</div>
+      <div class="post"></div>
+    </div>
+    <div class="sign" data-x="760" data-y="250">
+      <div class="board"><strong>City of Rotterdam</strong>Now designs cycle lanes for the city.</div>
+      <div class="post"></div>
+    </div>
+    <div class="sign" data-x="880" data-y="560">
+      <div class="board"><strong><span class="big">14</span> junctions, redesigned by her team in 2025</strong>Cyclist injuries there fell <span class="big">38%</span> in the first year (city report).</div>
+      <div class="post"></div>
+    </div>
+    <div class="sign" data-x="600" data-y="620">
+      <div class="board"><strong>Saturday mornings</strong>Still repairs her neighbours' bikes.<br>Speaks Arabic, Dutch and English.<br><a href="mailto:mira@example.org">mira@example.org</a><br><button class="bell" type="button" id="bell" aria-label="Ring the bell (plays a sound)">Ring the bell 🔔</button></div>
+      <div class="post"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <svg class="crank" id="crank" viewBox="-70 -70 140 140" tabindex="0" role="slider"
+       aria-label="Pedal crank: turn it to ride the route" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <g id="ring">
+      <circle r="52" fill="none" stroke="var(--metal)" stroke-width="7" stroke-dasharray="5.4 3.8"/>
+      <circle r="44" fill="none" stroke="var(--metal)" stroke-width="3"/>
+      <path d="M0,-44 L0,44 M-38,-22 L38,22 M-38,22 L38,-22" stroke="var(--metal)" stroke-width="4"/>
+      <circle r="9" fill="var(--metal)"/>
+      <rect x="-5" y="0" width="10" height="64" rx="5" fill="var(--lane)"/>
+      <rect x="-15" y="58" width="30" height="10" rx="3" fill="var(--ink)"/>
+    </g>
+  </svg>
+  <div class="controls">
+    <p class="hint" id="hint">Turn the crank to ride her route.</p>
+    <button class="pedal" id="pedal" type="button">Hold to pedal</button>
+    <button class="skip" id="skip" type="button">Show the whole route</button>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const route = document.getElementById('route');
+  const ridden = document.getElementById('ridden');
+  const bike = document.getElementById('bike');
+  const bikeBody = document.getElementById('bikeBody');
+  const wheels = [document.getElementById('wheelBack'), document.getElementById('wheelFront')];
+  const ring = document.getElementById('ring');
+  const crank = document.getElementById('crank');
+  const junctionLayer = document.getElementById('junctions');
+  const stopLayer = document.getElementById('stops');
+  const NS = 'http://www.w3.org/2000/svg';
+  const L = route.getTotalLength();
+
+  ridden.style.strokeDasharray = L;
+  ridden.style.strokeDashoffset = L;
+
+  const pt = (f) => route.getPointAtLength(Math.max(0, Math.min(1, f)) * L);
+  const tangent = (f) => {
+    const a = pt(f - 0.002), b = pt(f + 0.002);
+    return Math.atan2(b.y - a.y, b.x - a.x);
+  };
+
+  /* each signpost sits at the route point nearest its map coordinate */
+  const fractionNear = (x, y) => {
+    let best = 0, bestD = Infinity;
+    for (let i = 0; i <= 2000; i++) {
+      const p = pt(i / 2000), d = (p.x - x) ** 2 + (p.y - y) ** 2;
+      if (d < bestD) { bestD = d; best = i / 2000; }
+    }
+    return best;
+  };
+  const signs = [...document.querySelectorAll('.sign')];
+  const stopsAt = signs.map((s) => fractionNear(+s.dataset.x, +s.dataset.y));
+  stopsAt[0] = 0; stopsAt[stopsAt.length - 1] = 1;
+
+  /* 14 junctions on the stretch after City Hall: a cross street each.
+     When the bike passes one, it gets the Dutch "elephant feet" crossing. */
+  const junctions = [];
+  for (let i = 0; i < 14; i++) {
+    const f = (stopsAt[2] + 0.05) + i * ((stopsAt[3] - 0.02) - (stopsAt[2] + 0.05)) / 13;
+    const p = pt(f), t = tangent(f) + Math.PI / 2;
+    const dx = Math.cos(t), dy = Math.sin(t);
+    const g = document.createElementNS(NS, 'g');
+    const street = document.createElementNS(NS, 'line');
+    street.setAttribute('x1', p.x - dx * 26); street.setAttribute('y1', p.y - dy * 26);
+    street.setAttribute('x2', p.x + dx * 26); street.setAttribute('y2', p.y + dy * 26);
+    street.setAttribute('stroke', 'var(--road)'); street.setAttribute('stroke-width', '9');
+    street.setAttribute('stroke-linecap', 'round');
+    const feet = document.createElementNS(NS, 'g');
+    feet.setAttribute('opacity', '0');
+    feet.style.transition = 'opacity .4s';
+    const along = tangent(f);
+    for (const side of [-1, 1]) {
+      for (let k = -2; k <= 2; k++) {
+        const sq = document.createElementNS(NS, 'rect');
+        const cx = p.x + Math.cos(along) * side * 9 + dx * k * 5;
+        const cy = p.y + Math.sin(along) * side * 9 + dy * k * 5;
+        sq.setAttribute('x', cx - 1.8); sq.setAttribute('y', cy - 1.8);
+        sq.setAttribute('width', 3.6); sq.setAttribute('height', 3.6);
+        sq.setAttribute('fill', '#fff');
+        feet.appendChild(sq);
+      }
+    }
+    g.append(street, feet);
+    junctionLayer.appendChild(g);
+    junctions.push({ f, feet });
+  }
+
+  /* blue round stop markers, and signposts pinned to the route */
+  const place = () => {
+    signs.forEach((s, i) => {
+      const p = pt(stopsAt[i]);
+      s.style.left = (p.x / 1200 * 100) + '%';
+      s.style.top = (p.y / 680 * 100) + '%';
+    });
+  };
+  signs.forEach((s, i) => {
+    const p = pt(stopsAt[i]);
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', 9);
+    c.setAttribute('fill', 'var(--blue)'); c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', 2.5);
+    stopLayer.appendChild(c);
+  });
+  place();
+
+  /* state */
+  let progress = 0;           // 0..1 along the route
+  let crankAngle = 0;         // degrees
+  const PER_TURN = 0.11;      // one crank turn rides 11% of the route
+  const hint = document.getElementById('hint');
+
+  const render = () => {
+    const p = pt(progress);
+    const a = tangent(progress) * 180 / Math.PI;
+    const left = Math.abs(a) > 90;
+    bike.setAttribute('transform', `translate(${p.x},${p.y}) rotate(${left ? a + 180 : a}) scale(${left ? -1 : 1},1)`);
+    const wheelTurn = (progress * L) / (2 * Math.PI * 11) * 360;
+    wheels[0].setAttribute('transform', `translate(12,26) rotate(${wheelTurn})`);
+    wheels[1].setAttribute('transform', `translate(46,26) rotate(${wheelTurn})`);
+    ridden.style.strokeDashoffset = L * (1 - progress);
+    ring.setAttribute('transform', `rotate(${crankAngle})`);
+    crank.setAttribute('aria-valuenow', Math.round(progress * 100));
+    signs.forEach((s, i) => s.classList.toggle('reached', progress >= stopsAt[i] - 0.002));
+    junctions.forEach((j) => j.feet.setAttribute('opacity', progress >= j.f ? '1' : '0'));
+    if (progress >= 0.999) hint.textContent = 'Home. Ring the bell if you like.';
+  };
+
+  const ride = (deltaDeg) => {
+    if (deltaDeg <= 0) { crankAngle += deltaDeg; render(); return; }   // backpedal: freewheel, no motion
+    crankAngle += deltaDeg;
+    progress = Math.min(1, progress + (deltaDeg / 360) * PER_TURN);
+    render();
+  };
+
+  const nextStop = () => {
+    const next = stopsAt.find((s) => s > progress + 0.006);
+    progress = next === undefined ? 1 : Math.min(1, next);
+    crankAngle += 90;
+    render();
+  };
+
+  /* drag the crank */
+  let lastAngle = null;
+  const angleOf = (e) => {
+    const r = crank.getBoundingClientRect();
+    return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+  };
+  crank.addEventListener('pointerdown', (e) => { crank.setPointerCapture(e.pointerId); lastAngle = angleOf(e); });
+  crank.addEventListener('pointermove', (e) => {
+    if (lastAngle === null) return;
+    const now = angleOf(e);
+    let d = now - lastAngle;
+    if (d > 180) d -= 360; if (d < -180) d += 360;
+    lastAngle = now;
+    ride(d);
+  });
+  const release = () => { lastAngle = null; };
+  crank.addEventListener('pointerup', release);
+  crank.addEventListener('pointercancel', release);
+
+  /* hold to pedal (button, Space, or Right arrow on the crank) */
+  let holding = false, last = 0;
+  const loop = (t) => {
+    if (!holding) return;
+    const dt = last ? Math.min(50, t - last) : 16; last = t;
+    ride(dt * 0.33);            // about 0.9 turns per second: a relaxed cadence
+    if (progress < 1) requestAnimationFrame(loop); else holding = false;
+  };
+  const start = () => {
+    if (reduce) { nextStop(); return; }   // reduced motion: jump stop to stop
+    if (holding) return;
+    holding = true; last = 0; requestAnimationFrame(loop);
+  };
+  const stop = () => { holding = false; };
+  const pedal = document.getElementById('pedal');
+  pedal.addEventListener('pointerdown', (e) => { e.preventDefault(); start(); });
+  pedal.addEventListener('pointerup', stop);
+  pedal.addEventListener('pointerleave', stop);
+  pedal.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); start(); } });
+  pedal.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') stop(); });
+  crank.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === ' ') { e.preventDefault(); reduce ? nextStop() : ride(45); }
+  });
+
+  document.getElementById('skip').addEventListener('click', () => { progress = 1; render(); });
+
+  /* the bell: sound only when pressed */
+  let audio;
+  document.getElementById('bell').addEventListener('click', () => {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    const now = audio.currentTime;
+    [0, 0.14].forEach((off) => {
+      [2350, 3120].forEach((freq) => {
+        const o = audio.createOscillator(), g = audio.createGain();
+        o.type = 'sine'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, now + off);
+        g.gain.exponentialRampToValueAtTime(0.18, now + off + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + off + 0.9);
+        o.connect(g).connect(audio.destination);
+        o.start(now + off); o.stop(now + off + 0.95);
+      });
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

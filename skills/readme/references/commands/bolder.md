@@ -11,6 +11,9 @@ decoration.
 2. **Replace each with proof** from the project: a screenshot of the
    feature, a measured number with its command, a real output block, a
    minimal example. Capture what you can run; mark what you can't.
+   A recorded measurement that names its machine and command stays: a
+   re-run on other hardware doesn't contradict it. Show both, each with
+   its machine.
 3. **Cut what is left unproven**, or rephrase it to what is true.
 4. **Lead with the strongest evidence**, right under the one-line
    description.

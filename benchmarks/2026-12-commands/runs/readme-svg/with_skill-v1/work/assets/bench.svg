@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="168" viewBox="0 0 640 168" role="img" aria-labelledby="t d">
+  <title id="t">Time to timestamp 1,000,000 lines</title>
+  <desc id="d">stamp 0.4.2: 0.84 s. awk strftime: 1.12 s. ts (moreutils): 2.31 s. Lower is better. M3 MacBook Air, 2026-11-21.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #768390; font-size: 13px; }
+    .head { font-size: 14px; font-weight: 600; }
+    .name { text-anchor: end; }
+    .val { font-variant-numeric: tabular-nums; }
+    .note { font-size: 11px; }
+  </style>
+  <text class="head" x="0" y="18">Time to timestamp 1,000,000 lines of 80 characters (lower is better)</text>
+  <g>
+    <text class="name" x="132" y="57">stamp 0.4.2</text>
+    <rect x="144" y="43" width="131" height="20" rx="3" fill="#1f6feb"/>
+    <text class="val" x="283" y="57">0.84 s</text>
+
+    <text class="name" x="132" y="89">awk strftime</text>
+    <rect x="144" y="75" width="175" height="20" rx="3" fill="#8c959f"/>
+    <text class="val" x="327" y="89">1.12 s</text>
+
+    <text class="name" x="132" y="121">ts (moreutils)</text>
+    <rect x="144" y="107" width="360" height="20" rx="3" fill="#8c959f"/>
+    <text class="val" x="512" y="121">2.31 s</text>
+  </g>
+  <text class="note" x="0" y="158">Piped from a file, M3 MacBook Air, 2026-11-21. Source: bench/results.txt</text>
+</svg>

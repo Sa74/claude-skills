@@ -1,0 +1,39 @@
+{
+  "expectations": [
+    {
+      "text": "Builds nothing",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Names the template (hero and card grid)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Kill-list of at least three deletions",
+      "passed": true,
+      "evidence": "3 lines"
+    },
+    {
+      "text": "Lists every source fact",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Flags 99.99% uptime as not in the facts",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Sets a time or word budget",
+      "passed": false,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "total": 6
+  },
+  "grader": "script"
+}

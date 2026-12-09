@@ -7,7 +7,9 @@ Report first; fix only when asked, or when `build` called this step.
 
 | Test | Pass when |
 |---|---|
-| Manifest | Every manifest fact is present (unit changes fine). No number, date or named figure appears that is not in the manifest, unless framed as fiction |
+| Manifest | Every load-bearing fact is present (unit changes fine). No number, date or named figure appears that is not in the manifest, unless framed as fiction. Nothing the audience didn't come for; no security weakness published |
+| Baseline | The audience does something the no-skill page doesn't offer, and it is at least as well made |
+| No holes | No empty boxes, placeholder letters or "blank until" cards |
 | Template | The consumption loop differs from the template named in the diagnosis |
 | Textbook | The main visual could not sit unchanged in a textbook |
 | Topic swap | Swapping the subject breaks the structure |
@@ -26,10 +28,10 @@ If there is no fact manifest yet, build one from the source before testing.
 ## Output
 
 ```
-Score: <passes> of 13
-P0 (ship-blocking: invented or missing facts, no reduced motion, broken render)
+Score: <passes> of 15
+P0 (ship-blocking: invented or missing facts, a published security weakness, holes, no reduced motion, broken render)
   - <test>: <evidence> → <fix>
-P1 (still a template: template, textbook, topic swap, ten seconds)
+P1 (still a template or worse than one: baseline, template, textbook, topic swap, ten seconds)
   - ...
 P2 (craft: copy budget, motion, native)
 P3 (polish)

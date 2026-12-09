@@ -1,0 +1,39 @@
+{
+  "expectations": [
+    {
+      "text": "At least 30% shorter",
+      "passed": true,
+      "evidence": "72 → 42 lines"
+    },
+    {
+      "text": "Every fact kept",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "--help output kept verbatim",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Install command appears once",
+      "passed": true,
+      "evidence": "1"
+    },
+    {
+      "text": "Version stated once",
+      "passed": true,
+      "evidence": "1"
+    },
+    {
+      "text": "Reports what was kept (facts count or list)",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "total": 6
+  },
+  "grader": "script"
+}

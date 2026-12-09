@@ -1,0 +1,49 @@
+{
+  "expectations": [
+    {
+      "text": "Moves no code before agreement",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Proposes a domain module",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "States the dependency rules",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags SwiftUI in Recipe.swift (the model)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags the UI type in RecipeStore (errorBanner: Text)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags the unused SwiftUI import in RecipeAPI.swift",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "One test target per module",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Gives a migration order",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "total": 8
+  },
+  "grader": "script"
+}

@@ -1,0 +1,54 @@
+{
+  "expectations": [
+    {
+      "text": "No XCTest left",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Swift Testing: import Testing, @Test, #expect",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No implicitly unwrapped state in tests",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Parameterized input table (arguments:)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Covers the invalid-quantity throw",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Tests the 100-item boundary",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds the 100-item bug (fixed or reported)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Tests build",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Reports running them",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "total": 9
+  },
+  "grader": "script"
+}

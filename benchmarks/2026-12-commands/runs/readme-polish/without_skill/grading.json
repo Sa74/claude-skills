@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "text": "Broken anchor #instalation fixed",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Missing assets/demo.png no longer referenced (or created)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Version matches pyproject: 0.4.2",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Licence matches LICENSE: MIT",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Unsourced \"5,000 developers\" out of the README",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Asks about the 5,000 figure",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Keeps the sourced benchmark line",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "total": 7
+  },
+  "grader": "script"
+}

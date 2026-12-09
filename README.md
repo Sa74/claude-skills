@@ -86,14 +86,13 @@ Each card quotes one run of the same task without the skill (red) and with it (g
 
 > **🎨 [`break`](skills/break)**
 >
-> Turning template-shaped work (articles, pages, decks, docs) into something people want to read or use.
+> Turns any piece of content into something people experience, not read. It finds the one idea only that subject has and builds the whole piece around it.
 >
-> ```diff
-> - <h2>The route so far</h2>
-> - <h2>The numbers</h2>
-> + It is a bicycle wheel you spin. Each of the
-> + eight spokes ends at one fact about Mira.
-> ```
+> <img src="assets/break-movie.png" width="100%" alt="The same app website without the skill: a dark hero, a headline and a phone mockup. With it: a cinema letter board you spell your search on, which pauses one second, like the app, before it answers." />
+>
+> **Give it** the material (a repo, a facts file, a draft) and who it is for.
+> **Type** `/break build a one-page site for the app in ./ — facts only from the repo`.
+> **Expect** the template it is avoiding, 2–3 ideas, one recommended; you pick, it builds. With nobody to ask, it chooses by rule and names the runners-up.
 >
 > [6 commands](#break-commands): `diagnose` · `pitch` · `build` · `escalate` · `style` · `check`
 
@@ -233,7 +232,7 @@ Usual order: `init`, `write`, `polish`; `critique` when unsure.
 | `build [piece]` | The whole method: diagnose, pitch, pick, build, look at it, check it |
 | `escalate [piece]` | For "it's still the same": says which rung the piece is on and jumps up one |
 | `style <name> [piece]` | Builds in a named style (anime, flipbook, cartoon, notebook sketch, line) and tests 3–5 beats first |
-| `check [piece]` | Thirteen tests on a finished piece, from "every fact present" to "reduced motion freezes everything", ranked P0 to P3 |
+| `check [piece]` | Fifteen tests on a finished piece, from "every fact present" to "reduced motion freezes everything", ranked P0 to P3 |
 
 Usual order: `diagnose`, `pitch`, `build`, `check`, then `escalate` if the feedback is "same again".
 
@@ -320,6 +319,49 @@ Read the gap, not the absolute score: the only difference inside each pair of ba
 
 **December 2026, all five skills.** Fifteen tasks, three per skill, each run with the skill and without it, graded by script where a script can decide: the skill passed all 133 checks once one `release` fix was in, against 120 without. Then every skill was cut to cost less to run, in three passes, against the same tasks: the skill's extra cost per task fell from about 14k tokens and 18 s to about 7k tokens and 8 s, while it missed 3 of 124 checks against 14 without. The chart above is that final cut. `break`'s pitch task has no script check and is not in the chart. The tasks, graders and every output are in [`benchmarks/2026-12`](benchmarks/2026-12) and [`benchmarks/2026-12-lean`](benchmarks/2026-12-lean).
 
+**Command by command.** One task per command, each run with the command and with the same request in plain words and no skill. `break`: 35 of 36 checks with the skill, 32 without. The one miss with the skill is the grader's: it read "all 12 have a place" (the skill's own count of the 12 facts that matter most) as an invented number. Graders were written before the runs; four fixes after the first grading (code and SVG path data read as copy, lettered concepts, native-script language names) are noted in the grader and applied to both sides.
+
+| Command | With the skill | Without | What the skill added | Tokens, with / without |
+|:---|:---:|:---:|:---|:---:|
+| `diagnose` | 6/6 | 5/6 | a time and word budget | 75.0k / 68.5k |
+| `pitch` | 7/8 | 8/8 | concepts that change what the reader does; the baseline pitched a card stack as its safe pick | 77.5k / 67.3k |
+| `escalate` | 7/7 | 6/7 | something to do: the baseline was still panels and a count-up | 101.8k / 75.1k |
+| `style` | 7/7 | 6/7 | asks whether the flipbook is the one you meant | 111.9k / 92.1k |
+| `check` | 8/8 | 7/8 | the copy budget, with a score and a next command | 79.0k / 69.6k |
+
+`apple`, the seven commands the first round didn't cover (`review`, `build` and `shape` were in it): 59 of 59 checks with the skill, 58 without. The checks run the code where they can: `swift build` with strict concurrency for `harden`, the tests for `test`, a deprecation-free build for `modernize`, file and line for every planted `audit` finding. A current model already does all seven well without the skill; the one difference is a migration order in `structure`. What the skill adds here is the same report shape every time and fewer turns on `init` and `ship` (25 s and 28 s against 58 s and 60 s). Four grader fixes after the first grading ("tools 6.0", numbered questions, "hardened-runtime", line ranges) apply to both sides.
+
+| Command | With the skill | Without | Tokens, with / without |
+|:---|:---:|:---:|:---:|
+| `init` | 7/7 | 7/7 | 72.7k / 71.6k |
+| `structure` | 8/8 | 7/8 | 78.1k / 70.2k |
+| `test` | 9/9 | 9/9 | 78.4k / 78.6k |
+| `modernize` | 8/8 | 8/8 | 76.6k / 74.8k |
+| `audit` | 10/10 | 10/10 | 75.3k / 69.3k |
+| `harden` | 8/8 | 8/8 | 92.6k / 89.0k |
+| `ship` | 9/9 | 9/9 | 74.57k / 74.63k |
+
+`l10n`, the three commands the first round didn't cover (`translate`, `review` and `variants` were in it): 27 of 27 checks with the skill, 25 without. The split that matters is `glossary add`: asked for a Tamil word for "waveform" with no source to check, the skill wrote the row as a flag and kept the English until a Tamil reader confirms; without it, the same candidate word went into the glossary as the entry, marked "unverified". One grader fix after the first grading (a numbered item carrying a proposed answer counts as a question) applies to both sides.
+
+| Command | With the skill | Without | Tokens, with / without |
+|:---|:---:|:---:|:---:|
+| `init` | 8/8 | 7/8 | 73.5k / 71.8k |
+| `glossary check` | 6/6 | 6/6 | 76.0k / 68.6k |
+| `glossary add` | 5/5 | 4/5 | 78.9k / 68.3k |
+| `audit` | 8/8 | 8/8 | 77.1k / 70.19k |
+
+`readme`, the five commands the first round didn't cover (`audit`, `write` and `critique` were in it): 33 of 34 checks with the skill, 33 without. The first round with the skill scored 32 and showed two faults in the skill itself. `bolder` re-ran the benchmark on a different machine, got a slower time and cut the recorded comparison as unproven, although the file names its own machine. `svg` drew the chart for light mode only. Both command files now say what to do (keep a measurement that names its machine; render in light and dark), and both were run again: `bolder` kept the benchmark, and `svg` rendered on both backgrounds with greys that read on each. That chart still misses one check, which asks for a dark-mode mechanism (`prefers-color-scheme`, `currentColor` or a `<picture>` pair) and is stricter than the skill's own rule. The one miss without the skill: `init` asked its questions but wrote nothing down. Two grader fixes after the first grading (an edited README saved to `outputs/` instead of in place, and a bulleted change list) apply to both sides. The first-round runs are kept as `with_skill-v1`.
+
+| Command | With the skill | Without | Tokens, with / without |
+|:---|:---:|:---:|:---:|
+| `init` | 7/7 | 6/7 | 78.0k / 74.7k |
+| `svg` | 6/7 | 7/7 | 78.2k / 76.4k |
+| `distill` | 6/6 | 6/6 | 78.68k / 71.2k |
+| `bolder` | 7/7 | 7/7 | 78.67k / 74.1k |
+| `polish` | 7/7 | 7/7 | 77.3k / 72.5k |
+
+The sixth `break` command, `build`, is the movie site in the `break` card above: 26 of 26 checks with the skill, 23 without. Tasks, graders and every output for the five: [`benchmarks/2026-12-commands`](benchmarks/2026-12-commands).
+
 ## Before and after
 
 Left column: no skill. Right column: skill loaded.
@@ -342,6 +384,21 @@ Left column: no skill. Right column: skill loaded.
 Each failure had a cause in the skill text and the fix was specificity: a Tamil-only exception for unit symbols, a glossary that grew from 8 rows to 31 with the wrong transliteration printed beside the right word, and an eleven-row *tú* to *usted* table in place of a one-line rule. Five edits; the failing rows above became the passing ones.
 
 The grader had no Tamil references. Checked later against the Tamil Virtual Academy technical glossary, the University of Madras Tamil Lexicon and Tamil Wiktionary, three of those passing answers did not hold up: நுண்ணொலிவாங்கி and கருநிரல் are in none of them, and ஹெர்ட்ஸ் is the English word in Tamil letters. Every Tamil word in the skill now names its source, unit symbols stay in Latin, and a term no source has is flagged for a Tamil reader.
+
+</details>
+
+<details>
+<summary><b><code>break</code>, command by command</b> — <i>the same request, without and with the skill</i></summary>
+
+<br/>
+
+`/break escalate`, the second time someone says "it still reads like an article". Without the skill: still panels, a counting stat and an empty box. With it: hold the pedal and ride her route across Rotterdam, one fact at each stop.
+
+<img src="assets/break-escalate.png" width="760" alt="Left, without the skill: an About page of two panels, a stat counting up and a grid of junction icons. Right, with /break: a map of Rotterdam with a dotted route, a bicycle at the start and a Hold to pedal button" />
+
+`/break style flipbook`. Both built a real flipbook. Only the skill asked afterwards whether it was the look you meant.
+
+<img src="assets/break-style.png" width="760" alt="Left, without the skill: a 44-page flipbook with a bicycle wheel on the cover. Right, with /break: a 68-page pencil flipbook on a workbench, a thumb on the corner, Mira at the Spoke and Chain stand" />
 
 </details>
 

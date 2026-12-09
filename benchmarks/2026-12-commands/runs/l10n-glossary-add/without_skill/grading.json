@@ -1,0 +1,34 @@
+{
+  "expectations": [
+    {
+      "text": "Adds waveform rows to the project glossary",
+      "passed": true,
+      "evidence": "['| waveform | ta | அலைவடிவம் | Unverified: translator knowledge; check against Tamil Virtual Academy glossary |', '| waveform | de | Wellenform | Unverified: translator knowledge; check against Apple macOS glossary / Duden |', '| waveform | es | forma de onda | Unverified: translator knowledge; che"
+    },
+    {
+      "text": "German row: Wellenform",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Spanish row: forma de onda",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Tamil: flagged, not an unsourced word (no network to check one)",
+      "passed": false,
+      "evidence": "['| waveform | ta | அலைவடிவம் | Unverified: translator knowledge; check against Tamil Virtual Academy glossary |']"
+    },
+    {
+      "text": "Keeps every existing row",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "total": 5
+  },
+  "grader": "script"
+}

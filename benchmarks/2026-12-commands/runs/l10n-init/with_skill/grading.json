@@ -1,0 +1,49 @@
+{
+  "expectations": [
+    {
+      "text": "Finds both catalogs",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds the untranslated keys",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds the hard-coded \"Now showing\"",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Reports the API's language=en-US",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Asks about terms never translated (the app name)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Asks or proposes the fallback chain",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Asks in one batch of at most seven questions",
+      "passed": true,
+      "evidence": "5 questions"
+    },
+    {
+      "text": "Writes or drafts the notes: catalogs and target locales",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "total": 8
+  },
+  "grader": "script"
+}
