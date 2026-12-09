@@ -16,21 +16,27 @@ Translate one string file into one or more locales, fitted to the app.
 3. **Translate** to the rules: the app's subject vocabulary; Tamil with no
    transliteration, only Tamil script and sourced words; German compounds and
    Sie; es_ES *usted* in system UI, es_419 neutral; specifiers kept and made
-   positional when word order changes; CLDR plural forms. Write each short
-   label within its length budget.
-4. **Flag what has no sourced word** instead of inventing one; mark it
-   `needs review` in the file's comment field.
+   positional when word order changes; CLDR plural forms. Fit each
+   fixed-room label with the everyday word the reader understands the same
+   way. Names and brands stay in Latin letters.
+4. **No dictionary word** (ta.md "Finding the word"): find the word native
+   media and apps use, write it, and list it in the reply with its source
+   and alternatives. Never leave the English word, never invent one.
 5. **Run `audit`** on the output and fix every error.
-6. **Build, run once per locale and look** at every changed string (SKILL.md
-   "Fit the app"). Fix truncation, wrapping and clipping, then capture
-   once more. If the app can't run, say so.
+6. **Build, run once per locale and look** (SKILL.md "Fit the app"). Every
+   fixed-room label must be seen in every locale: scroll, switch tabs, open
+   its screen. Fix truncation, wrapping and clipping, then capture once
+   more. If a label can't be reached, or the app can't run, say so per
+   label.
 7. **Write the file** in its own format, keeping keys, order and comments.
 
 ## Output
 
 ```
-| Key | <locale> | <locale> | Where it renders | Fits |
+| Key | <locale> | <locale> | Where it renders | Room | Fits |
 ```
-Then: flagged terms with the reason; text that stays untranslated on the
+Fits is "seen: <locales>" or "not checked: <why>". Never "probably".
+Then: each word chosen without a dictionary source, with its source and
+alternatives the user can swap in; text that stays untranslated on the
 same screens (API data, dates); audit result; what was checked on screen
 (locale, screenshot path) or why it wasn't.

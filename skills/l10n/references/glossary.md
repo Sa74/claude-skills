@@ -19,7 +19,7 @@ Read the Tamil tables before writing any Tamil; read the rest when a string uses
 ## Tamil hardware & system terms (commonly missed)
 
 These terms are where transliteration errors happen most often because they feel "technical." Most of them
-have a published Tamil word. Use it. Rows marked **flag** have none yet.
+have a published Tamil word. Use it. Rows marked **flag** have no settled word yet: write the best real word (`references/languages/ta.md`, "Finding the word") and list the alternatives in your reply.
 
 | English | Tamil (CORRECT) | WRONG (transliterated) | Source / notes |
 |---|---|---|---|
@@ -62,18 +62,20 @@ Wiktionary, Tamil row of Translations. Checked December 2026.
 | main, top (as in "top results") | முதன்மை | டாப் | TW, TL. Not உச்சி (a physical peak) |
 | television | தொலைக்காட்சி | டிவி | TW, EW |
 | film, movie | திரைப்படம் | சினிமா, மூவி | TW, EW |
-| series | தொடர்கள் | சீரிஸ் | TL தொடர் (series, row). The TV sense is unsourced; pair it with தொலைக்காட்சி only when there is room |
+| series, TV shows | தொடர்கள் | சீரிஸ் | TL தொடர் (series, row); everyday usage for TV serials. Add தொலைக்காட்சி only where films and series aren't side by side |
 | people | மக்கள் | பீப்பிள் | TW, TL, native |
 | error | பிழை / தவறு | எரர் | TW, TL, EW |
 | share | பகிர் | ஷேர் | EW, TL |
 
 Loanwords by the same sources (usable, but prefer a native word where one
 fits): நபர் "person" (Persian or Arabic), ரத்து "cancel" (Persian or Arabic).
-Sanskrit-derived per TL: பிரபலம் "popular", முக்கியம், சமீபம்.
+Sanskrit-derived per TL: பிரபலம் "popular", முக்கியம், சமீபம். Use the
+native word instead: புகழ்பெற்ற "popular" (TL புகழ் "fame").
 
-No source found yet for trending, done, retry, favourite, see all,
-settings, loading, back (as a button) and popular (as an adjective). Compose
-these from native parts and list each one under "flagged" in the report.
+No dictionary entry yet for trending, done, retry, favourite, see all,
+settings, loading and back (as a button). Find the word Tamil media and apps
+use (`references/languages/ta.md`, "Finding the word"), write it, and list
+it with its source in the reply. Never leave the English word.
 
 ## Full Terminology Glossary
 

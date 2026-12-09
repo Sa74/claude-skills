@@ -10,12 +10,12 @@ description: >
   task involves translating or reviewing UI strings, .strings/.stringsdict/.xcstrings/.xliff files, alerts,
   onboarding or permission text in another language, String Catalog setup, text that truncates or wraps after
   translation, or English US/UK/AU variants. Also trigger on localisation, i18n, l10n, or "translate my app".
-  Commands: init, translate, review, variants, glossary, audit.
+  Commands: init, translate, review, variants, glossary, audit, transliterate.
 user-invocable: true
-argument-hint: "[init | translate | review | variants | glossary | audit] [file] [locale]"
+argument-hint: "[init | translate | review | variants | glossary | audit | transliterate] [file] [locale]"
 metadata:
   family: errata
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Localization Professional
@@ -30,6 +30,7 @@ metadata:
 | `variants <file>` | Build | US, UK and Australian English from one source | [variants.md](references/commands/variants.md) |
 | `glossary <add\|check> [term or file]` | Refine | Add a term with its source, or check a file against the glossary | [glossary.md](references/commands/glossary.md) |
 | `audit [path]` | Evaluate | Mechanical checks: format specifiers, Latin letters in Tamil, ß in Swiss German, plural forms, missing keys | [audit.md](references/commands/audit.md) |
+| `transliterate <file>` | Build | Only when asked: write the English words in Tamil script, as spoken Tanglish. Never part of `translate` | [transliterate.md](references/commands/transliterate.md) |
 
 Usual order: `init`, `translate`, `audit`, `review`.
 
@@ -78,29 +79,44 @@ Read nothing else.
 
 ## Fit the app
 
-A correct translation can still be wrong for the app. Know three things
-about each string first.
+Every command applies this, not only `translate`. A correct translation can
+still be wrong for the app. Know four things about each string first.
 
 1. **The subject.** One pass over the project: what it is for and its own
    vocabulary (a movie app says trailer, series, cast). Use the word a native
    speaker uses for that subject, the same way in every string.
 2. **Where it renders.** Find each use in code (`Text`, `Label`,
    `.navigationTitle`, `searchable(prompt:)`, `Button`, UIKit `title`) and
-   note the surface, the room (fixed row, header beside a control, tab slot,
-   `lineLimit(1)`, or free text) and styling that changes it
-   (`.textCase(.uppercase)`, `minimumScaleFactor`).
-3. **The length budget.** A short label in fixed space may be the source's
-   visible length plus 30% (German, Spanish) or 60% (Tamil). Over budget,
-   use the shorter native phrase a local app would use. Never abbreviate
-   with a full stop, drop meaning, or shorten by transliterating. Free text
-   has no budget.
+   note the surface and its room. **Fixed room:** a tab item, a segment, a
+   toolbar item, a `.frame(width:)`, `lineLimit(1)`, a button beside other
+   controls. **Free:** text that has the row's full width or wraps by design.
+   Note styling that changes it (`.textCase(.uppercase)`,
+   `minimumScaleFactor`). `scripts/audit.py <project>` lists every key it
+   finds in fixed room.
+3. **The reader gets the same meaning, in the fewest words.** Use the
+   everyday word a native speaker uses for this thing in this app, not the
+   formal dictionary phrase. A shorter word is right when the reader
+   understands the same thing in context: in a movie app, Tamil
+   தொடர்கள், Spanish SERIES and German SERIEN already mean TV series, so
+   "TV" adds length, not meaning. Leaving a word out is wrong only when
+   the reader would then understand something different. Never abbreviate
+   with a full stop, never shorten by transliterating. If nothing fits,
+   say so with the room it has and ask: a shorter source, or a layout
+   change.
+4. **See it.** A fixed-room label is checked only when you have seen it on
+   screen in every target locale: launch with `-AppleLanguages "(ta)"`,
+   scroll, switch tabs, open the screen it lives on. Character counts are a
+   pre-filter, not a check. A label you could not reach is "not checked",
+   never "probably fits": list each one with the reason, and if the app
+   can't run at all, stop and say so before delivering.
 
 Report text that stays in another language on the same screen (API data
 requested with `language=en-US`, raw dates, unformatted numbers); fix it
-only if asked. If the app can run, launch it once per locale
-(`-AppleLanguages "(ta)"`), look at every changed string for truncation,
-wrapping, clipping or overlap, fix, and capture once more. If it can't run,
-say so and list the strings most at risk.
+only if asked.
+
+**Language lists** (a language picker, settings, store text, docs): English
+first, Tamil (தமிழ்) second, then the rest: "English, தமிழ், Deutsch,
+Español". Each language is named in its own language.
 
 ## Locales
 
@@ -129,13 +145,16 @@ locale the user did not name.
 - **Accessibility** labels, hints and values in natural speech, not label
   shorthand.
 - **Ellipsis** is `…` (U+2026).
-- **Never translate:** framework and API names (CoreAudio, AVAudioEngine),
-  file extensions, brands (AirPlay, HomePod, Mac). Unit symbols (Hz, kHz,
+- **Never translate, never transliterate:** names and brands (Netflix,
+  Apple, AirPlay, HomePod, Mac, The Movie Database), framework and API
+  names (CoreAudio, AVAudioEngine), file extensions. They stay in Latin
+  letters, exactly as the brand writes them. Unit symbols (Hz, kHz,
   dB, ms) stay as-is in every locale.
-- **A term with no translation:** glossary → Apple's existing translation →
-  the language's standard (RAE, Duden; the Tamil sources) → for Spanish and
-  German a calque; for Tamil never a new word: keep the source term and flag
-  it.
+- **Every word that is not a name has a translation.** Find it: glossary →
+  Apple's existing translation → the language's standard (RAE, Duden; the
+  Tamil sources) → how native media and apps say it. Never leave an English
+  word inside a translated string, never invent a word
+  (`references/languages/ta.md`, "Finding the word").
 - If `.skill-context/l10n.md` adds project terms, they add to the glossary;
   they never override these rules.
 
@@ -143,10 +162,12 @@ locale the user did not name.
 
 Run `scripts/audit.py` on every file you changed and fix each error. It
 checks specifiers, plural categories, key parity, Latin letters and
-transliterated units in Tamil, ß in de_CH and length budgets. Then check by
-reading what a script can't: Tamil words that sound English, tú forms in
-Spanish, split German compounds, the register of each surface, and that
-every label fits.
+transliterated units in Tamil, ß in de_CH, length budgets, and which keys
+render in fixed room (run it on the project folder so it can read the
+Swift code). Then check by reading what a script can't: Tamil words that
+sound English, tú forms in Spanish, split German compounds, the register of
+each surface. Then look: every fixed-room label seen on screen in every
+locale ("Fit the app").
 
 ## Working economically
 

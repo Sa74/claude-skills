@@ -9,9 +9,9 @@ where it differs. Address the user as நீங்கள் (never நீ): „�
 The most common failure is writing an English word in Tamil script instead
 of using the Tamil word. It reads as gibberish to a Tamil reader. Unsure of
 a term: look it up in the Tamil tables of `references/glossary.md` (read
-them before writing any Tamil), then in the sources below. If no source has a word, do
-not build one: keep the source term and flag the string for a Tamil reader.
-Never write the English word phonetically.
+them before writing any Tamil), then in the sources below. Never write
+the English word phonetically; that is `transliterate`, a separate command
+used only when the user asks for it.
 
 **Self-check:** read every Tamil string back. If you hear an English word,
 you transliterated. Replace it.
@@ -25,20 +25,46 @@ Every Tamil word comes from a published source:
   other subjects give other senses ("kernel" in Agriculture is a grain).
 - **Lexicon**: University of Madras Tamil Lexicon.
 - **Wiktionary**: ta.wiktionary.org.
-- **Composed**: a phrase translated word by word from sourced words, e.g.
-  ஒலிச்சாதனம் = ஒலி (audio) + சாதனம் (device). Composing a phrase is
-  translation. Building a new word for a single term is not, and is never
-  allowed.
+- **Usage**: Tamil newspapers, television and widely used apps, for
+  everyday words the dictionaries list in another sense. Name where.
+- **Composed**: a phrase of real words, e.g. ஒலிச்சாதனம் = ஒலி (audio) +
+  சாதனம் (device), or இந்த வாரம் for "this week".
 
-A glossary row marked **flag** has no settled word: keep the source term,
-flag the string, ask a Tamil reader.
+## Finding the word
+
+Every English word that is not a name or brand has a real Tamil word or
+phrase. Find it; never stop at "no source":
+
+1. Look in the glossary, then TVA, the Lexicon, Wiktionary, then usage.
+2. Prefer the native Tamil word to a Sanskrit-derived or Persian one when
+   both exist: புகழ்பெற்ற over பிரபல for "popular", அண்மைய over
+   சமீபத்திய for "latest".
+3. Prefer the everyday word to the formal one, and the shorter one when it
+   means the same to the reader in this app (SKILL.md "Fit the app").
+4. Check what a general reader hears first (below).
+5. Write the best word into the file. In your reply, list each word you
+   chose with less than a dictionary source: its source, one or two
+   alternatives, and what each one sounds like to a general reader, so the
+   user can swap it.
+
+Never:
+- an English word inside a Tamil string, in Latin or Tamil letters (names
+  and brands excepted);
+- a new compound nobody uses; a real word that means something else
+  ("leading" for "trending").
+
+## What a reader hears first
+
+Before using a sourced word, check its strongest everyday meaning. A word
+that first reads as something else is wrong for the UI even with a source:
+ஒலிபெருக்கி for speaker sounds like a multiplier (பெருக்கி), கரு for kernel
+reads as embryo. Take the next candidate, or ask.
 
 ## Zero Latin characters
 
 A Tamil string contains no A–Z or a–z, except: format specifiers; unit
 symbols (Hz, kHz, dB, ms), kept as-is, never ஹெர்ட்ஸ் or டெசிபெல்;
-Do-Not-Translate names (USB, AirPlay, Mac), or pass them in with %@; a term
-flagged because no source has a word. Any other English word, in Latin or
+names and brands (USB, AirPlay, Netflix, Apple), or pass them in with %@. Any other English word, in Latin or
 Tamil letters, is a hard failure.
 
 ## Terms
@@ -67,5 +93,8 @@ Tamil letters, is a hard failure.
   specifiers (%1$@) when order changes.
 - A label colon: drop it when the label stands alone (ஒலியளவு), keep it
   before a value (ஒலியளவு: 50%).
-- Length budget +60%: Tamil glyphs are wider and taller.
+- Length budget +60%: Tamil glyphs are wider and taller. In fixed room, see
+  it on screen (SKILL.md "Fit the app"). Use the everyday short form when
+  it carries the meaning: தொடர்கள் for "TV shows" next to a films
+  section; தொலைக்காட்சித் தொடர்கள் is the formal form, for free room only.
 - Accessibility text in natural speech: "50 percent" is "50 விழுக்காடு".

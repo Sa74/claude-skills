@@ -15,8 +15,12 @@ Judge existing translations. Report; change nothing unless asked.
    - English: the variant's spelling and vocabulary;
    - all: the app's subject vocabulary, register for the surface,
      capitalisation, punctuation, and fit: find where the string renders
-     and whether it exceeds its length budget (SKILL.md "Fit the app").
-     If the app can run, look at it in that locale.
+     and its room (SKILL.md "Fit the app"). If the app can run, look at
+     every fixed-room string in that locale; one you could not reach is
+     reported as "not checked", never as fine;
+   - Tamil: an English word left in a Tamil string (names and brands
+     excepted), a coined word, or a real word that means something else is
+     P0; a Sanskrit-derived word where a native one exists is P2.
 3. **Quote the string** and give the fix for each finding.
 
 ## Output

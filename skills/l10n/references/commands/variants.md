@@ -9,7 +9,10 @@ references/languages/en.md.
 2. **Change only what differs:** spelling (-ize/-ise, -or/-our, -er/-re,
    -og/-ogue), vocabulary where it differs, date and number formats in
    literal examples. Never touch keys, specifiers or product names.
-3. **List every change** so a reviewer can scan it.
+3. **Check the room** of every string that got longer (Favorites →
+   Favourites): SKILL.md "Fit the app". A fixed-room label is seen on screen
+   in each variant, or listed as not checked.
+4. **List every change** so a reviewer can scan it.
 
 ## Output
 

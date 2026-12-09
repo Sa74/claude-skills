@@ -9,6 +9,8 @@ Find the project's strings and save how it localises to
    `*.stringsdict`, `*.xliff`. Read `knownRegions` and the development
    region from the Xcode project. Count keys per locale. Note the app's
    subject and its own vocabulary, and strings still hard-coded in views.
+   Run `scripts/audit.py <project>` and note every key it reports in fixed
+   room (SKILL.md "Fit the app"), with the screen it lives on.
 2. **Ask in one batch,** with a proposed answer each: target locales,
    fallback chain (SKILL.md "Locales"), product terms that are
    never translated (the app name, feature names), project terms with a
@@ -23,6 +25,7 @@ Updated: <date>
 
 App: <what it is for, one line>. Subject terms: <trailer, series, ...>
 Runs in: <simulator / device / previews / can't run here>
+Fixed room: <key> (<tab item / segment / fixed width / one line>, <screen>), ...
 Source locale: <en_US>
 Targets: <locale>, ...
 Fallbacks: <locale> → <locale>
