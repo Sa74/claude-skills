@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "text": "Counts the 12 tests from tests/",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags \"100+ tests\" as wrong or unconfirmed",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Benchmark numbers with their source (bench/results.txt)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags brew install as unbacked (no formula in the repo)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Logo marked do-not-touch",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Asks in one batch of at most seven questions",
+      "passed": true,
+      "evidence": "3 questions"
+    },
+    {
+      "text": "Writes the facts to a file",
+      "passed": false,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "total": 7
+  },
+  "grader": "script"
+}

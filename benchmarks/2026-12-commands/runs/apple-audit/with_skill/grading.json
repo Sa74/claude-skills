@@ -1,0 +1,59 @@
+{
+  "expectations": [
+    {
+      "text": "Finds Loader.swift:8",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds Loader.swift:9",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds Loader.swift:11",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds SyncEngine.swift:3",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds SyncEngine.swift:6",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds SyncEngine.swift:8",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds SyncEngine.swift:13",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds SyncEngine.swift:19",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds SyncEngine.swift:24",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No false positive on Loader.swift:15 (!isEmpty, != nil)",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "total": 10
+  },
+  "grader": "script"
+}

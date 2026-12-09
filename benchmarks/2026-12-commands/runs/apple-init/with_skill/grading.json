@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "text": "Detects macOS 14",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Detects Swift 6 tools",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Detects XCTest in use",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Detects the sandbox is off",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Asks about distribution",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Asks in one batch of at most seven questions",
+      "passed": true,
+      "evidence": "5 questions"
+    },
+    {
+      "text": "Writes or drafts the notes: platforms, tests, distribution",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "total": 7
+  },
+  "grader": "script"
+}

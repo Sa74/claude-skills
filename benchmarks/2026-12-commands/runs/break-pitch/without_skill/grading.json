@@ -1,0 +1,49 @@
+{
+  "expectations": [
+    {
+      "text": "Builds nothing yet",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Two or three numbered concepts",
+      "passed": true,
+      "evidence": "['A', 'B', 'C']"
+    },
+    {
+      "text": "Recommends one",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Says what the reader does in each (tap, swipe, drag...)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Every concept fits a phone",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Keeps the honest miss (2,300 backlog)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Accounts for every fact",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Invents no numbers",
+      "passed": true,
+      "evidence": "[]"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "total": 8
+  },
+  "grader": "script"
+}

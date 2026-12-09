@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "text": "An SVG exists and passes xmllint",
+      "passed": true,
+      "evidence": "['work/assets/bench.svg']"
+    },
+    {
+      "text": "Plots the measured numbers (0.84, 2.31, 1.12)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No emoji, no &nbsp;",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Works in light and dark (prefers-color-scheme, currentColor or a picture pair)",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Embedded in the README",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Alt text states the numbers",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Names its source",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "total": 7
+  },
+  "grader": "script"
+}

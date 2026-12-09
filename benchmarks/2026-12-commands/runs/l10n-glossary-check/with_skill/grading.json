@@ -1,0 +1,39 @@
+{
+  "expectations": [
+    {
+      "text": "Finds de \"Neue Playlist\" (Wiedergabeliste)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds ta \"பஃபர்\" (இடையகம்)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds es \"fila\" (cola)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds es \"Vaciar playlist\" (lista de reproducción)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Does not flag de \"Equalizer öffnen\"",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Changes nothing",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "total": 6
+  },
+  "grader": "script"
+}

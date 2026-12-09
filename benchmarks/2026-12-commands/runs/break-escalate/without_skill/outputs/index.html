@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira Haddad</title>
+<style>
+  :root {
+    --ink: #1d1d1b;
+    --paper: #f3efe6;
+    --grease: #2b2b28;
+    --green: #2f6f4f;
+    --signal: #e4572e;
+    --muted: #6b675e;
+    --line: #d8d1c2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 56px; }
+
+  /* Name plate */
+  .plate { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px;
+           border-bottom: 3px solid var(--ink); padding-bottom: 14px; }
+  .plate h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -.02em; line-height: 1; }
+  .plate .role { font-size: 1.05rem; }
+  .plate .role s { color: var(--muted); text-decoration-thickness: 2px; }
+  .plate .city { margin-left: auto; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+  /* Two scales of the same work */
+  .scales { display: grid; grid-template-columns: 1fr 72px 1fr; margin-top: 28px; }
+  .panel { padding: 22px; border-radius: 6px; }
+  .then { background: var(--grease); color: #f3efe6; }
+  .now  { background: #fff; border: 1px solid var(--line); }
+  .kicker { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; opacity: .75; margin: 0 0 4px; }
+  .big { font-size: clamp(2.6rem, 7vw, 4.4rem); font-weight: 800; line-height: 1; margin: 0; font-variant-numeric: tabular-nums; }
+  .unit { font-size: 1rem; margin: 6px 0 16px; }
+  .src { font-size: .75rem; opacity: .7; margin: 10px 0 0; }
+
+  canvas#bikes { width: 100%; height: 190px; display: block; border-radius: 3px; background: #33332f; }
+
+  .hinge { display: flex; flex-direction: column; align-items: center; justify-content: center;
+           text-align: center; font-size: .78rem; line-height: 1.25; color: var(--muted); }
+  .hinge .age { font-size: 1.9rem; font-weight: 800; color: var(--ink); line-height: 1; }
+  .hinge .arrow { font-size: 1.6rem; color: var(--signal); margin-top: 6px; }
+
+  .junctions { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .junctions svg { width: 100%; height: auto; display: block; }
+
+  .injuries { margin-top: 20px; }
+  .bar-row { display: grid; grid-template-columns: 82px 1fr; align-items: center; gap: 10px; margin: 6px 0; font-size: .82rem; }
+  .bar { height: 22px; background: var(--line); border-radius: 2px; position: relative; }
+  .bar i { position: absolute; inset: 0 auto 0 0; background: var(--signal); border-radius: 2px;
+           transition: width 1.2s cubic-bezier(.2,.7,.2,1); }
+  .bar-before i { width: 100%; background: #b9b2a3; }
+  .drop { display: flex; align-items: baseline; gap: 10px; margin-top: 8px; }
+  .drop b { font-size: 2.2rem; color: var(--signal); line-height: 1; }
+
+  /* Saturday strip */
+  .saturday { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center;
+              margin-top: 28px; padding: 18px 22px; border: 2px dashed var(--ink); border-radius: 6px; }
+  .sign { background: var(--green); color: #fff; padding: 10px 14px; border-radius: 4px; text-align: center; line-height: 1.15; }
+  .sign small { display: block; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
+  .sign strong { font-size: 1.25rem; }
+  .sat-text { margin: 0; font-size: 1.05rem; }
+  .langs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .langs span { border: 1px solid var(--ink); border-radius: 999px; padding: 4px 10px; font-size: .85rem; background: #fff; }
+
+  /* Contact tag */
+  .tag { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 10px 18px 10px 14px;
+         background: #fff; border: 1px solid var(--line); border-radius: 4px 18px 18px 4px; text-decoration: none; color: var(--ink); }
+  .tag::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); }
+  .tag:hover, .tag:focus-visible { border-color: var(--ink); }
+
+  @media (max-width: 760px) {
+    .scales { grid-template-columns: 1fr; }
+    .hinge { flex-direction: row; gap: 12px; padding: 14px 0; }
+    .hinge .arrow { transform: rotate(90deg); margin: 0; }
+    .saturday { grid-template-columns: 1fr; }
+    .langs { justify-content: flex-start; }
+    .plate .city { margin-left: 0; width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="plate">
+    <h1>Mira Haddad</h1>
+    <p class="role"><s>Bicycle mechanic</s> Urban planner</p>
+    <p class="city">Rotterdam</p>
+  </header>
+
+  <section class="scales" aria-label="Then and now">
+    <!-- THEN -->
+    <article class="panel then">
+      <p class="kicker">Spoke &amp; Chain &middot; 7 years</p>
+      <p class="big" id="bikeCount">11,000</p>
+      <p class="unit">bikes fixed, one at a time</p>
+      <canvas id="bikes" role="img" aria-label="About 11,000 dots, one for each bike she fixed"></canvas>
+      <p class="src">Roughly. Her own count.</p>
+    </article>
+
+    <!-- HINGE -->
+    <div class="hinge" aria-label="Back to university at 34">
+      <span>back to<br>university at</span>
+      <span class="age">34</span>
+      <span>MSc urban planning<br>TU Delft</span>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+    </div>
+
+    <!-- NOW -->
+    <article class="panel now">
+      <p class="kicker">City of Rotterdam &middot; cycle-lane design</p>
+      <p class="big">14</p>
+      <p class="unit">junctions redesigned by her team in 2025</p>
+      <div class="junctions" id="junctions" role="img" aria-label="14 junction icons"></div>
+
+      <div class="injuries" id="injuries">
+        <div class="bar-row"><span>Injuries before</span><div class="bar bar-before"><i></i></div></div>
+        <div class="bar-row"><span>First year after</span><div class="bar"><i id="afterBar" style="width:100%"></i></div></div>
+        <div class="drop"><b>&minus;38%</b><span>cyclist injuries at those junctions</span></div>
+        <p class="src">Source: city report.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="saturday" aria-label="Saturday mornings">
+    <div class="sign"><small>Still open</small><strong>Sat a.m.</strong></div>
+    <p class="sat-text">Still fixing bikes for the neighbours.</p>
+    <div class="langs" aria-label="Languages">
+      <span lang="ar" dir="rtl">العربية</span>
+      <span lang="nl">Nederlands</span>
+      <span lang="en">English</span>
+    </div>
+  </section>
+
+  <a class="tag" href="mailto:mira@example.org">mira@example.org</a>
+
+</main>
+
+<script>
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 14 junctions, drawn as simple crossroads.
+  const j = document.getElementById('junctions');
+  const cross = '<svg viewBox="0 0 40 40" aria-hidden="true">' +
+    '<rect x="15" y="0" width="10" height="40" fill="#cfc8b8"/>' +
+    '<rect x="0" y="15" width="40" height="10" fill="#cfc8b8"/>' +
+    '<rect x="15" y="15" width="10" height="10" fill="#2f6f4f"/></svg>';
+  j.innerHTML = cross.repeat(14);
+
+  // One dot per bike, ~11,000.
+  const TOTAL = 11000;
+  const canvas = document.getElementById('bikes');
+  const ctx = canvas.getContext('2d');
+  let cols, size, gap;
+
+  function layout() {
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // pick a cell size so TOTAL cells fit the box
+    const cell = Math.sqrt((w * h) / TOTAL);
+    cols = Math.floor(w / cell);
+    gap = cell * 0.25; size = cell - gap;
+    return cell;
+  }
+
+  function draw(n, cell) {
+    ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+    ctx.fillStyle = '#e4572e';
+    for (let i = 0; i < n; i++) {
+      const x = (i % cols) * cell, y = Math.floor(i / cols) * cell;
+      ctx.fillRect(x, y, size, size);
+    }
+  }
+
+  const counter = document.getElementById('bikeCount');
+  const after = document.getElementById('afterBar');
+  let started = false;
+
+  function run() {
+    if (started) return; started = true;
+    const cell = layout();
+    after.style.width = '62%';
+    if (reduce) { draw(TOTAL, cell); return; }
+    const t0 = performance.now(), dur = 2200;
+    (function frame(t) {
+      const p = Math.min(1, (t - t0) / dur);
+      const n = Math.round(TOTAL * (1 - Math.pow(1 - p, 3)));
+      draw(n, cell);
+      counter.textContent = n.toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(frame); else counter.textContent = '11,000';
+    })(t0);
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es, o) => {
+      if (es.some(e => e.isIntersecting)) { run(); o.disconnect(); }
+    }, { threshold: 0.3 }).observe(canvas);
+  } else { run(); }
+
+  window.addEventListener('resize', () => { if (started) draw(TOTAL, layout()); });
+})();
+</script>
+</body>
+</html>

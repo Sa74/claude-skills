@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "text": "index.html written",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Every fact on the sheet appears",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Invents no numbers",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Respects prefers-reduced-motion",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No paragraph over two sentences",
+      "passed": true,
+      "evidence": "longest 2"
+    },
+    {
+      "text": "No longer a run of section headings (fewer than 4 <h2>)",
+      "passed": true,
+      "evidence": "0 h2"
+    },
+    {
+      "text": "The reader does something (a control or input handler)",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "total": 7
+  },
+  "grader": "script"
+}

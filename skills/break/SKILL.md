@@ -96,7 +96,8 @@ animate, but are templates all the same: scrollytelling chapters,
 hero-sections with count-up stats, card grids, vertical timelines, tabbed
 panels. In benchmarked head-to-heads these are exactly what capable models
 produce *without* this skill. If your "new" structure appears on a
-component-library homepage, it's a template with confidence.
+component-library homepage, it's a template with confidence. A card grid
+relabelled "ticket stubs" or "closed doors" is still a card grid.
 
 ### 2. Find the medium's native superpower
 
@@ -133,13 +134,19 @@ words counted and capped. Long-form prose is what the template wants; resist
 it everywhere. Information you'd have written as paragraphs becomes labels,
 speech bubbles, captions on artifacts, marginalia.
 
-**Compression must cost zero facts.** Before designing anything, write a
-fact manifest: every number, name, date, and claim in the source material,
-ranked by what the audience came for (a recruiter reads an About page for
-seniority and proof; a team reads a quarter recap for the numbers and the
-honest miss — those facts are load-bearing and uncuttable). After building,
-walk the manifest and confirm each fact survived — a unit change
-(1.9s → 1900ms) is fine; an omission is a defect, however small it seems.
+**Compression must cost zero load-bearing facts.** Before designing
+anything, write a fact manifest: every number, name, date, and claim in the
+source material, ranked by what the audience came for (a recruiter reads an
+About page for seniority and proof; a team reads a quarter recap for the
+numbers and the honest miss — those facts are load-bearing and uncuttable).
+After building, walk the manifest and confirm each one survived — a unit
+change (1.9s → 1900ms) is fine; an omission is a defect.
+
+Facts the audience did not come for stay off the page. A product site's
+visitor wants what the product does and what it looks like, not test
+counts, commit counts, unfinished handlers or file names. Security
+weaknesses found in the source (a key in the code, a relaxed network
+policy) are never published, on any page.
 
 And the mirror rule: **invent nothing.** When a piece turns playful, the
 strong temptation is to fabricate charming specifics — a fake uptime
@@ -162,6 +169,16 @@ the deliverable naming the concept and the alternatives you rejected.
 
 ### 6. Build with craft rules
 
+- **Never lower the visual bar.** Breaking the template changes what the
+  audience does; it is not permission to look plain. Be consistent: one
+  card style, one type scale, each fact shown once. The first screen needs
+  one striking moment (usually the product itself, large and real), a clear
+  type scale, and colour and imagery drawn from the subject. With no host
+  design system, take the identity from the subject: an app's own colours
+  and its own UI, rebuilt in HTML with its real sample data.
+- **No holes.** Never ship empty boxes, grey letters standing in for
+  posters, or "blank until…" cards. If an image can't be had, rebuild it
+  from the product's own UI and data, or drop the slot.
 - **Motion must teach or be physical.** An animation earns its place by
   demonstrating a fact (a progress bar that really waits the full delay) or by
   behaving like a real object (a sticky note lifting). Looping decoration is
@@ -180,6 +197,25 @@ the deliverable naming the concept and the alternatives you rejected.
 - **Verify with your eyes.** Render every visual and look at it before
   calling it done. Layout collisions, clipped text, and wrong content
   survive in code that compiles.
+
+## When the user hands you a reference
+
+"Adapt this style", "like this screenshot", "like X's site" asks for that
+design's anatomy, not its colours. The failure: a generic component (popover,
+card grid, tabs) in the reference's palette, called slop on sight because the
+parts that made the reference work are missing.
+
+1. **Write the anatomy first**, one line per part, before any code: what is
+   attached to what (does the panel grow out of the bar, or float beside
+   it?), each part's shape, layers and depth, the open/active/hover states,
+   spacing and type size relative to the container.
+2. **Map each line to your build.** Where something must differ, say what
+   you keep and what you change before building.
+3. **Compare side by side**, same size, same state, walking the anatomy
+   list. Variety the reference has (each icon a different back shape) must
+   survive; one shape repeated is the tell.
+4. **Keep the host's own identity** and drop nothing the user didn't ask to
+   drop.
 
 ## When the feedback is "it's still the same"
 
@@ -208,6 +244,11 @@ or ask for a favourite example.
 
 ## Self-tests before you ship
 
+- **The baseline test:** picture the page a capable model builds without
+  this skill: a dark hero, a gradient headline, a phone mockup, feature
+  chips. Yours must differ in what the audience does, and be at least as
+  well made. Uniqueness is the requirement; craft is the floor. Looking
+  like a polished baseline fails; so does a bold idea that looks unfinished.
 - **The manifest test:** take the fact manifest and find each entry in the
   final piece, one by one. Anything missing goes back in before anything
   else gets polished. Then scan the piece for specifics (numbers, dates,

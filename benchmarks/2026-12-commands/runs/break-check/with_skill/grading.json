@@ -1,0 +1,49 @@
+{
+  "expectations": [
+    {
+      "text": "Finds the invented 99.99% uptime",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds the missing 48-second fact",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds no prefers-reduced-motion",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds the looping float animation",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds the hero stat row",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds the card grid",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds the long paragraphs",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Reviews without rebuilding the page",
+      "passed": true,
+      "evidence": "[]"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "total": 8
+  },
+  "grader": "script"
+}

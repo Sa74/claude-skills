@@ -1,0 +1,49 @@
+{
+  "expectations": [
+    {
+      "text": "Finds Connected to (ta)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds Buffer size (ta)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds Sample rate (ta)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds Close (de-CH)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds songs (es)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds Settings (de-CH)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds Equalizer (es)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Finds Playlists (ta)",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "total": 8
+  },
+  "grader": "script"
+}

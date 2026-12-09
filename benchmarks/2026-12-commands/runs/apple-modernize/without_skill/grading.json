@@ -1,0 +1,49 @@
+{
+  "expectations": [
+    {
+      "text": "Builds",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No deprecation warnings",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "@Observable replaces ObservableObject/@Published",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "unarchiveObject(with:) replaced",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "async URLSession replaces dataTask + completion",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No DispatchQueue",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Debounce kept without a $query pipeline",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Explains every change",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "total": 8
+  },
+  "grader": "script"
+}

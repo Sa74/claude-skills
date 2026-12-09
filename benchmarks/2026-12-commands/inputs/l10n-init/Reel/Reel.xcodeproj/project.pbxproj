@@ -1,0 +1,18 @@
+// !$*UTF8*$!
+{
+	objects = {
+		8F1A2B3C4D5E6F7081920A1B /* Project object */ = {
+			isa = PBXProject;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				de,
+				ta,
+			);
+			mainGroup = 8F1A2B3C4D5E6F7081920A1C;
+		};
+	};
+	rootObject = 8F1A2B3C4D5E6F7081920A1B /* Project object */;
+}

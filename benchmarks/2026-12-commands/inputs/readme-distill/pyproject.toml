@@ -1,0 +1,9 @@
+[project]
+name = "stamp"
+version = "0.4.2"
+description = "Prefix every line of a stream with a timestamp."
+license = "MIT"
+requires-python = ">=3.9"
+
+[project.scripts]
+stamp = "stamp.cli:main"
