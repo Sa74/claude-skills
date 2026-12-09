@@ -58,21 +58,22 @@ Wiktionary, Tamil row of Translations. Checked December 2026.
 | trailer (film) | முன்னோட்டம் | டிரெய்லர் | TW (clip shown before a film's release). TL has only an older sense |
 | search | தேடு / தேடவும் | சர்ச் | TW, TL, EW (under "look for") |
 | results | முடிவுகள் | ரிசல்ட்ஸ் | TL முடிவு, sense "result" |
+| trending (a ranked list for a time window) | முன்னணி | ட்ரெண்டிங் | Owner's choice, 2026-12-09: முன் + அணி, "front rank"; names a ranking, and the screen gives the window (Today / This Week). Considered: பேசப்படும் ("being talked about"), plainer |
 | recent, latest | அண்மைய | லேட்டஸ்ட் | TW, TL அண்மை (recency). Prefer it to சமீபத்திய: TL marks சமீபம் as Sanskrit |
 | main, top (as in "top results") | முதன்மை | டாப் | TW, TL. Not உச்சி (a physical peak) |
 | television | தொலைக்காட்சி | டிவி | TW, EW |
 | film, movie | திரைப்படம் | சினிமா, மூவி | TW, EW |
-| series, TV shows | தொடர்கள் | சீரிஸ் | TL தொடர் (series, row); everyday usage for TV serials. Add தொலைக்காட்சி only where films and series aren't side by side |
+| series, TV shows | தொலைக்காட்சித் தொடர்கள் / தொடர்கள் | சீரிஸ் | TL தொடர் (series, row). The full form first; தொடர்கள் alone only when the full form doesn't fit and films and series sit side by side |
 | people | மக்கள் | பீப்பிள் | TW, TL, native |
 | error | பிழை / தவறு | எரர் | TW, TL, EW |
 | share | பகிர் | ஷேர் | EW, TL |
 
-Loanwords by the same sources (usable, but prefer a native word where one
-fits): நபர் "person" (Persian or Arabic), ரத்து "cancel" (Persian or Arabic).
-Sanskrit-derived per TL: பிரபலம் "popular", முக்கியம், சமீபம். Use the
-native word instead: புகழ்பெற்ற "popular" (TL புகழ் "fame").
+Loanwords, never used: நபர் "person" (Persian or Arabic; use ஆள்), ரத்து "cancel" (Persian or Arabic; use நீக்கு or கைவிடு).
+Sanskrit-derived per TL, never used: பிரபலம் "popular" (use புகழ்பெற்ற,
+TL புகழ் "fame"), முக்கியம் (use இன்றியமையாத or தலையாய), சமீபம் (use
+அண்மை).
 
-No dictionary entry yet for trending, done, retry, favourite, see all,
+No dictionary entry yet for done, retry, favourite, see all,
 settings, loading and back (as a button). Find the word Tamil media and apps
 use (`references/languages/ta.md`, "Finding the word"), write it, and list
 it with its source in the reply. Never leave the English word.

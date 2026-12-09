@@ -93,16 +93,17 @@ still be wrong for the app. Know four things about each string first.
    Note styling that changes it (`.textCase(.uppercase)`,
    `minimumScaleFactor`). `scripts/audit.py <project>` lists every key it
    finds in fixed room.
-3. **The reader gets the same meaning, in the fewest words.** Use the
-   everyday word a native speaker uses for this thing in this app, not the
-   formal dictionary phrase. A shorter word is right when the reader
-   understands the same thing in context: in a movie app, Tamil
-   தொடர்கள், Spanish SERIES and German SERIEN already mean TV series, so
-   "TV" adds length, not meaning. Leaving a word out is wrong only when
-   the reader would then understand something different. Never abbreviate
-   with a full stop, never shorten by transliterating. If nothing fits,
-   say so with the room it has and ask: a shorter source, or a layout
-   change.
+3. **The best word first; shorten only to fit.** Write the best word for
+   the meaning, in the language's own register (for Tamil, the proper and
+   literary word, even when another is more common). Only when it does not
+   fit its room, use a shorter form that the reader understands the same
+   way in context: in a movie app, Tamil தொடர்கள், Spanish SERIES and
+   German SERIEN already mean TV series. The shorter form follows the same
+   rules as the first choice (for Tamil, proper Tamil, nothing borrowed).
+   Never drop a word if the reader would then understand something
+   different, never abbreviate with a full stop, never shorten by
+   transliterating. If nothing fits, say so with the room it has and ask:
+   a shorter source, or a layout change.
 4. **See it.** A fixed-room label is checked only when you have seen it on
    screen in every target locale: launch with `-AppleLanguages "(ta)"`,
    scroll, switch tabs, open the screen it lives on. Character counts are a

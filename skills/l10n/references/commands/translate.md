@@ -16,9 +16,10 @@ Translate one string file into one or more locales, fitted to the app.
 3. **Translate** to the rules: the app's subject vocabulary; Tamil with no
    transliteration, only Tamil script and sourced words; German compounds and
    Sie; es_ES *usted* in system UI, es_419 neutral; specifiers kept and made
-   positional when word order changes; CLDR plural forms. Fit each
-   fixed-room label with the everyday word the reader understands the same
-   way. Names and brands stay in Latin letters.
+   positional when word order changes; CLDR plural forms. Write the best
+   word first; only a label that does not fit gets a shorter word with the
+   same meaning, under the same rules. Names and brands stay in Latin
+   letters.
 4. **No dictionary word** (ta.md "Finding the word"): find the word native
    media and apps use, write it, and list it in the reply with its source
    and alternatives. Never leave the English word, never invent one.

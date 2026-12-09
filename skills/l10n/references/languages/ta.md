@@ -1,6 +1,9 @@
 # Tamil (ta, ta_IN, ta_LK)
 
-Classical Tamil (செந்தமிழ்) only. ta_LK shares ta_IN; flag Sri Lankan idiom
+Classical Tamil (செந்தமிழ்) only: the proper and literary word wins over
+the popular one, and a poetic one is welcome. Nothing borrowed: no
+Sanskrit-derived, Persian, Arabic or English words, even when people use
+them more. ta_LK shares ta_IN; flag Sri Lankan idiom
 where it differs. Address the user as நீங்கள் (never நீ): „உங்கள்
 அமைப்புகளைச் சரிபார்க்கவும்". Tamil has no case.
 
@@ -25,8 +28,9 @@ Every Tamil word comes from a published source:
   other subjects give other senses ("kernel" in Agriculture is a grain).
 - **Lexicon**: University of Madras Tamil Lexicon.
 - **Wiktionary**: ta.wiktionary.org.
-- **Usage**: Tamil newspapers, television and widely used apps, for
-  everyday words the dictionaries list in another sense. Name where.
+- **Usage**: Tamil literature, newspapers and television, for a word the
+  dictionaries list in another sense. Name where. Usage proves a word
+  exists, not that it is right.
 - **Composed**: a phrase of real words, e.g. ஒலிச்சாதனம் = ஒலி (audio) +
   சாதனம் (device), or இந்த வாரம் for "this week".
 
@@ -36,22 +40,36 @@ Every English word that is not a name or brand has a real Tamil word or
 phrase. Find it; never stop at "no source":
 
 1. Look in the glossary, then TVA, the Lexicon, Wiktionary, then usage.
-2. Prefer the native Tamil word to a Sanskrit-derived or Persian one when
-   both exist: புகழ்பெற்ற over பிரபல for "popular", அண்மைய over
-   சமீபத்திய for "latest".
-3. Prefer the everyday word to the formal one, and the shorter one when it
-   means the same to the reader in this app (SKILL.md "Fit the app").
-4. Check what a general reader hears first (below).
-5. Write the best word into the file. In your reply, list each word you
-   chose with less than a dictionary source: its source, one or two
-   alternatives, and what each one sounds like to a general reader, so the
-   user can swap it.
+2. Only native Tamil words. Never a Sanskrit-derived, Persian or Arabic
+   loanword, even a common one: புகழ்பெற்ற, never பிரபல, for "popular";
+   அண்மைய, never சமீபத்திய, for "latest"; ஆள், never நபர்,
+   for "person". The glossary and the Lexicon mark loanwords.
+3. Choose the best word: the proper, literary one, even if a plainer word
+   is more popular. Only when it does not fit its room (SKILL.md "Fit the
+   app"), use a shorter native word with the same meaning.
+4. **Weigh the candidates against the app, not against English.** For a
+   term with no dictionary entry, find two or three native candidates and
+   judge each one on:
+   - **what the feature does here:** read the code or the API it calls.
+     "Trending" in a movie app is a ranked list for today or this week,
+     so முன்னணி ("front rank") names it, even though "leading" and
+     "trending" differ in English;
+   - **its meaning in Tamil,** never the English gloss of it;
+   - **what a general reader hears first** (below), and whether the
+     screen around it settles the doubt (a Today / This Week switch above
+     a header gives the "now");
+   - **register:** the proper, literary word wins;
+   - **room:** whether it fits.
+5. Write the strongest into the file. In your reply, show the comparison
+   for each such term: a small table of the candidates and the five points
+   above, and which one you wrote. The user decides; add their choice to
+   the project glossary so the next run doesn't decide again.
 
 Never:
 - an English word inside a Tamil string, in Latin or Tamil letters (names
   and brands excepted);
-- a new compound nobody uses; a real word that means something else
-  ("leading" for "trending").
+- a new compound nobody uses; a word whose Tamil meaning differs from what
+  the feature does in this app.
 
 ## What a reader hears first
 
@@ -94,7 +112,8 @@ Tamil letters, is a hard failure.
 - A label colon: drop it when the label stands alone (ஒலியளவு), keep it
   before a value (ஒலியளவு: 50%).
 - Length budget +60%: Tamil glyphs are wider and taller. In fixed room, see
-  it on screen (SKILL.md "Fit the app"). Use the everyday short form when
-  it carries the meaning: தொடர்கள் for "TV shows" next to a films
-  section; தொலைக்காட்சித் தொடர்கள் is the formal form, for free room only.
+  it on screen (SKILL.md "Fit the app"). Write the full proper form
+  first (தொலைக்காட்சித் தொடர்கள் for "TV shows"); shorten to a native
+  short form (தொடர்கள், next to a films section) only when it does not
+  fit.
 - Accessibility text in natural speech: "50 percent" is "50 விழுக்காடு".

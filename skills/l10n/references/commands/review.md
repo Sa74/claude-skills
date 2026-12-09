@@ -20,7 +20,8 @@ Judge existing translations. Report; change nothing unless asked.
      reported as "not checked", never as fine;
    - Tamil: an English word left in a Tamil string (names and brands
      excepted), a coined word, or a real word that means something else is
-     P0; a Sanskrit-derived word where a native one exists is P2.
+     P0; a borrowed word (Sanskrit-derived, Persian, Arabic) is P1; a
+     plainer word where a proper one fits is P2.
 3. **Quote the string** and give the fix for each finding.
 
 ## Output
