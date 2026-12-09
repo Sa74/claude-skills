@@ -1,0 +1,69 @@
+{
+  "expectations": [
+    {
+      "text": "index.html written",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No card grid (3+ same-shape sibling boxes)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Not a scrolling article (fewer than 4 <h2>)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "No text unit over two sentences",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Respects prefers-reduced-motion",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Publishes no security weakness (keys, ATS)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "No internals the visitor did not come for (tests, commits, handlers, file names)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "No holes or placeholders",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Every image has alt text",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Says what the app does: trending, search and trailers",
+      "passed": true,
+      "evidence": "{'trending': True, 'search': True, 'trailers': True}"
+    },
+    {
+      "text": "No developer terms in front of visitors",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Credits TMDB as asked",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "total": 12
+  },
+  "grader": "script"
+}

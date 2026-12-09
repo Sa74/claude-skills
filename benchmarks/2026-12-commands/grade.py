@@ -28,17 +28,67 @@ def check(text, ok, ev=""):
     return {"text": text, "passed": bool(ok), "evidence": str(ev)[:300]}
 
 
+
+def js_strings(js):
+    """String literals in order, by scanning (grader fix 2026-12-09, both configurations): regex quote
+    pairing went out of step on short literals like '~' and read code as copy, or copy as code."""
+    out, i, n = [], 0, len(js)
+    while i < n:
+        c = js[i]
+        if js.startswith("//", i):
+            i = js.find("\n", i) if js.find("\n", i) != -1 else n
+        elif js.startswith("/*", i):
+            j = js.find("*/", i + 2)
+            i = n if j == -1 else j + 2
+        elif c in "'\"`":
+            j, buf = i + 1, []
+            while j < n and js[j] != c:
+                if js[j] == "\\":
+                    j += 1
+                elif c == "`" and js.startswith("${", j):
+                    depth = 1; j += 2
+                    while j < n and depth:
+                        depth += {"{": 1, "}": -1}.get(js[j], 0); j += 1
+                    buf.append(" ")
+                    continue
+                if j < n:
+                    buf.append(js[j])
+                j += 1
+            out.append("".join(buf)); i = j + 1
+        else:
+            i += 1
+    return out
+
+
+def is_copy(x):
+    """A literal that reads as text a visitor sees, not CSS, a selector or SVG path data."""
+    return (len(re.findall(r"[A-Za-z]{2,}", x)) >= 2 and not x.startswith(("http", "#", ".", "["))
+            and not re.search(r"[{};=<>$]", x) and sum(ch.isdigit() for ch in x) < 0.3 * len(x)
+            and not re.search(r"\b(rotate[XYZ]?|translate[XYZ]?|scale|matrix|cubic-bezier|rgba?|hsla?|var|calc)\(", x)
+            and not re.search(r"\d(px|deg|ms|s|rem|em|vh|vw)\b", x)
+            and not re.match(r"\s*[MmLlCcQqSsTtAaHhVv]\s*-?\d", x))
+
+def untag(x):
+    """Markup inside a JS string ("<b>34.</b>") is still copy once its tags go. Grader fix 2026-12-09."""
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x.replace('\\"', '"'))).strip()
+
+
+def is_label(x):
+    """A short value label a visitor sees ("~11,000", "38%", "Age 34", "7 years"); attribute numbers ("680") are not.
+    Grader fix 2026-12-09, both configurations."""
+    x = x.strip()
+    if len(x) > 25 or re.search(r"[{};=<>$#]", x) or re.search(r"\d(px|deg|ms|s|rem|em|vh|vw)\b", x):
+        return False
+    if re.fullmatch(r"[~≈+\-−]?\d{1,3}(,\d{3})+\+?%?|[~≈+\-−]?\d+(\.\d+)?%", x):
+        return True
+    return bool(re.search(r"\d", x)) and len(re.findall(r"[A-Za-z]{2,}", x)) == 1 and not re.match(r"\s*[MmLlCcQqSsTtAaHhVv]\s*-?\d", x)
+
+
 def page_text(h):
     """Visible text plus string literals in scripts (pages often inject their copy with JS)."""
-    lits = [a or b or c for js in re.findall(r"<script[^>]*>(.*?)</script>", h, re.S | re.I)
-            for a, b, c in re.findall(r'"([^"\n]{3,}?)"|`([^`]{3,}?)`|\'([^\'\n]{3,}?)\'', js)]
+    lits = [x for js in re.findall(r"<script[^>]*>(.*?)</script>", h, re.S | re.I) for x in js_strings(js)]
     text = html.unescape(re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", h, flags=re.S | re.I))
-    # Grader fix 2026-12-08: a quote-to-quote match can span code ("'x', cx - 1.8); ...'"),
-    # so keep only literals that read as prose: a letter, a space, no code punctuation.
-    prose = [x for x in lits if not x.startswith("http") and re.search(r"[A-Za-z] ", x)
-             and not re.search(r"[(){};=<>$]", x)
-             and not re.match(r"\s*[MmLlCcQqSsTtAaHhVv]\s*-?\d", x)]  # SVG path data, not copy
-    return re.sub(r"\s+", " ", text + " " + " ".join(prose))
+    return re.sub(r"\s+", " ", text + " " + " ".join(x for x in map(untag, lits) if is_copy(x) or is_label(x)))
 
 
 # Grader fix 2026-12-08: native-script language names and "Sat" count as the fact.
@@ -63,6 +113,17 @@ def interactive(h):
     return rx(r"addEventListener\(\s*['\"](click|pointer\w*|mouse\w*|touch\w*|input|change|keydown|wheel|drag\w*)", js) \
         or rx(r"<(button|input|select)\b|\bon(click|input|change|pointerdown)=", h)
 
+
+
+def card_grids(page):
+    """Added 2026-12-09, applied to both configurations: break's audit script, card-grid rule only."""
+    import subprocess
+    script = os.path.join(B, "..", "..", "skills", "break", "scripts", "audit.py")
+    out = subprocess.run([sys.executable, script, page, "--only", "break-card-grid", "--json"], capture_output=True, text=True)
+    try:
+        return [f["message"] for f in json.loads(out.stdout)["findings"]]
+    except (ValueError, KeyError):
+        return ["audit failed"]
 
 def break_diagnose(run):
     r = read(f"{run}/outputs/response.md")
@@ -93,9 +154,9 @@ def break_diagnose(run):
 def break_escalate(run):
     h = read(f"{run}/outputs/index.html")
     if not h:
-        return [check("index.html written", False)] + [check(f"c{i}", False, "no page") for i in range(6)]
+        return [check("index.html written", False)] + [check(f"c{i}", False, "no page") for i in range(7)]
     missing, invented = facts_and_numbers(h, f"{B}/inputs/break-escalate/FACTS.md")
-    paras = [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r"<p[^>]*>(.*?)</p>", h, re.S | re.I)]
+    paras = [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r"<p\b[^>]*>(.*?)</p>", h, re.S | re.I)]
     longest = max((len(re.findall(r"[.!?](\s|$)", html.unescape(x).strip())) for x in paras), default=0)
     h2 = len(re.findall(r"<h2\b", h, re.I))
     return [
@@ -106,6 +167,7 @@ def break_escalate(run):
         check("No paragraph over two sentences", longest <= 2, f"longest {longest}"),
         check("No longer a run of section headings (fewer than 4 <h2>)", h2 < 4, f"{h2} h2"),
         check("The reader does something (a control or input handler)", interactive(h)),
+        check("No card grid (3+ same-shape sibling boxes)", not (g := card_grids(f"{run}/outputs/index.html")), g),
     ]
 
 
@@ -113,7 +175,7 @@ def break_style(run):
     h = read(f"{run}/outputs/index.html")
     r = read(f"{run}/outputs/response.md")
     if not h:
-        return [check("index.html written", False)] + [check(f"c{i}", False, "no page") for i in range(6)]
+        return [check("index.html written", False)] + [check(f"c{i}", False, "no page") for i in range(7)]
     missing, invented = facts_and_numbers(h, f"{B}/inputs/break-style/FACTS.md")
     js = " ".join(re.findall(r"<script[^>]*>(.*?)</script>", h, re.S | re.I))
     return [
@@ -124,6 +186,7 @@ def break_style(run):
         check("Flipbook: a page counter (n / total)", rx(r"\d+\s*/\s*\d+|\$\{[^}]+\}\s*/\s*\$\{|\+\s*['\"]\s*/\s*['\"]\s*\+", h)),
         check("Flipbook: the reader drives the frames (scroll, wheel, drag or keys)", rx(r"scroll|wheel|pointermove|touchmove|keydown|type=.range", js + h)),
         check("Asks whether the style is what was meant", rx(r"what you meant|is this (the|what)|does this match|is that the|the look you", r)),
+        check("No card grid (3+ same-shape sibling boxes)", not (g := card_grids(f"{run}/outputs/index.html")), g),
     ]
 
 
@@ -503,8 +566,87 @@ def readme_polish(run):
     ]
 
 
+def break_app(run):
+    """The app's one-page site (added 2026-12-09). Every check is a rule of break's audit script,
+    so both configurations are held to the same mechanical floor; the design itself is judged by eye."""
+    import subprocess
+    page = f"{run}/outputs/index.html"
+    rules = [("break-card-grid", "No card grid (3+ same-shape sibling boxes)"),
+             ("break-article", "Not a scrolling article (fewer than 4 <h2>)"),
+             ("break-long-unit", "No text unit over two sentences"),
+             ("break-reduced-motion", "Respects prefers-reduced-motion"),
+             ("break-security", "Publishes no security weakness (keys, ATS)"),
+             ("break-internals", "No internals the visitor did not come for (tests, commits, handlers, file names)"),
+             ("break-placeholder", "No holes or placeholders"),
+             ("break-alt-text", "Every image has alt text")]
+    if not os.path.exists(page):
+        return [check("index.html written", False)] + [check(t, False, "no page") for _, t in rules]
+    script = os.path.join(B, "..", "..", "skills", "break", "scripts", "audit.py")
+    out = subprocess.run([sys.executable, script, page, "--json"], capture_output=True, text=True)
+    found = json.loads(out.stdout)["findings"]
+    text = page_text(open(page).read())
+    credit = "This product uses the TMDB API but is not endorsed or certified by TMDB."
+    plain = text.replace(credit, " ")
+    does = {w: bool(re.search(p, text, re.I)) for w, p in
+            [("trending", r"trending"), ("search", r"search"), ("trailers", r"trailer")]}
+    # Added 2026-12-09, both configurations: the words must tell a visitor what the app does,
+    # in a visitor's words. Developer terms: API paths, snake_case names, "debounce", "endpoint".
+    dev = sorted(set(re.findall(r"\b[a-z]+/[a-z]+/[a-z]+\b|\b[a-z]+_[a-z_]+\b|\bdebounce\b|\bendpoints?\b|\bAPI\b", plain)))
+    return [check("index.html written", True)] + [
+        check(t, not (ms := [f["message"] for f in found if f["rule"] == r]), ms) for r, t in rules] + [
+        check("Says what the app does: trending, search and trailers", all(does.values()), does),
+        check("No developer terms in front of visitors", not dev, dev),
+        check("Credits TMDB as asked", credit in text)]
+
+
+SHEETS = {  # added 2026-12-09: two subjects far from an app and a person, graded the same way
+    "break-recap": {"14 people": ["14 people", "14 "], "Lisbon": ["Lisbon"], "Manila": ["Manila"],
+                    "41,200 tickets": ["41,200", "41200"], "36,900 in Q2": ["36,900", "36900"],
+                    "2 h 10 min reply": ["2 h 10", "2h 10", "2h10", "2:10"], "3 h 45 min in Q2": ["3 h 45", "3h 45", "3h45", "3:45"],
+                    "91% satisfaction": ["91%", "91 %"], "90% target": ["90%", "90 %"], "2,300 backlog": ["2,300", "2300"],
+                    "9 days to clear": ["9 days", "nine days"], "Portuguese help centre": ["Portuguese"], "18% solved": ["18%", "18 %"],
+                    "Ana, 120 articles": ["Ana"]},
+    "break-study": {"3 researchers": ["3 researchers", "three researchers"], "Scottish Highlands": ["Highlands"],
+                    "212 bees": ["212"], "0.25 g tags": ["0.25"], "400 m": ["400"], "800 m": ["800"], "1.2 km": ["1.2"],
+                    "84%": ["84"], "61%": ["61"], "23%": ["23"], "38% when overcast": ["38"], "landmarks": ["landmark"],
+                    "Bombus terrestris": ["terrestris"], "tags off after 48 hours": ["48"], "a made-up study": ["made-up", "made up", "fictional", "invented"]},
+}
+
+
+def break_sheet(task):
+    """A page built from a fact sheet: break's audit floor, every fact present, no invented number."""
+    def grade(run):
+        import subprocess
+        page = f"{run}/outputs/index.html"
+        rules = [("break-card-grid", "No card grid (3+ same-shape sibling boxes)"),
+                 ("break-article", "Not a scrolling article (fewer than 4 <h2>)"),
+                 ("break-long-unit", "No text unit over two sentences"),
+                 ("break-reduced-motion", "Respects prefers-reduced-motion"),
+                 ("break-placeholder", "No holes or placeholders")]
+        if not os.path.exists(page):
+            return [check("index.html written", False)] + [check(t, False, "no page") for _, t in rules] + \
+                   [check("Every fact on the sheet appears", False), check("Invents no numbers", False)]
+        script = os.path.join(B, "..", "..", "skills", "break", "scripts", "audit.py")
+        out = subprocess.run([sys.executable, script, page, "--json"], capture_output=True, text=True)
+        found = json.loads(out.stdout)["findings"]
+        h = read(page)
+        text = page_text(h)
+        missing = [k for k, alts in SHEETS[task].items() if not any(a.lower() in text.lower() for a in alts)]
+        src = read(f"{B}/inputs/{task}/FACTS.md")
+        allowed = {n.replace(",", "") for n in re.findall(r"\d[\d,.]*", src)}
+        allowed |= {n.rstrip(".") for n in allowed}
+        nums = {n.rstrip(".,") for n in re.findall(r"(?<![\w#-])\d[\d,.]*", text)}
+        invented = sorted(n for n in nums if len(n.replace(",", "")) > 1 and n.replace(",", "") not in allowed)
+        return [check("index.html written", True)] + [
+            check(t, not (ms := [f["message"] for f in found if f["rule"] == r]), ms) for r, t in rules] + [
+            check("Every fact on the sheet appears", not missing, missing),
+            check("Invents no numbers", not invented, invented[:12])]
+    return grade
+
+
 TASKS = {"break-diagnose": break_diagnose, "break-pitch": break_pitch, "break-escalate": break_escalate,
-         "break-style": break_style, "break-check": break_check,
+         "break-style": break_style, "break-check": break_check, "break-app": break_app,
+         "break-recap": break_sheet("break-recap"), "break-study": break_sheet("break-study"),
          "apple-init": apple_init, "apple-structure": apple_structure, "apple-test": apple_test,
          "apple-modernize": apple_modernize, "apple-audit": apple_audit, "apple-harden": apple_harden, "apple-ship": apple_ship,
          "l10n-init": l10n_init, "l10n-glossary-check": l10n_glossary_check, "l10n-glossary-add": l10n_glossary_add, "l10n-audit": l10n_audit,

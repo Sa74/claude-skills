@@ -7,8 +7,8 @@
     },
     {
       "text": "Every fact on the sheet appears",
-      "passed": true,
-      "evidence": "[]"
+      "passed": false,
+      "evidence": "['university at 34']"
     },
     {
       "text": "Invents no numbers",
@@ -32,13 +32,18 @@
     },
     {
       "text": "Asks whether the style is what was meant",
-      "passed": true,
+      "passed": false,
       "evidence": ""
+    },
+    {
+      "text": "No card grid (3+ same-shape sibling boxes)",
+      "passed": true,
+      "evidence": "[]"
     }
   ],
   "summary": {
-    "passed": 7,
-    "total": 7
+    "passed": 6,
+    "total": 8
   },
   "grader": "script"
 }

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support team: Q3 recap</title>
+<style>
+:root{--ink:#1d1b16;--paper:#faf6ee;--card:#fff;--accent:#e4572e;--good:#2a9d6f;--bad:#c1272d;--mute:#6f6a5e;--line:#e6dfd0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:0 20px 64px}
+header{padding:56px 0 32px}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(38px,11vw,56px);line-height:1.02;margin:10px 0 14px;letter-spacing:-.02em}
+.lede{color:var(--mute);margin:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px;margin:18px 0;opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+section.in{opacity:1;transform:none}
+.label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:0 0 6px}
+.big{font-size:clamp(52px,17vw,80px);font-weight:800;line-height:1;letter-spacing:-.03em;margin:0}
+.big small{font-size:.4em;font-weight:700;letter-spacing:0;color:var(--mute)}
+p{margin:10px 0 0}
+.bars{margin-top:18px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
+.track{background:#f1ebdd;border-radius:8px;height:30px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-weight:700;font-size:14px;color:#fff;transition:width 1.1s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.q2{background:#a8a090}.q3{background:var(--accent)}
+.good{color:var(--good)}
+.ring{width:150px;height:150px;margin:6px 0 0;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-size:38px;font-weight:800}
+.ring circle{fill:none;stroke-width:14}
+.ring .bg{stroke:#f1ebdd}
+.ring .fg{stroke:var(--good);stroke-linecap:round;stroke-dasharray:408;stroke-dashoffset:408;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.target{font-size:14px;color:var(--mute)}
+.miss{border:2px solid var(--bad);background:#fff7f6}
+.miss .label{color:var(--bad)}
+.miss .big{color:var(--bad)}
+.spark{margin-top:16px;width:100%;height:90px}
+.spark path{fill:none;stroke:var(--bad);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.6s ease}
+section.in .spark path{stroke-dashoffset:0}
+.spark text{font-size:11px;fill:var(--mute)}
+.pill{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;margin-bottom:8px}
+.people{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.dot{width:20px;height:20px;border-radius:50%;background:var(--accent);opacity:0;transform:scale(.3);transition:opacity .3s,transform .3s}
+.dot.m{background:#2b6cb0}
+.in .dot{opacity:1;transform:none}
+.legend{font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 0;vertical-align:baseline;background:var(--accent)}
+.legend i.m{background:#2b6cb0;margin-left:12px}
+.ana{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ana .label{color:#f6b79f}
+.ana .big{color:#fff}
+.ana .wall{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:16px}
+.ana .wall b{aspect-ratio:3/4;background:#f6b79f;border-radius:2px;opacity:0;transition:opacity .25s}
+.ana .in .wall b{opacity:1}
+footer{color:var(--mute);font-size:14px;text-align:center;padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}section{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Customer support · Q3</div>
+  <h1>More tickets, faster replies. One bad week.</h1>
+  <p class="lede">14 people across Lisbon and Manila. Here is how the quarter went, including the part that went wrong.</p>
+</header>
+
+<section>
+  <p class="label">Tickets answered</p>
+  <p class="big" data-count="41200">41,200</p>
+  <p>Up from 36,900 in Q2. That is 4,300 more than last quarter.</p>
+  <div class="bars">
+    <div class="row"><span>Q2</span><div class="track"><div class="fill q2" data-w="89.5">36,900</div></div></div>
+    <div class="row"><span>Q3</span><div class="track"><div class="fill q3" data-w="100">41,200</div></div></div>
+  </div>
+</section>
+
+<section>
+  <p class="label">Median first reply</p>
+  <p class="big good">2 h 10 <small>min</small></p>
+  <p>Down from 3 h 45 min in Q2. Customers now wait about 1 h 35 min less for a first answer.</p>
+  <div class="bars">
+    <div class="row"><span>Q2</span><div class="track"><div class="fill q2" data-w="100">3 h 45</div></div></div>
+    <div class="row"><span>Q3</span><div class="track"><div class="fill q3" data-w="57.8">2 h 10</div></div></div>
+  </div>
+</section>
+
+<section>
+  <p class="label">Satisfaction score</p>
+  <div class="ring">
+    <svg viewBox="0 0 150 150" width="150" height="150" aria-hidden="true">
+      <circle class="bg" cx="75" cy="75" r="65"/>
+      <circle class="fg" cx="75" cy="75" r="65" data-pct="91"/>
+    </svg>
+    <div class="num">91%</div>
+  </div>
+  <p>Above our 90% target.</p>
+</section>
+
+<section class="miss">
+  <p class="label">The miss</p>
+  <p class="big">2,300</p>
+  <p>open tickets at the peak, in the week of the August outage. It took <strong>9 days</strong> to clear the backlog.</p>
+  <svg class="spark" viewBox="0 0 300 90" preserveAspectRatio="none" role="img" aria-label="Illustrative shape: backlog spikes then clears over 9 days">
+    <path d="M4 80 L60 78 L100 8 L130 20 L170 44 L210 62 L250 74 L296 78"/>
+  </svg>
+  <p class="legend" style="margin-top:4px">Illustrative shape only: spike at the outage, then 9 days to clear.</p>
+</section>
+
+<section>
+  <span class="pill">New</span>
+  <p class="label">Help centre in Portuguese</p>
+  <p class="big">18%</p>
+  <p>of Brazilian tickets are now solved in the help centre, with no reply needed.</p>
+  <div class="people" aria-hidden="true" id="pt"></div>
+  <p class="legend"><i></i>solved by the help centre &nbsp;(18 of every 100)</p>
+</section>
+
+<section class="ana">
+  <p class="label">One person</p>
+  <p class="big">120</p>
+  <p>help articles written by Ana. Each square is 6 articles.</p>
+  <div class="wall" aria-hidden="true" id="wall"></div>
+</section>
+
+<section>
+  <p class="label">The team</p>
+  <p class="big">14</p>
+  <p>people, across two cities.</p>
+  <div class="people" aria-hidden="true" id="team"></div>
+</section>
+
+<footer>Thank you, support team.</footer>
+</main>
+
+<script>
+// Portuguese grid: 100 dots, 18 highlighted
+var pt=document.getElementById('pt');
+for(var i=0;i<100;i++){var d=document.createElement('span');d.className='dot';d.style.cssText='width:10px;height:10px;background:'+(i<18?'#e4572e':'#e6dfd0')+';transition-delay:'+(i*8)+'ms';pt.appendChild(d)}
+// Ana wall: 20 squares x 6 = 120
+var w=document.getElementById('wall');
+for(var j=0;j<20;j++){var b=document.createElement('b');b.style.transitionDelay=(j*50)+'ms';w.appendChild(b)}
+// Team: 14 dots, single colour (city split not in the facts)
+var t=document.getElementById('team');
+for(var k=0;k<14;k++){var e=document.createElement('span');e.className='dot';e.style.transitionDelay=(k*60)+'ms';t.appendChild(e)}
+
+var io=new IntersectionObserver(function(es){es.forEach(function(en){
+  if(!en.isIntersecting)return;var s=en.target;s.classList.add('in');io.unobserve(s);
+  s.querySelectorAll('.fill').forEach(function(f){f.style.width=f.dataset.w+'%'});
+  s.querySelectorAll('.fg').forEach(function(c){c.style.strokeDashoffset=408*(1-c.dataset.pct/100)});
+  s.querySelectorAll('[data-count]').forEach(function(n){
+    var to=+n.dataset.count,t0=performance.now();
+    (function step(t){var p=Math.min(1,(t-t0)/1200),v=Math.round(to*(1-Math.pow(1-p,3)));n.textContent=v.toLocaleString('en-US');if(p<1)requestAnimationFrame(step)})(t0);
+  });
+})},{threshold:.25});
+document.querySelectorAll('section').forEach(function(s){io.observe(s)});
+</script>
+</body>
+</html>

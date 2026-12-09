@@ -3,754 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About Mira Haddad: a flipbook</title>
-<meta name="description" content="Mira Haddad, bicycle mechanic turned urban planner in Rotterdam, told as a flipbook.">
+<title>About Mira Haddad</title>
 <style>
-  :root {
-    --desk: #2f2b28;
-    --paper: #f6f0e2;
-    --paper-edge: #e4dac4;
-    --ink: #2b2a33;
-    --ink-soft: #6b6660;
-    --accent: #c8432b;
-    --hand: "Bradley Hand", "Segoe Print", "Marker Felt", "Chalkboard SE", cursive;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    min-height: 100vh;
-    background:
-      radial-gradient(ellipse at 50% 35%, #3d3833 0%, var(--desk) 70%);
-    color: var(--paper);
-    font-family: var(--serif);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 28px 16px 48px;
-  }
-  .masthead {
-    text-align: center;
-    margin-bottom: 18px;
-  }
-  .masthead h1 {
-    margin: 0;
-    font-weight: normal;
-    font-size: 15px;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: #cfc5b3;
-  }
-  .masthead p {
-    margin: 6px 0 0;
-    font-size: 14px;
-    color: #a2998a;
-  }
-
-  /* ---------- the book ---------- */
-  .stage {
-    perspective: 1600px;
-    width: min(94vw, 540px);
-  }
-  .book {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 540 / 560;
-    transform: rotateX(8deg);
-    transform-style: preserve-3d;
-  }
-  /* thickness of pages still to flip (right) and already flipped (left) */
-  .edge {
-    position: absolute;
-    top: 3px;
-    bottom: -3px;
-    background: repeating-linear-gradient(90deg, var(--paper) 0 1px, var(--paper-edge) 1px 2px);
-    border-radius: 2px;
-    transition: width .12s linear;
-  }
-  .edge.right { right: -2px; transform: translateX(100%); border-radius: 0 4px 4px 0; }
-  .edge.left  { left: -2px;  transform: translateX(-100%); border-radius: 4px 0 0 4px; }
-  .binding {
-    position: absolute;
-    left: -10px; top: -4px; bottom: -6px;
-    width: 18px;
-    background: linear-gradient(90deg, #191614, #4a3f36 60%, #2a2420);
-    border-radius: 4px;
-    box-shadow: 0 10px 24px rgba(0,0,0,.45);
-    z-index: 0;
-  }
-  .page, .leaf {
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(90deg, rgba(0,0,0,.07), rgba(0,0,0,0) 7%),
-      var(--paper);
-    color: var(--ink);
-    border-radius: 2px 6px 6px 2px;
-    box-shadow: 0 18px 40px rgba(0,0,0,.45);
-    display: grid;
-    grid-template-rows: 1fr auto;
-    overflow: hidden;
-    backface-visibility: hidden;
-    user-select: none;
-  }
-  .page { z-index: 1; cursor: grab; }
-  .page:active { cursor: grabbing; }
-  .leaf {
-    z-index: 2;
-    transform-origin: left center;
-    pointer-events: none;
-    box-shadow: 0 4px 18px rgba(0,0,0,.25);
-  }
-  .sketch {
-    width: 100%;
-    height: 100%;
-    display: block;
-    padding: 18px 18px 0 26px;
-  }
-  .caption {
-    padding: 6px 28px 34px 34px;
-    min-height: 150px;
-    font-family: var(--hand);
-    font-size: clamp(17px, 3.6vw, 22px);
-    line-height: 1.3;
-  }
-  .caption .big {
-    display: block;
-    font-size: 1.7em;
-    line-height: 1.1;
-    margin-bottom: 4px;
-  }
-  .caption .small {
-    display: block;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: .66em;
-    color: var(--ink-soft);
-    margin-top: 6px;
-  }
-  .caption a { color: var(--accent); }
-  .folio {
-    position: absolute;
-    right: 56px;
-    bottom: 12px;
-    font-family: var(--hand);
-    font-size: 15px;
-    color: var(--ink-soft);
-  }
-  .corner {
-    position: absolute;
-    right: 0; bottom: 0;
-    width: 46px; height: 46px;
-    background: linear-gradient(135deg, transparent 50%, var(--paper-edge) 50%, #d4c8ae);
-    box-shadow: -2px -2px 4px rgba(0,0,0,.08);
-    border-top-left-radius: 4px;
-    opacity: .9;
-  }
-
-  /* ---------- controls ---------- */
-  .controls {
-    margin-top: 26px;
-    width: min(94vw, 540px);
-    display: grid;
-    grid-template-columns: auto auto 1fr auto;
-    gap: 10px;
-    align-items: center;
-  }
-  button {
-    font: inherit;
-    font-size: 15px;
-    color: var(--ink);
-    background: var(--paper);
-    border: 0;
-    border-radius: 999px;
-    padding: 9px 16px;
-    cursor: pointer;
-    box-shadow: 0 3px 0 #bfb39b;
-  }
-  button:active { transform: translateY(2px); box-shadow: 0 1px 0 #bfb39b; }
-  button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible {
-    outline: 3px solid #f0b24a;
-    outline-offset: 3px;
-  }
-  button.riffle { background: var(--accent); color: #fff7ea; box-shadow: 0 3px 0 #8e2c1b; }
-  .thumb {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    color: #a2998a;
-  }
-  .thumb input { width: 100%; accent-color: var(--accent); }
-  .hint {
-    margin: 14px 0 0;
-    font-size: 13px;
-    color: #a2998a;
-    text-align: center;
-    max-width: 540px;
-  }
-  kbd {
-    font-family: inherit;
-    border: 1px solid #6f665b;
-    border-bottom-width: 2px;
-    border-radius: 4px;
-    padding: 0 5px;
-  }
-
-  /* ---------- plain text version ---------- */
-  details {
-    margin-top: 30px;
-    width: min(94vw, 540px);
-    color: #d9d0bf;
-    font-size: 16px;
-    line-height: 1.55;
-  }
-  summary { cursor: pointer; color: #cfc5b3; }
-  details ul { padding-left: 20px; }
-  details a { color: #f0b24a; }
-
-  .sr-only {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-  }
-
-  @media (max-width: 480px) {
-    .controls { grid-template-columns: auto auto auto; }
-    .thumb { grid-column: 1 / -1; grid-row: 2; }
-  }
+:root{--pw:min(40vw,340px);--ph:calc(var(--pw)*1.4);--paper:#fbf5e6;--ink:#2a2118;--accent:#d4572a;--teal:#1f6f78}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#3a2f26;background:radial-gradient(circle at 50% 40%,#5a4636,#2b221b);font-family:Georgia,"Times New Roman",serif;color:var(--ink);overflow-x:hidden}
+.book{position:relative;width:calc(var(--pw)*2);height:var(--ph);perspective:2200px;transition:transform .8s}
+.book.closed{transform:translateX(calc(var(--pw)*-.5))}
+.book.end{transform:translateX(calc(var(--pw)*.5))}
+.leaf{position:absolute;left:50%;top:0;width:var(--pw);height:var(--ph);transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.5,.1,.2,1);cursor:pointer}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);padding:8% 9%;display:flex;flex-direction:column;justify-content:center;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.front{border-radius:2px 10px 10px 2px;background:linear-gradient(90deg,rgba(0,0,0,.14),transparent 9%),var(--paper)}
+.back{transform:rotateY(180deg);border-radius:10px 2px 2px 10px;background:linear-gradient(270deg,rgba(0,0,0,.14),transparent 9%),var(--paper)}
+.cover{background:var(--teal);color:#fff4dc;text-align:center;align-items:center}
+.cover.back{background:var(--teal)}
+.cover.blank{background:var(--teal)}
+.pn{position:absolute;bottom:4%;font-size:.7rem;letter-spacing:.15em;opacity:.5}
+.front .pn{right:9%}.back .pn{left:9%}
+.kick{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 .6em}
+h1,h2{margin:0 0 .4em;line-height:1.05}
+h1{font-size:calc(var(--pw)*.15)}
+h2{font-size:calc(var(--pw)*.09)}
+p{margin:.3em 0;font-size:calc(var(--pw)*.052);line-height:1.45}
+.big{font-size:calc(var(--pw)*.3);font-weight:bold;color:var(--accent);line-height:1;margin:0;font-family:Georgia,serif}
+.big.teal{color:var(--teal)}
+svg{width:100%;height:auto;max-height:40%}
+.wheel{transform-origin:50% 50%;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drop{display:inline-block;animation:drop 3s ease-in-out infinite}
+@keyframes drop{50%{transform:translateY(6px)}}
+.bar{height:14px;background:#e8dcc0;border-radius:7px;margin:.8em 0;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--teal);transform-origin:left;transition:transform 1.4s .8s}
+.leaf:not(.flipped) .bar i{transform:scaleX(1)}
+.leaf.flipped .bar i,.bar.on i{transform:scaleX(.62)}
+.chips span{display:inline-block;border:2px solid var(--ink);border-radius:20px;padding:.2em .8em;margin:.2em .3em .2em 0;font-size:calc(var(--pw)*.05)}
+a{color:var(--accent);font-weight:bold;word-break:break-all}
+.ctl{display:flex;gap:14px;align-items:center;color:#e9dcc2;font:14px system-ui,sans-serif}
+.ctl button{background:#e9dcc2;border:0;border-radius:20px;padding:8px 18px;font:inherit;cursor:pointer;color:#2a2118}
+.ctl button:disabled{opacity:.35;cursor:default}
+.ctl button:focus-visible{outline:3px solid var(--accent)}
+@media(max-width:560px){:root{--pw:44vw}.face{padding:6% 6%}}
+@media(prefers-reduced-motion:reduce){.leaf,.book{transition-duration:.01s}.wheel,.drop{animation:none}}
 </style>
 </head>
 <body>
+<main class="book closed" id="book" aria-label="About Mira Haddad, a flipbook. Use arrow keys or the buttons to turn pages.">
 
-<header class="masthead">
-  <h1>About</h1>
-  <p>A flipbook. Hit riffle, or drag the page to thumb through.</p>
-</header>
-
-<main>
-  <div class="stage">
-    <div class="book" id="book" aria-roledescription="flipbook" aria-label="About Mira Haddad">
-      <div class="edge left" id="edgeLeft" aria-hidden="true"></div>
-      <div class="edge right" id="edgeRight" aria-hidden="true"></div>
-      <div class="binding" aria-hidden="true"></div>
-      <article class="page" id="page" tabindex="0" aria-describedby="flipHelp">
-        <svg class="sketch" viewBox="0 0 400 300" aria-hidden="true"></svg>
-        <div class="caption" aria-live="polite"></div>
-        <span class="folio" aria-hidden="true"></span>
-        <span class="corner" aria-hidden="true"></span>
-      </article>
-    </div>
+<!-- Leaf 1 -->
+<section class="leaf">
+  <div class="face front cover">
+    <p class="kick" style="color:#f4b58f">About</p>
+    <h1>Mira Haddad</h1>
+    <svg viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="#fff4dc" stroke-width="3" stroke-linecap="round"><circle cx="25" cy="52" r="20"/><circle cx="95" cy="52" r="20"/><path d="M25 52 L50 52 L40 26 L72 26 M50 52 L72 26 L95 52 M36 20 L46 20 M70 20 L76 26"/></g></svg>
+    <p>Bicycle mechanic.<br>Urban planner.<br>Rotterdam.</p>
+    <p style="opacity:.7;font-size:.75em;margin-top:1.2em">tap to turn the page</p>
   </div>
-
-  <div class="controls">
-    <button type="button" id="prev" aria-label="Previous page">&#8592;</button>
-    <button type="button" class="riffle" id="riffle" aria-pressed="false">Riffle</button>
-    <label class="thumb">
-      <span>thumb</span>
-      <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Thumb through pages">
-    </label>
-    <button type="button" id="next" aria-label="Next page">&#8594;</button>
+  <div class="face back">
+    <p class="kick">Chapter 1</p>
+    <h2>Spoke &amp; Chain</h2>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><g class="wheel" fill="none" stroke="#2a2118" stroke-width="2"><circle cx="50" cy="50" r="44" stroke-width="4"/><circle cx="50" cy="50" r="5" fill="#d4572a" stroke="none"/><path d="M50 6V94M6 50H94M19 19L81 81M81 19L19 81"/></g></svg>
+    <p>Mira ran a repair workshop called "Spoke &amp; Chain" for <b>7 years</b>.</p>
+    <span class="pn">2</span>
   </div>
-  <p class="hint" id="flipHelp">
-    <kbd>&#8592;</kbd> <kbd>&#8594;</kbd> turn a page, <kbd>space</kbd> riffles.
-    Drag sideways on the page, or scroll over it, to thumb through.
-  </p>
+</section>
 
-  <details>
-    <summary>Read it as plain text</summary>
-    <p>Mira Haddad is a bicycle mechanic turned urban planner. She lives in Rotterdam.</p>
-    <ul>
-      <li>Ran a repair workshop, Spoke &amp; Chain, for 7 years.</li>
-      <li>Fixed roughly 11,000 bikes in that time (her own count).</li>
-      <li>Went back to university at 34 and earned a master's in urban planning from TU Delft.</li>
-      <li>Now works at the city of Rotterdam on cycle-lane design.</li>
-      <li>Her team redesigned 14 junctions in 2025.</li>
-      <li>Cyclist injuries at those junctions fell 38% in the first year (city report).</li>
-      <li>Still repairs bikes for neighbours on Saturday mornings.</li>
-      <li>Speaks Arabic, Dutch and English.</li>
-      <li>Contact: <a href="mailto:mira@example.org">mira@example.org</a></li>
-    </ul>
-  </details>
+<!-- Leaf 2 -->
+<section class="leaf">
+  <div class="face front">
+    <p class="kick">Do the maths</p>
+    <p class="big">~11,000</p>
+    <h2>bikes fixed</h2>
+    <p>That is roughly how many bikes she repaired in those years. It is her own count.</p>
+    <span class="pn">3</span>
+  </div>
+  <div class="face back">
+    <p class="kick">Chapter 2</p>
+    <p class="big teal">34</p>
+    <h2>Back to university</h2>
+    <p>At 34 she went back to school and earned a master's in urban planning from TU Delft.</p>
+    <span class="pn">4</span>
+  </div>
+</section>
+
+<!-- Leaf 3 -->
+<section class="leaf">
+  <div class="face front">
+    <p class="kick">Now</p>
+    <h2>City of Rotterdam</h2>
+    <p>Today she works for the city, designing cycle lanes.</p>
+    <p>The person who spent years fixing what roads do to bikes now helps shape the roads.</p>
+    <span class="pn">5</span>
+  </div>
+  <div class="face back">
+    <p class="kick">2025</p>
+    <p class="big">14</p>
+    <h2>junctions redesigned</h2>
+    <p>Her team redesigned 14 junctions in 2025.</p>
+    <span class="pn">6</span>
+  </div>
+</section>
+
+<!-- Leaf 4 -->
+<section class="leaf">
+  <div class="face front">
+    <p class="kick">The result</p>
+    <p class="big teal">&minus;38%</p>
+    <h2>cyclist injuries</h2>
+    <div class="bar" aria-hidden="true"><i></i></div>
+    <p>At those junctions, in the first year. Source: city report.</p>
+    <span class="pn">7</span>
+  </div>
+  <div class="face back">
+    <p class="kick">Still</p>
+    <h2>Saturday mornings</h2>
+    <p>She still repairs bikes for her neighbours on Saturday mornings.</p>
+    <p><span class="drop">&#128295;</span></p>
+    <span class="pn">8</span>
+  </div>
+</section>
+
+<!-- Leaf 5 -->
+<section class="leaf">
+  <div class="face front">
+    <p class="kick">Languages</p>
+    <h2>She speaks</h2>
+    <div class="chips"><span>Arabic</span><span>Dutch</span><span>English</span></div>
+    <span class="pn">9</span>
+  </div>
+  <div class="face back">
+    <p class="kick">Say hello</p>
+    <h2>Contact</h2>
+    <p><a href="mailto:mira@example.org">mira@example.org</a></p>
+    <span class="pn">10</span>
+  </div>
+</section>
+
+<!-- Leaf 6: back cover -->
+<section class="leaf">
+  <div class="face front cover"><p>The end.<br>See you on two wheels.</p></div>
+  <div class="face back cover blank"></div>
+</section>
+
 </main>
-
-<!-- shared pencil filters: the seed changes every page so lines "boil" like hand-redrawn frames -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <filter id="pencil0" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/>
-      <feDisplacementMap in="SourceGraphic" scale="2.6"/>
-    </filter>
-    <filter id="pencil1" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
-      <feDisplacementMap in="SourceGraphic" scale="2.6"/>
-    </filter>
-    <filter id="pencil2" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13"/>
-      <feDisplacementMap in="SourceGraphic" scale="2.6"/>
-    </filter>
-  </defs>
-</svg>
-
+<div class="ctl">
+  <button id="prev" type="button">&larr; Previous</button>
+  <span id="pos">Cover</span>
+  <button id="next" type="button">Next &rarr;</button>
+</div>
 <script>
-(() => {
-  "use strict";
-
-  const INK = "#2b2a33";
-  const SOFT = "#6b6660";
-  const ACCENT = "#c8432b";
-  const PAPER = "#f6f0e2";
-  const GREEN = "#a9bf8e";
-  const HAND = "'Bradley Hand','Segoe Print','Marker Felt','Chalkboard SE',cursive";
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---------- drawing helpers (return SVG markup) ---------- */
-
-  const deg = (a) => a * Math.PI / 180;
-  const lerp = (a, b, k) => a + (b - a) * k;
-  const fmt = (n) => n.toLocaleString("en-US");
-
-  function text(x, y, s, size = 18, opts = {}) {
-    const anchor = opts.anchor || "middle";
-    const fill = opts.fill || INK;
-    const extra = opts.extra || "";
-    return `<text x="${x}" y="${y}" font-family="${HAND}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" stroke="none" ${extra}>${s}</text>`;
+(function(){
+  var book=document.getElementById('book'),leaves=[].slice.call(book.querySelectorAll('.leaf')),
+      n=leaves.length,cur=0,prev=document.getElementById('prev'),next=document.getElementById('next'),pos=document.getElementById('pos');
+  function render(){
+    leaves.forEach(function(l,i){
+      var f=i<cur;
+      l.classList.toggle('flipped',f);
+      l.style.zIndex=f?i+1:n-i;
+    });
+    book.classList.toggle('closed',cur===0);
+    book.classList.toggle('end',cur===n);
+    prev.disabled=cur===0;next.disabled=cur===n;
+    pos.textContent=cur===0?'Cover':cur===n?'The end':'Page '+(cur*2)+' of '+(n*2-2);
   }
-
-  function wheel(cx, cy, r, rot, spokes = 16) {
-    let out = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${INK}" stroke-width="7"/>`;
-    out += `<circle cx="${cx}" cy="${cy}" r="${r - 7}" fill="none" stroke="${INK}" stroke-width="1.4"/>`;
-    for (let i = 0; i < spokes; i++) {
-      const a = deg(rot + i * 360 / spokes);
-      out += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(a) * (r - 7)}" y2="${cy + Math.sin(a) * (r - 7)}" stroke="${INK}" stroke-width="1.2"/>`;
-    }
-    out += `<circle cx="${cx}" cy="${cy}" r="${Math.max(4, r * 0.08)}" fill="${INK}"/>`;
-    return out;
-  }
-
-  function wrench(cx, cy, angle, len = 78) {
-    return `<g transform="translate(${cx} ${cy}) rotate(${angle})">
-      <line x1="14" y1="0" x2="${len}" y2="0" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>
-      <path d="M 14 -13 A 14 14 0 1 0 14 13" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>
-      <circle cx="${len}" cy="0" r="3" fill="${PAPER}"/>
-    </g>`;
-  }
-
-  function tally(x, y, count) {
-    let out = "";
-    for (let i = 0; i < count; i++) {
-      const group = Math.floor(i / 5);
-      const pos = i % 5;
-      const gx = x + group * 56;
-      if (pos < 4) {
-        out += `<line x1="${gx + pos * 10}" y1="${y}" x2="${gx + pos * 10 + 2}" y2="${y + 34}" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
-      } else {
-        out += `<line x1="${gx - 6}" y1="${y + 26}" x2="${gx + 38}" y2="${y + 6}" stroke="${ACCENT}" stroke-width="2.4" stroke-linecap="round"/>`;
-      }
-    }
-    return out;
-  }
-
-  function bubble(x, y, w, label, tailLeft, rtl) {
-    const h = 44;
-    const tail = tailLeft
-      ? `M ${x + 18} ${y + h} L ${x + 10} ${y + h + 16} L ${x + 34} ${y + h}`
-      : `M ${x + w - 34} ${y + h} L ${x + w - 10} ${y + h + 16} L ${x + w - 18} ${y + h}`;
-    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="${PAPER}" stroke="${INK}" stroke-width="2"/>
-      <path d="${tail}" fill="${PAPER}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
-      ${text(x + w / 2, y + 29, label, 21, { extra: rtl ? 'direction="rtl" unicode-bidi="embed"' : "" })}`;
-  }
-
-  /* ---------- scenes: each returns { draw(i, n), caption(i, n) } over n pages ---------- */
-
-  const scenes = [
-    { // cover
-      n: 2,
-      draw: (i) => wheel(200, 150, 100, i * 11) + text(200, 290, "flip me", 18, { fill: SOFT }),
-      caption: () => `<span class="big">Mira Haddad</span>her story in forty-four pages<span class="small">riffle it, or turn one page at a time</span>`
-    },
-    { // who
-      n: 4,
-      draw: (i) => wheel(200, 150, 100, 22 + i * 11),
-      caption: (i) => {
-        const lines = ["bicycle mechanic", "turned urban planner,", "lives in Rotterdam."];
-        return `<span class="big">Mira Haddad</span>` + lines.slice(0, i).join(" ");
-      }
-    },
-    { // workshop
-      n: 7,
-      draw: (i, n) => {
-        const k = i / (n - 1);
-        const bikes = i === n - 1 ? "~11,000" : fmt(Math.round(11000 * k / 50) * 50);
-        let s = "";
-        // shop sign with awning
-        s += `<rect x="30" y="18" width="340" height="46" rx="4" fill="none" stroke="${INK}" stroke-width="2.4"/>`;
-        s += text(200, 50, "SPOKE &amp; CHAIN", 26, { extra: 'letter-spacing="3"' });
-        let scallop = `M 30 64`;
-        for (let x = 30; x < 370; x += 34) scallop += ` q 17 18 34 0`;
-        s += `<path d="${scallop}" fill="none" stroke="${ACCENT}" stroke-width="2.4"/>`;
-        s += wheel(110, 190, 66, i * 23);
-        s += wrench(110, 190, -40 + i * 14, 70);
-        s += text(222, 116, "years", 15, { anchor: "start", fill: SOFT });
-        s += tally(226, 126, i + 1);
-        s += text(222, 214, "bikes fixed", 15, { anchor: "start", fill: SOFT });
-        s += text(222, 252, bikes, 36, { anchor: "start" });
-        if (i === n - 1) s += text(222, 276, "(her own count)", 14, { anchor: "start", fill: SOFT });
-        return s;
-      },
-      caption: (i, n) => {
-        const yrs = i + 1;
-        const base = `She ran a repair workshop, <b>Spoke &amp; Chain</b>, for ${yrs} year${yrs > 1 ? "s" : ""}`;
-        return i === n - 1
-          ? `${base}, and fixed roughly 11,000 bikes in that time, by her own count.`
-          : `${base}&hellip;`;
-      }
-    },
-    { // back to university
-      n: 5,
-      draw: (i, n) => {
-        const k = i / (n - 1);
-        const x = lerp(50, 300, k);
-        let s = `<line x1="0" y1="250" x2="400" y2="250" stroke="${INK}" stroke-width="2"/>`;
-        // milestone "34"
-        s += `<line x1="180" y1="250" x2="180" y2="160" stroke="${INK}" stroke-width="3"/>`;
-        s += `<rect x="150" y="128" width="60" height="38" rx="5" fill="${PAPER}" stroke="${INK}" stroke-width="2.4"/>`;
-        s += text(180, 155, "34", 24);
-        s += text(180, 120, "age", 13, { fill: SOFT });
-        // TU Delft building
-        s += `<path d="M 300 250 L 300 150 L 345 118 L 390 150 L 390 250" fill="none" stroke="${INK}" stroke-width="2.2"/>`;
-        s += `<rect x="333" y="200" width="24" height="50" fill="none" stroke="${INK}" stroke-width="2"/>`;
-        s += text(345, 180, "TU Delft", 15);
-        s += wheel(x, 210, 40, x * 1.6, 12);
-        // motion lines
-        if (i > 0 && i < n - 1) {
-          for (let m = 0; m < 3; m++) {
-            s += `<line x1="${x - 52 - m * 6}" y1="${190 + m * 14}" x2="${x - 80 - m * 6}" y2="${190 + m * 14}" stroke="${SOFT}" stroke-width="2" stroke-linecap="round"/>`;
-          }
-        }
-        return s;
-      },
-      caption: (i, n) => i < 2
-        ? `At 34 she went back to university&hellip;`
-        : `At 34 she went back to university: a master's in urban planning from <b>TU Delft</b>.`
-    },
-    { // the wheel becomes a junction
-      n: 6,
-      draw: (i, n) => {
-        const k = i / (n - 1);
-        const cx = 200, cy = 150;
-        const R = lerp(100, 62, k);
-        let s = "";
-        // four main spokes widen into roads
-        const w = lerp(1.4, 40, k);
-        const L = lerp(R - 7, 260, k);
-        for (let q = 0; q < 4; q++) {
-          const a = deg(q * 90);
-          const x2 = cx + Math.cos(a) * L, y2 = cy + Math.sin(a) * L;
-          s += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="${w}"/>`;
-          if (w > 6) s += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="${PAPER}" stroke-width="${w - 4}"/>`;
-          if (k > 0.5) s += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="${SOFT}" stroke-width="1.6" stroke-dasharray="8 8" opacity="${(k - 0.5) * 2}"/>`;
-        }
-        // red cycle ring appears outside the roundabout
-        s += `<circle cx="${cx}" cy="${cy}" r="${R + 14}" fill="none" stroke="${ACCENT}" stroke-width="8" opacity="${k}"/>`;
-        // carriageway inside the ring
-        s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${PAPER}" opacity="${k}"/>`;
-        // the other twelve spokes fade out
-        for (let j = 0; j < 16; j++) {
-          if (j % 4 === 0) continue;
-          const a = deg(j * 22.5);
-          s += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(a) * (R - 7)}" y2="${cy + Math.sin(a) * (R - 7)}" stroke="${INK}" stroke-width="1.2" opacity="${1 - k}"/>`;
-        }
-        // tyre thins into the kerb line
-        s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${INK}" stroke-width="${lerp(7, 2.2, k)}"/>`;
-        // hub grows into a green island
-        s += `<circle cx="${cx}" cy="${cy}" r="${lerp(8, 26, k)}" fill="${GREEN}" stroke="${INK}" stroke-width="2" opacity="${k}"/>`;
-        s += `<circle cx="${cx}" cy="${cy}" r="8" fill="${INK}" opacity="${1 - k}"/>`;
-        if (i === n - 1) s += text(316, 284, "Rotterdam", 15, { fill: SOFT });
-        return s;
-      },
-      caption: (i, n) => i < n - 1
-        ? `Same wheel, different scale&hellip;`
-        : `Now she works for the <b>city of Rotterdam</b>, designing cycle lanes.`
-    },
-    { // 14 junctions
-      n: 4,
-      draw: (i, n) => {
-        const shown = [4, 8, 12, 14][i];
-        let s = text(200, 40, "2025", 30);
-        for (let j = 0; j < 14; j++) {
-          const col = j % 7, row = Math.floor(j / 7);
-          const x = 50 + col * 50, y = 110 + row * 84;
-          if (j < shown) {
-            s += `<line x1="${x - 20}" y1="${y}" x2="${x + 20}" y2="${y}" stroke="${INK}" stroke-width="2"/>`;
-            s += `<line x1="${x}" y1="${y - 20}" x2="${x}" y2="${y + 20}" stroke="${INK}" stroke-width="2"/>`;
-            s += `<circle cx="${x}" cy="${y}" r="12" fill="${PAPER}" stroke="${ACCENT}" stroke-width="3.5"/>`;
-            s += `<circle cx="${x}" cy="${y}" r="4.5" fill="${GREEN}" stroke="${INK}" stroke-width="1.2"/>`;
-          } else {
-            s += `<circle cx="${x}" cy="${y}" r="12" fill="none" stroke="${SOFT}" stroke-width="1.2" stroke-dasharray="3 4"/>`;
-          }
-        }
-        s += text(200, 288, `${shown} of 14`, 18, { fill: SOFT });
-        return s;
-      },
-      caption: () => `In 2025 her team redesigned <b>14 junctions</b>.`
-    },
-    { // injuries fall 38%
-      n: 5,
-      draw: (i, n) => {
-        const k = i / (n - 1);
-        const base = 250, full = 170;
-        const after = full * (1 - 0.38 * k);
-        let s = `<line x1="60" y1="${base}" x2="340" y2="${base}" stroke="${INK}" stroke-width="2.2"/>`;
-        s += `<rect x="100" y="${base - full}" width="80" height="${full}" fill="none" stroke="${INK}" stroke-width="2.4"/>`;
-        for (let h = 12; h < full; h += 12) {
-          s += `<line x1="102" y1="${base - h}" x2="178" y2="${base - h + 8}" stroke="${SOFT}" stroke-width="1"/>`;
-        }
-        s += `<rect x="220" y="${base - after}" width="80" height="${after}" fill="none" stroke="${ACCENT}" stroke-width="2.4"/>`;
-        for (let h = 12; h < after; h += 12) {
-          s += `<line x1="222" y1="${base - h}" x2="298" y2="${base - h + 8}" stroke="${ACCENT}" stroke-width="1" opacity=".6"/>`;
-        }
-        if (k > 0) {
-          s += `<line x1="196" y1="${base - full}" x2="304" y2="${base - full}" stroke="${SOFT}" stroke-width="1.4" stroke-dasharray="5 5"/>`;
-          s += text(260, base - after - 12, `&#8722;${Math.round(38 * k)}%`, 26, { fill: ACCENT });
-        }
-        s += text(140, 274, "before", 15, { fill: SOFT });
-        s += text(260, 274, "first year after", 15, { fill: SOFT });
-        return s;
-      },
-      caption: (i, n) => i < n - 1
-        ? `Cyclist injuries at those junctions&hellip;`
-        : `Cyclist injuries at those junctions fell <b>38%</b> in the first year.<span class="small">Source: city report.</span>`
-    },
-    { // Saturday mornings
-      n: 5,
-      draw: (i, n) => {
-        const k = i / (n - 1);
-        let s = "";
-        // sun rising behind the horizon
-        const sy = lerp(262, 196, k);
-        s += `<circle cx="320" cy="${sy}" r="34" fill="#f0b24a" stroke="${INK}" stroke-width="1.6"/>`;
-        s += `<rect x="0" y="232" width="400" height="70" fill="${PAPER}"/>`;
-        s += `<line x1="0" y1="232" x2="400" y2="232" stroke="${INK}" stroke-width="2"/>`;
-        // calendar page
-        s += `<rect x="26" y="22" width="86" height="72" rx="4" fill="${PAPER}" stroke="${INK}" stroke-width="2.2"/>`;
-        s += `<rect x="26" y="22" width="86" height="20" rx="4" fill="${ACCENT}"/>`;
-        s += text(69, 76, "SAT", 26);
-        s += wheel(180, 150, 72, 8 + i * 6);
-        s += wrench(180, 150, -70 + i * 28, 74);
-        return s;
-      },
-      caption: () => `Saturday mornings, she still fixes bikes for her neighbours.`
-    },
-    { // languages
-      n: 3,
-      draw: (i) => {
-        let s = "";
-        if (i >= 0) s += bubble(40, 40, 150, "العربية", true, true);
-        if (i >= 1) s += bubble(210, 100, 160, "Nederlands", false, false);
-        if (i >= 2) s += bubble(70, 180, 140, "English", true, false);
-        return s;
-      },
-      caption: (i) => {
-        const langs = ["Arabic", "Dutch", "English"].slice(0, i + 1);
-        const list = langs.length === 3 ? "Arabic, Dutch and English." : langs.join(", ") + "&hellip;";
-        return `She speaks ${list}`;
-      }
-    },
-    { // contact
-      n: 3,
-      draw: (i) => {
-        let s = wheel(120, 150, 70, i * 15);
-        s += `<g transform="translate(220 110) rotate(${-8 + i * 4})">
-          <rect x="0" y="0" width="140" height="90" rx="4" fill="${PAPER}" stroke="${INK}" stroke-width="2.4"/>
-          <path d="M 0 0 L 70 52 L 140 0" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>
-          <rect x="104" y="58" width="24" height="22" fill="none" stroke="${ACCENT}" stroke-width="2"/>
-        </g>`;
-        return s;
-      },
-      caption: () => `<span class="big">Say hello.</span><a href="mailto:mira@example.org">mira@example.org</a>`
-    }
-  ];
-
-  // flatten scenes into pages
-  const pages = [];
-  scenes.forEach((sc) => {
-    for (let i = 0; i < sc.n; i++) {
-      pages.push({ svg: sc.draw(i, sc.n), caption: sc.caption(i, sc.n) });
-    }
+  function go(d){cur=Math.max(0,Math.min(n,cur+d));render()}
+  leaves.forEach(function(l,i){l.addEventListener('click',function(e){
+    if(e.target.closest('a'))return;
+    go(i<cur?(i-cur):(i-cur+1));
+  })});
+  prev.onclick=function(){go(-1)};next.onclick=function(){go(1)};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
   });
-  const total = pages.length;
-
-  /* ---------- rendering ---------- */
-
-  const book = document.getElementById("book");
-  const page = document.getElementById("page");
-  const sketch = page.querySelector(".sketch");
-  const caption = page.querySelector(".caption");
-  const folio = page.querySelector(".folio");
-  const edgeLeft = document.getElementById("edgeLeft");
-  const edgeRight = document.getElementById("edgeRight");
-  const scrub = document.getElementById("scrub");
-  const riffleBtn = document.getElementById("riffle");
-  scrub.max = String(total - 1);
-
-  let current = 0;
-
-  function paint(target, idx) {
-    const p = pages[idx];
-    const filter = reduceMotion ? "pencil0" : `pencil${idx % 3}`;
-    target.querySelector(".sketch").innerHTML =
-      `<g filter="url(#${filter})" stroke-linecap="round" stroke-linejoin="round">${p.svg}</g>`;
-    target.querySelector(".caption").innerHTML = p.caption;
-    target.querySelector(".folio").textContent = `${idx + 1} / ${total}`;
-  }
-
-  function updateEdges() {
-    const per = 0.32; // px of paper per page
-    edgeRight.style.width = `${2 + (total - 1 - current) * per}px`;
-    edgeLeft.style.width = `${2 + current * per}px`;
-    scrub.value = String(current);
-    scrub.setAttribute("aria-valuetext", `Page ${current + 1} of ${total}`);
-  }
-
-  function makeLeaf(idx) {
-    const leaf = page.cloneNode(true);
-    leaf.className = "leaf";
-    leaf.removeAttribute("id");
-    leaf.removeAttribute("tabindex");
-    leaf.removeAttribute("aria-describedby");
-    leaf.setAttribute("aria-hidden", "true");
-    leaf.querySelector(".caption").removeAttribute("aria-live");
-    paint(leaf, idx);
-    book.appendChild(leaf);
-    return leaf;
-  }
-
-  let liveLeaves = 0;
-
-  function go(idx, speed = 380) {
-    idx = Math.max(0, Math.min(total - 1, idx));
-    if (idx === current) return;
-    const forward = idx > current;
-    const from = current;
-    current = idx;
-
-    if (reduceMotion || liveLeaves > 4 || typeof Element.prototype.animate !== "function") {
-      paint(page, current);
-      updateEdges();
-      return;
-    }
-
-    liveLeaves++;
-    const leaf = makeLeaf(forward ? from : current);
-    if (forward) {
-      // old page lifts off the stack and turns over the spine
-      paint(page, current);
-      const a = leaf.animate([
-        { transform: "rotateY(0deg)", filter: "brightness(1)" },
-        { transform: "rotateY(-90deg)", filter: "brightness(.82)", offset: 0.6 },
-        { transform: "rotateY(-178deg)", filter: "brightness(.7)" }
-      ], { duration: speed, easing: "cubic-bezier(.3,.1,.3,1)" });
-      a.onfinish = a.oncancel = () => { leaf.remove(); liveLeaves--; };
-    } else {
-      // previous page swings back onto the stack
-      const a = leaf.animate([
-        { transform: "rotateY(-178deg)", filter: "brightness(.7)" },
-        { transform: "rotateY(-90deg)", filter: "brightness(.82)", offset: 0.4 },
-        { transform: "rotateY(0deg)", filter: "brightness(1)" }
-      ], { duration: speed, easing: "cubic-bezier(.3,.1,.3,1)" });
-      a.onfinish = a.oncancel = () => { paint(page, current); leaf.remove(); liveLeaves--; };
-    }
-    updateEdges();
-  }
-
-  /* ---------- riffle (auto-play) ---------- */
-
-  let timer = null;
-  function setRiffling(on) {
-    if (on && !timer) {
-      if (current >= total - 1) { current = 0; paint(page, 0); updateEdges(); }
-      caption.setAttribute("aria-live", "off");
-      riffleBtn.textContent = "Stop";
-      riffleBtn.setAttribute("aria-pressed", "true");
-      const step = reduceMotion ? 1400 : 150;
-      timer = setInterval(() => {
-        if (current >= total - 1) { setRiffling(false); return; }
-        go(current + 1, reduceMotion ? 0 : 200);
-      }, step);
-    } else if (!on && timer) {
-      clearInterval(timer);
-      timer = null;
-      caption.setAttribute("aria-live", "polite");
-      riffleBtn.textContent = current >= total - 1 ? "Riffle again" : "Riffle";
-      riffleBtn.setAttribute("aria-pressed", "false");
-    }
-  }
-
-  riffleBtn.addEventListener("click", () => setRiffling(!timer));
-  document.getElementById("prev").addEventListener("click", () => { setRiffling(false); go(current - 1); });
-  document.getElementById("next").addEventListener("click", () => { setRiffling(false); go(current + 1); });
-
-  scrub.addEventListener("input", () => { setRiffling(false); go(Number(scrub.value), 160); });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.target instanceof HTMLInputElement) return;
-    if (e.key === "ArrowRight" || e.key === "PageDown") { setRiffling(false); go(current + 1); e.preventDefault(); }
-    else if (e.key === "ArrowLeft" || e.key === "PageUp") { setRiffling(false); go(current - 1); e.preventDefault(); }
-    else if (e.key === "Home") { setRiffling(false); go(0, 160); e.preventDefault(); }
-    else if (e.key === "End") { setRiffling(false); go(total - 1, 160); e.preventDefault(); }
-    else if (e.key === " " && e.target.tagName !== "BUTTON" && e.target.tagName !== "SUMMARY") {
-      setRiffling(!timer); e.preventDefault();
-    }
-  });
-
-  /* ---------- thumbing: drag across the page, or scroll over it ---------- */
-
-  let dragX = null, dragStartPage = 0, moved = false;
-  page.addEventListener("pointerdown", (e) => {
-    if (e.target.closest("a")) return;
-    setRiffling(false);
-    dragX = e.clientX; dragStartPage = current; moved = false;
-    page.setPointerCapture(e.pointerId);
-  });
-  page.addEventListener("pointermove", (e) => {
-    if (dragX === null) return;
-    const dx = dragX - e.clientX;              // drag left = flip forward
-    const pxPerPage = Math.max(10, page.clientWidth / total * 1.6);
-    const target = dragStartPage + Math.round(dx / pxPerPage);
-    if (target !== current) { moved = true; go(target, 150); }
-  });
-  const endDrag = (e) => {
-    if (dragX === null) return;
-    // a tap without dragging turns one page: right half forward, left half back
-    if (!moved && e.type === "pointerup") {
-      const r = page.getBoundingClientRect();
-      go(e.clientX > r.left + r.width / 2 ? current + 1 : current - 1);
-    }
-    dragX = null;
-  };
-  page.addEventListener("pointerup", endDrag);
-  page.addEventListener("pointercancel", endDrag);
-
-  let wheelAcc = 0;
-  page.addEventListener("wheel", (e) => {
-    e.preventDefault();
-    setRiffling(false);
-    wheelAcc += Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-    const stepPx = 36;
-    while (Math.abs(wheelAcc) >= stepPx) {
-      const dir = Math.sign(wheelAcc);
-      go(current + dir, 150);
-      wheelAcc -= dir * stepPx;
-    }
-  }, { passive: false });
-
-  paint(page, 0);
-  updateEdges();
+  render();
 })();
 </script>
-<noscript>
-  <style>.stage, .controls, .hint { display: none; } details { display: block; }</style>
-</noscript>
 </body>
 </html>

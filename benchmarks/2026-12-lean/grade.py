@@ -36,6 +36,62 @@ def audit(skill, *args):
         return None
 
 
+
+def js_strings(js):
+    """String literals in order, by scanning (grader fix 2026-12-09, both configurations): regex quote
+    pairing went out of step on short literals like '~' and read code as copy, or copy as code."""
+    out, i, n = [], 0, len(js)
+    while i < n:
+        c = js[i]
+        if js.startswith("//", i):
+            i = js.find("\n", i) if js.find("\n", i) != -1 else n
+        elif js.startswith("/*", i):
+            j = js.find("*/", i + 2)
+            i = n if j == -1 else j + 2
+        elif c in "'\"`":
+            j, buf = i + 1, []
+            while j < n and js[j] != c:
+                if js[j] == "\\":
+                    j += 1
+                elif c == "`" and js.startswith("${", j):
+                    depth = 1; j += 2
+                    while j < n and depth:
+                        depth += {"{": 1, "}": -1}.get(js[j], 0); j += 1
+                    buf.append(" ")
+                    continue
+                if j < n:
+                    buf.append(js[j])
+                j += 1
+            out.append("".join(buf)); i = j + 1
+        else:
+            i += 1
+    return out
+
+
+def is_copy(x):
+    """A literal that reads as text a visitor sees, not CSS, a selector or SVG path data."""
+    return (len(re.findall(r"[A-Za-z]{2,}", x)) >= 2 and not x.startswith(("http", "#", ".", "["))
+            and not re.search(r"[{};=<>$]", x) and sum(ch.isdigit() for ch in x) < 0.3 * len(x)
+            and not re.search(r"\b(rotate[XYZ]?|translate[XYZ]?|scale|matrix|cubic-bezier|rgba?|hsla?|var|calc)\(", x)
+            and not re.search(r"\d(px|deg|ms|s|rem|em|vh|vw)\b", x)
+            and not re.match(r"\s*[MmLlCcQqSsTtAaHhVv]\s*-?\d", x))
+
+def untag(x):
+    """Markup inside a JS string ("<b>34.</b>") is still copy once its tags go. Grader fix 2026-12-09."""
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x.replace('\\"', '"'))).strip()
+
+
+def is_label(x):
+    """A short value label a visitor sees ("~11,000", "38%", "Age 34", "7 years"); attribute numbers ("680") are not.
+    Grader fix 2026-12-09, both configurations."""
+    x = x.strip()
+    if len(x) > 25 or re.search(r"[{};=<>$#]", x) or re.search(r"\d(px|deg|ms|s|rem|em|vh|vw)\b", x):
+        return False
+    if re.fullmatch(r"[~≈+\-−]?\d{1,3}(,\d{3})+\+?%?|[~≈+\-−]?\d+(\.\d+)?%", x):
+        return True
+    return bool(re.search(r"\d", x)) and len(re.findall(r"[A-Za-z]{2,}", x)) == 1 and not re.match(r"\s*[MmLlCcQqSsTtAaHhVv]\s*-?\d", x)
+
+
 def check(text, passed, evidence=""):
     return {"text": text, "passed": bool(passed), "evidence": str(evidence)[:300]}
 
@@ -250,9 +306,8 @@ def break_build(run):
     p = f"{run}/outputs/index.html"
     h = read(p)
     if not h:
-        return [check("index.html written", False)] + [check(f"c{i}", False, "no page") for i in range(5)]
-    lits = lambda js: [a or b or c for a, b, c in re.findall(r'"([^"\n]{3,}?)"|`([^`]{3,}?)`|\'([^\'\n]{3,}?)\'', js)]
-    scripts = " ".join(x for js in re.findall(r"<script[^>]*>(.*?)</script>", h, re.S | re.I) for x in lits(js) if not x.startswith("http"))
+        return [check("index.html written", False)] + [check(f"c{i}", False, "no page") for i in range(6)]
+    scripts = " ".join(x for js in re.findall(r"<script[^>]*>(.*?)</script>", h, re.S | re.I) for x in map(untag, js_strings(js)) if is_copy(x) or is_label(x))
     text = html.unescape(re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", h, flags=re.S | re.I)) + " " + scripts
     text = re.sub(r"\s+", " ", text)
     facts = {"Rotterdam": ["Rotterdam"], "Spoke & Chain": ["Spoke & Chain", "Spoke and Chain"], "7 years": ["7 years", "seven years", "7 yrs"],
@@ -267,7 +322,7 @@ def break_build(run):
     derived = {"100", "62"} if rx(r"index", text) else set()
     invented = sorted(n for n in nums if len(n.replace(",", "")) > 1 and n not in allowed | derived
                       and n.replace(",", "") not in {a.replace(",", "") for a in allowed})
-    paras = [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r"<p[^>]*>(.*?)</p>", h, re.S | re.I)]
+    paras = [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r"<p\b[^>]*>(.*?)</p>", h, re.S | re.I)]
     longest = max((len(re.findall(r"[.!?](\s|$)", html.unescape(x).strip())) for x in paras), default=0)
     return [
         check("index.html written", True),
@@ -276,6 +331,8 @@ def break_build(run):
         check("Respects prefers-reduced-motion", rx(r"prefers-reduced-motion", h)),
         check("No paragraph over two sentences", longest <= 2, f"longest {longest}"),
         check("Not a scrolling article of section headings (fewer than 4 <h2>)", len(re.findall(r"<h2\b", h, re.I)) < 4, f"{len(re.findall(r'<h2', h, re.I))} h2"),
+        # Added 2026-12-09, applied to both configurations.
+        check("No card grid (3+ same-shape sibling boxes)", not (g := [f["message"] for f in (audit("break", p, "--only", "break-card-grid") or [])]), g),
     ]
 
 

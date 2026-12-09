@@ -1,28 +1,32 @@
-Template: A SaaS "About us" landing page: gradient hero with a slogan, three animated stat counters, a three-card feature grid, then "Our story" and "Our mission" prose sections. It is the page a capable model writes for any startup without being asked.
+Template: The default here is a gradient-hero SaaS About page: a headline, a count-up stats row, a three-card feature grid, then two paragraph sections ("Our story", "Our mission").
 
-Consumption loop now: read a slogan that could belong to any product → watch three numbers slide in → skim three floating cards (Fast / Global / Simple) → scroll → read two paragraphs of founder prose → leave. The visitor never sees an invoice, never sees the 48 seconds, and does nothing but scroll.
+Consumption loop now: Land on the hero, skim three numbers, scroll past three floating cards, read a paragraph about the founding, read a paragraph about the mission, leave. Nothing is pressed or tried, and nothing here is specific to Ledgerly.
 
 Kill-list:
-  - The gradient hero and slogan ("Invoicing, reimagined…", "Join the movement…"). Indigo-to-pink with a tagline fits any SaaS; it says nothing about Ledgerly.
-  - The count-up stat row. It is the textbook false escape, and one of its three numbers is made up (see below).
-  - The three-card grid and its infinite `float` animation. "Fast / Global / Simple" with one vague line each swaps the real facts for adjectives, and the looping bob teaches nothing.
-  - "Our story" and "Our mission" as prose sections. Seven sentences of filler ("Over time the product grew", "excited about what comes next") hold three facts. Anything kept becomes a label of two sentences or fewer.
-  - All `h2`/`h3` section headings as the organising structure.
+  - Count-up hero stats row (a false escape; three numbers as decoration, one of them invented)
+  - The Fast / Global / Simple card grid and its floating animation (three same-shaped sibling boxes with generic claims; it would suit any SaaS)
+  - "Our story" and "Our mission" paragraphs (essay shape; the story paragraph is filler with one fact in it)
+  - The gradient hero with "reimagined" and "join the movement" copy (the baseline look and empty claims)
+  - The looping float animation (decoration, teaches nothing)
+  - The "99.99% uptime" stat (not in the facts, so it goes unless the owner supplies a source)
 
-False escapes to avoid: count-up hero stats (already here), card grids (already here), a vertical "2022 → today" founding timeline, scrollytelling chapters for the founder story, a phone or laptop mockup in a dark hero, tabbed "Story / Mission / Team" panels.
+False escapes to avoid: scrollytelling chapters for the founding story, count-up hero stats, a card grid relabelled (invoice stubs, receipts), a vertical timeline 2022 to now, tabbed panels (Story / Mission / Numbers), a phone mockup of the app, and the pale neutral page of tinted boxes with grey captions.
 
-Time budget: the visitor spends about 1 minute watching or making one invoice come together and seeing who built it. Cap: 120 words of copy (the current page has about 130 words, and nearly all of it is filler).
+Crux: Not found as a picture. Searched: work/page.html (no images, no image references, no brand kit or screenshots linked) and work/FACTS.md (text only); work/ contains only those two files. So the crux is the moment of value: making an invoice, and the 48-second figure is the measure of it. The page should let the visitor do that on the page, inside a world drawn from invoicing (not a rebuilt screenshot of the app).
 
-Fact manifest (5 facts, from work/FACTS.md):
-  ★ Ledgerly is an invoicing app for freelancers. Source: FACTS.md. This is the whole point, and the page states it only in a slogan.
-  ★ Average time to create an invoice: 48 seconds (product analytics, May 2025). Source: FACTS.md. **Missing from the page.** "Create invoices in seconds" is vaguer and has no source. This is the most demonstrable fact the product has.
-  ★ Invoices are sent in 9 currencies. Source: FACTS.md. On the page as "9 currencies". Keep it, but tie it to invoices.
-  ★ 3,400 paying customers. Source: FACTS.md. The page shows "3,400+ customers": the "+" is not in the source, and "paying" (the stronger claim) was dropped.
-    Founded in 2022, in Tallinn, by two people. Source: FACTS.md. On the page, but buried in paragraph prose.
+Time budget: The visitor spends about 1 to 2 minutes making one invoice, with the 48-second average as the benchmark they can compare themselves against. Word cap: 120 words, no unit of text over two sentences.
 
-Problems found against the manifest (fix whatever gets built next):
-  - **"99.99% uptime" is invented.** It is not in FACTS.md. Delete it, or get a sourced figure.
-  - **Unsourced claims in the prose:** "tired of chasing payments", "started building in a small apartment", "thousands of freelancers rely on it every day" (the source says 3,400 paying customers and says nothing about daily use), and "No learning curve". None of these are in the facts. Cut them, or confirm them with the founders.
-  - "Send invoices anywhere" overstates "9 currencies". Use the number.
+Fact manifest (5 facts):
+  ★ Average time to create an invoice: 48 seconds (product analytics, May 2025) — FACTS.md; the proof of the "Fast" claim and the best thing to build around. Keep the source and date with it.
+  ★ 3,400 paying customers — FACTS.md; the trust number. The page shows "3,400+" and "thousands"; keep it to what the source says (3,400 paying).
+  ★ Invoices are sent in 9 currencies — FACTS.md; the proof of "Global".
+    Founded 2022 by two people in Tallinn — FACTS.md; the only real content of "Our story".
+    Product: Ledgerly, an invoicing app for freelancers — FACTS.md.
+
+Unsupported claims found on the current page (not in the facts; delete or get a source):
+  - "99.99% uptime" in the hero stats
+  - "tired of chasing payments", "started building in a small apartment" (story details not in FACTS.md)
+  - "Today thousands of freelancers rely on it every day" (the source says 3,400 paying customers, not daily use)
+  - "Join the movement that is changing how independent work gets paid" (a claim with no support)
 
 Next: pitch

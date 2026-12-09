@@ -34,11 +34,16 @@
       "text": "The reader does something (a control or input handler)",
       "passed": true,
       "evidence": ""
+    },
+    {
+      "text": "No card grid (3+ same-shape sibling boxes)",
+      "passed": true,
+      "evidence": "[]"
     }
   ],
   "summary": {
-    "passed": 7,
-    "total": 7
+    "passed": 8,
+    "total": 8
   },
   "grader": "script"
 }

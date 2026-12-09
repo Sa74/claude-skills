@@ -24,8 +24,8 @@ The skill's overhead fell from +14k tokens and +18 s per task to +7k tokens
 and +8 s. Quality held: the skill still passes 7 to 11 more checks than the
 same model without it.
 
-**A real app**, six jobs on Movie-SwiftUI, a small SwiftUI app by the skills'
-author. Five jobs are scored by script, 26 checks:
+**A real app**, six jobs on Ringside, a small SwiftUI app by the skills'
+author (data from TMDB). Five jobs are scored by script, 26 checks:
 
 | | Checks, with skill | Checks, without | Tokens, with | Tokens, without |
 |:--|:--:|:--:|--:|--:|
@@ -120,6 +120,17 @@ Only the affected runs were repeated for cut 3, all with the skill: l10n
 translate, review and variants, release-bump (twice; the table counts the
 first), and the app's modernize job. Their runs
 without the skill are the cut 2 ones, since nothing changed for them.
+
+**break, run again (9 December)**
+- `cut4-break/` holds `break-build` and `break-check` run again, with and
+  without the skill, after the changes described in
+  [the per-command benchmark](../2026-12-commands/README.md#break-run-again-on-9-december).
+  build: 7/7 with, 5/7 without. check: 8/8 with, 7/8 without. break-build
+  was run a second time after the ten-seconds and words rules were added;
+  the folder holds that run, with the same scores.
+- `grade.py` gained a card-grid check on break-build and two text fixes on
+  9 December. Cuts 1 to 3 keep the grades published above; running
+  `grade.py` on them now gives slightly different break-build numbers.
 
 ## Checks that changed
 

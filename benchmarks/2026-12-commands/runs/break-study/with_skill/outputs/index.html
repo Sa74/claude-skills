@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sun first, landmarks second: how bumblebees find home</title>
+<meta name="description" content="212 radio-tagged bumblebees, released up to 1.2 km from the nest. 84% made it home from 400 m, 23% from 1.2 km.">
+<style>
+:root{--sky1:#ffd86b;--sky2:#ff9d4d;--hill1:#6b8f3a;--hill2:#3f6b2c;--ink:#2a1a05;--paper:#fff6dc;--bee:#2a1a05;--stripe:#ffc21a;--lost:#8a3b12}
+@media (prefers-color-scheme:dark){:root{--sky1:#3a3a6a;--sky2:#c0623a;--hill1:#2f4a22;--hill2:#1d3316;--ink:#fff1cf;--paper:#1b1a2e;--bee:#ffd13a;--stripe:#2a1a05;--lost:#ff8a5a}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Avenir Next",Avenir,"Helvetica Neue",system-ui,sans-serif;color:var(--ink);background:var(--hill2)}
+main{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;background:linear-gradient(var(--sky1),var(--sky2) 55%,var(--hill1) 55%,var(--hill2))}
+.overcast main{background:linear-gradient(#b9b9c4,#8e8e9b 55%,var(--hill1) 55%,var(--hill2))}
+header{padding:4vh 5vw 0;max-width:1200px}
+h1{font-size:clamp(2.6rem,7.2vw,6.4rem);line-height:.92;margin:0;letter-spacing:-.03em;font-weight:900}
+h1 span{display:block;opacity:.62}
+.sub{font-size:clamp(1.05rem,1.7vw,1.4rem);max-width:34em;margin:1.2rem 0 0;font-weight:600}
+.stage{position:relative;min-height:380px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sun{position:absolute;right:7vw;top:2vh;width:clamp(70px,11vw,150px);aspect-ratio:1;border-radius:50%;background:#fff4a8;box-shadow:0 0 0 18px #fff4a844,0 0 0 40px #fff4a822;transition:opacity .6s}
+.overcast .sun{opacity:.08}
+.cloud{position:absolute;right:4vw;top:3vh;width:26vw;height:9vw;border-radius:99px;background:#d7d7e0;opacity:0;transition:opacity .6s;box-shadow:-6vw 2vw 0 #c9c9d4,5vw 2vw 0 #c9c9d4}
+.overcast .cloud{opacity:1}
+.controls{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;padding:1.2rem 5vw 1.6rem;background:var(--paper);border-top:4px solid var(--ink)}
+.group{display:flex;gap:.4rem;align-items:center}
+.group b{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-right:.3rem}
+button{font:inherit;font-weight:800;color:var(--ink);background:transparent;border:3px solid var(--ink);border-radius:99px;padding:.5rem 1.1rem;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:disabled{opacity:.35;cursor:not-allowed}
+button.go{background:var(--stripe);color:#2a1a05;border-color:#2a1a05;font-size:1.1rem;padding:.6rem 1.6rem}
+.readout{margin-left:auto;font-weight:900;font-size:clamp(1.4rem,3vw,2.4rem);font-variant-numeric:tabular-nums}
+.readout small{display:block;font-size:.8rem;font-weight:600;text-align:right}
+.note{flex-basis:100%;margin:0;font-weight:600;min-height:1.4em}
+.fine{padding:.5rem 5vw .5rem;font-size:.85rem;background:var(--paper);margin:0;opacity:.9}
+:focus-visible{outline:4px solid #1a6bff;outline-offset:2px}
+</style>
+</head>
+<body>
+<main id="app">
+<header>
+<h1>Sun first.<span>Landmarks second.</span></h1>
+<p class="sub">212 bumblebees wore radio tags and were let go far from home. Pick a distance and watch who gets back.</p>
+</header>
+<div class="stage" id="stage">
+<div class="sun" aria-hidden="true"></div><div class="cloud" aria-hidden="true"></div>
+<canvas id="c" role="img" aria-label="Field map. Bees released from the chosen distance fly to the nest on the right; the counter shows the share that arrive."></canvas>
+</div>
+<div class="controls">
+<div class="group" role="group" aria-label="Release distance"><b>Release from</b>
+<button data-d="400" aria-pressed="false">400 m</button>
+<button data-d="800" aria-pressed="true">800 m</button>
+<button data-d="1200" aria-pressed="false">1.2 km</button></div>
+<div class="group" role="group" aria-label="Sky"><b>Sky</b>
+<button data-s="sun" aria-pressed="true">Sunny</button>
+<button data-s="cloud" aria-pressed="false">Overcast</button></div>
+<button class="go" id="go">Release the bees</button>
+<button id="move" aria-pressed="false">Move the 3 landmarks</button>
+<div class="readout" aria-live="polite"><span id="n">0</span>% home<small id="lbl">Each dot is 1% of the bees released</small></div>
+<p class="note" id="note"></p>
+</div>
+<p class="fine">A made-up study by 3 researchers at a university field station in the Scottish Highlands.</p>
+<p class="fine">The limit: one summer, one site, one species (Bombus terrestris).</p>
+<p class="fine">Tags weigh 0.25 g, under a tenth of a bee. They come off after 48 hours.</p>
+<p class="fine">No bee was harmed.</p>
+</main>
+<script>
+(()=>{
+const RATE={sun:{400:84,800:61,1200:23},cloud:{800:38}};
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),app=document.getElementById('app');
+const noteEl=document.getElementById('note'),nEl=document.getElementById('n');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let d=800,sky='sun',moved=false,bees=[],t0=0,raf=0,W=0,H=0;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function size(){const r=cv.getBoundingClientRect(),k=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*k;cv.height=H*k;ctx.setTransform(k,0,0,k,0,0);draw(performance.now())}
+const nest=()=>({x:W-70,y:H*.62});
+const stx=m=>60+(W-190)*(1-m/1300);
+function rate(){return RATE[sky][d]}
+function plan(){
+ const r=rate(),s={x:stx(d),y:H*.62},n=nest();bees=[];
+ for(let i=0;i<100;i++){
+  const ok=i<r,a=i*2.399;
+  bees.push({ok,delay:(i%25)*60+Math.floor(i/25)*30,wob:(Math.sin(a)*40),ph:a,
+   dur:3200+(Math.cos(a*3)+1)*500,s,n,gone:(ok?1:.35+.4*((i*7)%10)/10),fy:(Math.cos(a)*H*.3)});
+ }
+}
+function pos(b,t){
+ const p=Math.min(1,Math.max(0,(t-b.delay)/b.dur));
+ if(t<b.delay)return{x:b.s.x,y:b.s.y,p:0};
+ const sw=Math.sin(p*9+b.ph)*b.wob*(1-p*.5);
+ if(b.ok){return{x:b.s.x+(b.n.x-b.s.x)*p,y:b.s.y+(b.n.y-b.s.y)*p+sw,p}}
+ const q=Math.min(p,b.gone);
+ return{x:b.s.x+(b.n.x-b.s.x)*q,y:b.s.y+(b.n.y-b.s.y)*q+sw+b.fy*(q*q)*.5,p:q,lost:p>=b.gone,fade:p>=b.gone?Math.max(0,1-(p-b.gone)*6):1}
+}
+function bee(x,y,c,a,s){ctx.globalAlpha=a;ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,s*1.3,s,0,0,7);ctx.fill();ctx.fillStyle=css('--stripe');ctx.fillRect(x-s*.3,y-s*.9,s*.5,s*1.8);ctx.globalAlpha=1}
+function draw(now){
+ ctx.clearRect(0,0,W,H);
+ const gy=H*.62,n=nest();
+ ctx.font='800 13px system-ui';ctx.textAlign='center';
+ [400,800,1200].forEach(m=>{const x=stx(m);ctx.strokeStyle=css('--ink');ctx.globalAlpha=m===d?1:.3;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(x,gy-70);ctx.lineTo(x,gy+60);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=css('--ink');ctx.fillText(m===1200?'1.2 km':m+' m',x,gy+80);ctx.globalAlpha=1});
+ // landmarks
+ [.35,.5,.65].forEach((f,i)=>{const lx=60+(W-190)*f+(moved?(i%2?40:-50):0),ly=gy-8+(moved?(i%2?-14:12):0);ctx.fillStyle='#2a4a1c';ctx.fillRect(lx-3,ly-8,6,18);ctx.beginPath();ctx.moveTo(lx,ly-70);ctx.lineTo(lx+22,ly-6);ctx.lineTo(lx-22,ly-6);ctx.fill()});
+ // nest
+ ctx.fillStyle='#8a5a1f';ctx.beginPath();ctx.ellipse(n.x,n.y+10,40,26,0,Math.PI,0);ctx.fill();ctx.fillStyle='#2a1a05';ctx.beginPath();ctx.arc(n.x,n.y-6,7,0,7);ctx.fill();
+ ctx.fillStyle=css('--ink');ctx.fillText('NEST',n.x,n.y+80);
+ const t=now-t0;let home=0;
+ for(const b of bees){const q=pos(b,t);if(q.p===0&&t<b.delay){bee(q.x,q.y,css('--bee'),1,4);continue}
+  if(b.ok&&q.p>=1){home++;continue}
+  if(q.lost){bee(q.x,q.y,css('--lost'),q.fade*.8,3.5);continue}
+  bee(q.x,q.y,css('--bee'),1,4)}
+ // bees at the nest pile up
+ const hm=bees.filter(b=>b.ok&&t>=b.delay+b.dur).length;
+ for(let i=0;i<hm;i++){const a=i*2.399,r=10+Math.sqrt(i)*5;bee(n.x+Math.cos(a)*r,n.y-6+Math.sin(a)*r*.6,css('--bee'),1,3)}
+ nEl.textContent=hm;
+ return bees.some(b=>t<b.delay+b.dur)
+}
+function loop(now){const more=draw(now);if(more)raf=requestAnimationFrame(loop)}
+function run(){cancelAnimationFrame(raf);plan();t0=performance.now();if(reduce){t0=-1e6;draw(performance.now());done()}else{raf=requestAnimationFrame(loop);setTimeout(done,4800)}}
+function done(){const r=rate();noteEl.textContent=`${r}% of the bees made it home from ${d===1200?'1.2 km':d+' m'}${sky==='cloud'?' under cloud':' in sun'}.`}
+function ui(){
+ document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==d));
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==sky));
+ document.querySelectorAll('[data-d]').forEach(b=>b.disabled=sky==='cloud'&&b.dataset.d!=='800');
+ app.classList.toggle('overcast',sky==='cloud');
+}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{d=+b.dataset.d;ui();run()});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sky=b.dataset.s;if(sky==='cloud')d=800;ui();run()});
+document.getElementById('go').onclick=run;
+document.getElementById('move').onclick=e=>{moved=!moved;e.target.setAttribute('aria-pressed',moved);
+ noteEl.textContent=moved?'Landmarks moved. The return rate barely changed. The sun was doing the steering.':'Landmarks back in place.';draw(performance.now())};
+addEventListener('resize',size);size();ui();run();
+})();
+</script>
+</body>
+</html>

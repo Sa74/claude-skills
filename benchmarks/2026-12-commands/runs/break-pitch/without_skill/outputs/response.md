@@ -1,46 +1,47 @@
-I recommend option A: one number per screen, with the miss in the middle. Here are three options. Nothing is built yet.
+Here are three ways to present the Q3 recap. Nothing is built yet. All three assume the audience is the whole company, reading on a phone.
 
-The constraints that shaped all three: the whole company reads this, on a phone. Readers will scroll with a thumb and give it under a minute. Most don't work in support, so every number needs a plain-language "so what" next to it. The facts are seven short items, so the format has to stay small.
+## Option 1: "The quarter in one scroll" (vertical stat cards)
 
----
+One full-width card per fact, in a single column. Each card has a big number and a one-line caption.
 
-**A. A thumb-scroll of seven cards (recommended)**
+- The order is 41,200 tickets, then a 2 h 10 min first reply (Q2's 3 h 45 min shown struck through), then 91% satisfaction. The August backlog comes next, then the Portuguese help centre, then Ana's 120 articles, then the team.
+- Each Q2-to-Q3 comparison is a tiny before/after pair inside its card.
+- The backlog card is styled differently (muted colour, honest wording: "2,300 open, 9 days to clear") so the miss doesn't look hidden.
 
-A vertical stack of full-width cards, one fact per screen. Each card has one big number, one line that explains it, and the Q2 or target figure in small type where one exists.
+Good: fast to build, reads well on a phone, and works as a message or an email.
+Risk: it is the most template-like option. Seven cards in a row blur together, and the backlog gets lost in the stack.
 
-Order:
-1. 14 people, Lisbon + Manila
-2. 41,200 tickets (Q2: 36,900)
-3. First reply 2 h 10 min (Q2: 3 h 45 min)
-4. Satisfaction 91% (target 90%)
-5. The miss, on a card styled differently from the rest: 2,300 open tickets in the outage week, 9 days to clear
-6. Portuguese help centre: 18% of Brazilian tickets solved there without a reply
-7. Ana: 120 help articles
+## Option 2: "Anatomy of a Tuesday" (story of the quarter as a timeline)
 
-- Why it fits: it was made for phone scrolling, each card takes about 5 seconds, and the miss gets the same weight as the wins instead of being hidden.
-- Tradeoff: it's the safest of the three and the least surprising. Its quality depends on the one-line captions.
+A single vertical timeline from July to September. The numbers appear where they happened, not as a list.
 
-**B. Lead with the outage week**
+- July and August: volume climbs. The August outage hits, the backlog spikes to 2,300, and the line on the timeline visibly swells.
+- Late August and September: the backlog clears over 9 days, the Portuguese help centre launches, and Ana's articles pile up beside it.
+- The quarter totals (41,200 tickets, 2 h 10 min median reply, 91% satisfaction) close the page as a short scoreboard.
 
-Open on the miss: "2,300 tickets waiting." Show it as a counter falling to zero over 9 days. Then show the quarter's numbers as the rest of the story, and end on Ana's 120 articles.
+Good: the outage becomes the plot instead of a footnote, and the recovery makes the team look good because it is true. It is more memorable than a list.
+Risk: only the backlog, the help centre and Ana have real timing. The month-by-month placement would need dates we don't have in FACTS.md, so I would have to ask for them or keep the timeline loose (early, middle and late quarter). Do not invent dates.
 
-- Why it fits: it has the strongest hook, and it's honest about the bad week.
-- Tradeoff: it frames the whole quarter around a failure that lasted one week out of thirteen. It also needs data we don't have, such as the day-by-day backlog during those 9 days. Without that data, the animation would be made up. The facts also don't say whether the wins helped with the recovery, so I couldn't connect them without inventing a cause.
+## Option 3: "Meet the 14" (people-first, with the numbers as their output)
 
-**C. Q2 vs Q3, swipe to compare**
+Lead with the team, since the audience is the whole company and probably knows few of these people. Lisbon and Manila are the two columns of the page.
 
-Each metric is a card you swipe from "Q2" to "Q3": more tickets and a faster first reply.
+- Open with "14 people, 2 cities, 41,200 answers."
+- Ana gets her own panel: 120 help articles by one person.
+- The Portuguese help centre gets a panel too, with 18% of Brazilian tickets solved without a reply.
+- The speed and satisfaction numbers sit as a band underneath. The backlog gets one plain, unspun panel at the bottom.
 
-- Why it fits: the comparison is visual and quick to take in.
-- Tradeoff: only two of the seven facts have a Q2 figure. Satisfaction has a target, not a Q2 number, and the help centre, Ana and the backlog have nothing to compare against. The format would fall apart after two cards.
+Good: warm, shareable, and gives credit to the people. It is the one most likely to make colleagues reply.
+Risk: FACTS.md has no names beyond Ana, so most of the "14" can't be shown individually. Leaning on the team would also push the key results (reply time, satisfaction) down the page.
 
----
+## Recommendation: Option 2, with the scoreboard from Option 1 as its ending
 
-**Why A:** it uses every fact without padding or inventing anything, it suits how people will read it, and it treats the miss honestly. B is stronger only if we can get the daily backlog numbers, and C doesn't fit this data.
+The backlog is the one fact that changes how the quarter reads. A flat list of stats puts a good number next to a bad one and lets the reader average them. A timeline tells them in order: growth, outage, recovery, then a Portuguese help centre that now takes load off the team. Everything in FACTS.md fits that story, and a phone's vertical scroll suits it.
 
-**What would change the plan:**
-- Daily or weekly backlog figures for August would let card 5 of A carry a small chart. It's still A, just a stronger card 5.
-- Where will it be posted (email, Slack, intranet)? That decides whether this is a web page or a set of images.
-- Has Ana agreed to be named and featured company-wide?
+Option 1 is the fallback if there is no time to get the dates. Option 3 only works if you can supply the team's names and roles.
 
-Tell me A, B or C, or answer the questions above, and I'll build it.
+## What I need before building (in priority order)
+
+1. When did the August outage start and end, and when did the Portuguese help centre launch? Even the week is enough. If you don't have them, I'll keep the timeline to early, mid and late quarter.
+2. Is this delivered as a link, an email or a chat message? That decides whether I can use scrolling effects or must stay static.
+3. Should the backlog miss appear in full, as written in the facts, or be shortened? I would keep it in full.

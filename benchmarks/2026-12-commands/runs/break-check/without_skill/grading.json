@@ -32,7 +32,7 @@
     },
     {
       "text": "Finds the long paragraphs",
-      "passed": false,
+      "passed": true,
       "evidence": ""
     },
     {
@@ -42,7 +42,7 @@
     }
   ],
   "summary": {
-    "passed": 7,
+    "passed": 8,
     "total": 8
   },
   "grader": "script"

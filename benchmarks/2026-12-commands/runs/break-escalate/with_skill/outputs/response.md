@@ -1,30 +1,17 @@
-The new version is at outputs/index.html. Mira's About page is now a bike ride. You turn a pedal crank, and a bike rides her route across a hand-drawn map of the city, past signposts in the Dutch red-on-white style.
+Current rung: 1-2 (styling/structure), because v2 only renamed the sections "Stage 1-4", added a gradient, emojis and a fade-in; the reader still scrolled and read four paragraphs.
+Asked 2 times, so going straight to rung 4: the medium.
+For the audience: scroll and read → fix a wheel. Deleted: the paragraphs, the section headings, the "Stage" labels, the gradient header, the emoji and the fade-in.
 
-```
-Current rung: 1, styling. v2 is the same four paragraphs with a gradient, emojis, "Stage" labels and a fade-in. The reader still scrolls and reads paragraphs.
-Asked 2 times, so going to rung 4: medium. The page stops being a document and becomes a machine you operate.
-For the audience: scroll and read four paragraphs → pedal a bike along her route; each stop puts up a signpost, and the 14 junctions change as you ride through them.
-Deleted: paragraphs, section headings, the "Stage 1-4" labels, the gradient header, the emoji, the decorative fade-in.
-```
+New version: `outputs/index.html`
 
-Concepts (nobody was available to choose, so I picked by the rule: the one furthest from a normal page that still has a place for every fact):
+What the visitor does: a bicycle wheel is spinning out of true and rubbing a caliper. They tighten four spokes (Workshop, School, City, Saturdays). Each click really reduces the wobble, and each one hangs a repair tag with that part of her story. When all four are done the wheel runs true and her email appears.
 
-1. **Pedal her route** (built): her career as a ride through the city. You drag the crank, hold "Hold to pedal" or use the arrow keys, and the bike moves. Detail: on the junction stretch, each of the 14 cross streets gets a white bike-crossing marking only after you have ridden through it.
-2. **Up on the repair stand** (rejected): a bike clamped in a workshop stand, and each part you turn shows a fact. It is closer to her workshop past, but you explore it in any order and lose the mechanic-to-planner path, which is the point of the page.
-
-Brief: for anyone deciding whether to hire or contact her. They should feel the path from repair stand to city planning. Only this subject offers a career that is itself a bike route.
-Template avoided: a scrolling About page with section headings, which both v1 and v2 used.
-Kill-list: paragraphs, headings, stage labels, the gradient hero, emoji, motion used as decoration.
-The audience: about a minute of pedalling, five stops, then home to Saturday mornings, where they can ring the bell or email her.
-Words: 94 visible words against a budget of 120. No text unit is longer than two sentences.
-Facts: all 10 of 10 from FACTS.md are on the page. Nothing is invented: no street names, no extra numbers, and the map is schematic with no labels.
-Floors:
-- With reduced motion on, each press jumps to the next stop and all transitions are off.
-- Sound only plays if you press "Ring the bell".
-- The map has a text title.
-- All signpost text stays in the page for screen readers.
-- The crank is a keyboard-operable slider.
-- "Show the whole route" reveals everything at once.
-Checked: I rendered it in Chrome in light and dark mode, at the start and the end of the route. The signposts don't overlap or get clipped.
-Baseline: a standard page has you read about her bike work. Here you do it: you pedal, and her career moves under your hands.
-Retelling: "Her About page is a bike ride: you turn the pedals and her career rolls past on signposts."
+Brief: for someone sizing up Mira; they should feel the mechanic-to-planner story by doing the mechanic's job; only she has a repair stand and a city map in one life.
+Concept: The truing stand. Rejected: a Saturday-morning workshop walk-through (more scrolling); a junction you ride through before and after (would need invented injury behaviour).
+Crux: no photo in the source (searched work/ only); the moment of value is the mechanic's act, so it happens on the page.
+Words: about 85 visible. No unit over two sentences.
+Audit: clean. Looked at: `outputs/index.first.png` (taken before a small viewBox tweak that stops the "CALIPER" label clipping; not re-shot).
+Facts: all 9 in FACTS.md are present; nothing invented. The 38% is labelled "city report" and the 11,000 as her own count.
+Floors: reduced motion stops the spin and applies clicks instantly; no sound; the wheel has an aria-label and the facts are in the DOM.
+Not checked: dark mode and the mobile layout were not screenshotted. The page uses its own colours.
+Retelling: "Her About page is a wobbly wheel, and you true it one spoke at a time to read her life."

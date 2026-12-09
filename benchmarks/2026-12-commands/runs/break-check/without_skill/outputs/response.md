@@ -1,39 +1,25 @@
-I reviewed `work/page.html` against `work/FACTS.md` and didn't change either file. The page gets the founding facts right: 2022, Tallinn, two founders. It also gets 9 currencies right. Everything else is overstated, made up, or vague. The page ignores the one specific fact you have, and it looks like a stock template.
+I reviewed work/page.html against work/FACTS.md. The page is unchanged.
 
-## 1. Claims that disagree with the facts or aren't in them (fix these first)
+**Claims that contradict or go beyond the facts**
 
-| Where | Page says | Facts say | Problem |
-|---|---|---|---|
-| Hero stat | "3,400+ customers" | 3,400 paying customers | The "+" makes the number bigger than the facts support, and dropping "paying" loses the strongest part. Use "3,400 paying customers". |
-| Hero stat | "99.99% uptime" | Nothing | Made up. An uptime figure is something people can hold you to, so a number with no source is a real risk. Remove it unless you have monitoring data behind it. |
-| Card "Fast" | "Create invoices in seconds." | 48 seconds on average (product analytics, May 2025) | Vague where you have an exact number. Use "48 seconds on average" and keep the source and date nearby. |
-| Card "Global" | "Send invoices anywhere." | Invoices are sent in 9 currencies | Goes too far. Supporting 9 currencies doesn't mean "anywhere". Say "in 9 currencies". |
-| Card "Simple" | "No learning curve." | Nothing | Nothing backs this up. The 48-second figure already makes the point honestly. |
-| Story | "tired of chasing payments", "started building in a small apartment" | Nothing | Made-up backstory. Remove it, or get the real story from the founders. |
-| Story | "Today thousands of freelancers rely on it every day." | 3,400 paying customers | "Every day" has no data behind it, and "thousands" is vaguer than the real number. |
-| Hero subline | "Join the movement that is changing how independent work gets paid." | Nothing | Hype that nothing supports. |
+1. **"99.99% uptime" has no source.** FACTS.md says nothing about uptime. It is the only invented number in the stat row, and it is a specific, checkable promise. Remove it or get a real figure from monitoring.
+2. **"3,400+ customers" is slightly off.** The fact is 3,400 paying customers. "+" implies more than 3,400, and "customers" drops "paying". Use "3,400 paying customers", or confirm the number has grown.
+3. **"Create invoices in seconds" is vague against what you have.** The measured figure is an average of 48 seconds (May 2025 analytics). "Seconds" is defensible but soft. "About 48 seconds on average" is accurate, though "in seconds" may read oddly next to it.
+4. **"Today thousands of freelancers rely on it every day" is not supported.** The facts give 3,400 paying customers. They say nothing about daily use, and "thousands" is the loose version of 3,400 (it can be defended, but only just). "Every day" is unsupported. Drop it or use the real number.
+5. **"Send invoices anywhere" overclaims.** The fact is 9 currencies, which is not "anywhere". Say "in 9 currencies".
+6. **"Two people" and "a small apartment" are not all supported.** "Founded in 2022 in Tallinn by two people" matches. "They started building in a small apartment" is not in the facts. It is invented colour and should be removed or verified.
+7. **"Join the movement that is changing how independent work gets paid" is unsupported.** Nothing in the facts backs a "movement" or a claim of changing an industry. This is marketing filler.
+8. **"No learning curve" is unsupported.** No fact backs it. It is an absolute claim.
 
-## 2. Copy
+**Correct as written:** 9 currencies, founded 2022, Tallinn, two founders, invoicing app for freelancers.
 
-- The 48-second figure is the most specific and believable fact you have, and the page never uses it. It belongs in the hero.
-- The headline "Invoicing, reimagined for freelancers." is generic and could sit on any competitor's site.
-- "Our story" says almost nothing: "Over time the product grew", "We are proud of what we have built and excited about what comes next". Once the made-up parts and the filler are gone, only "founded in 2022 in Tallinn by two people" is left.
-- "Our mission" is a generic belief statement with no facts in it. It repeats what the hero already implies.
+**Other problems (not fact errors)**
 
-## 3. Design and accessibility
+- **Weak copy.** The "Our story" paragraph is generic: "tired of chasing payments", "believed freelancers deserved better", "over time the product grew", "proud and excited". It would fit any startup. The one concrete fact available, 48 seconds per invoice, is not used. The mission section is similar filler.
+- **Hero headline** "reimagined" is a stock phrase and says nothing specific.
+- **Motion.** The cards float forever (`animation: ... infinite`). That is distracting and there is no `prefers-reduced-motion` handling. The stat numbers animate as a fade-and-slide (named "count" but it doesn't count). They run once on load, whether or not they are on screen.
+- **Contrast.** White text on the indigo-to-pink gradient may fail WCAG AA at the pink end. I did not measure it.
+- **Layout.** `.cards` is a fixed 3-column grid with no breakpoint, so it will be cramped on mobile. There is no viewport meta tag, so mobile browsers will render it at desktop width. The `.cards` grid has no max-width, unlike `section`.
+- **Semantics.** There is no `<main>` landmark and no nav or footer. The cards use `h3` directly after the `h1` with no `h2`, which skips a heading level.
 
-- **Contrast fails.** White text on the gradient is about 4.5:1 at the indigo end (#6366f1) and about 3.5:1 at the pink end (#ec4899). The tagline at normal size needs 4.5:1 for WCAG AA, so it fails across most of the gradient. The 48px stat numbers pass.
-- **Motion never stops.** Every card bobs forever (`float 3s infinite`), and nothing respects `prefers-reduced-motion`. It distracts readers and is an accessibility problem. Also, the `count` animation is a fade and slide, not a count-up, so the name is wrong.
-- **Broken on phones.** There is no `<meta name="viewport">`. The card grid is fixed at 3 columns and the stats row has no `flex-wrap`, so on a narrow screen it either shrinks down at desktop width or overflows.
-- **Template layout.** Gradient hero, row of three stats, three floating feature cards, then "Our story" and "Our mission": this is the default layout for this kind of page. Combined with the generic copy, it doesn't look like it was made for this product.
-- **Semantics.** The heading levels jump from `h1` straight to `h3` in the cards. There is no `<main>` landmark. The stat numbers use `<b>` with their labels run together, so a screen reader reads "3,400+customers". There is no meta description.
-
-## 4. What I'd keep
-
-The founding line (2022, Tallinn, two people) and "9 currencies" are accurate. Build the page from the five facts, and drop or source everything else.
-
-## Questions before a rewrite
-
-1. Do you have a measured uptime figure, with a period and a source? If not, I'll remove the stat.
-2. Is there a real founding story (who the founders are, why they started), or should the story section only state the facts?
-3. Do you want "paying" in the customer stat? I'd keep it, but it's your call.
+**Suggested fix order:** remove the uptime stat, fix the customer and currency wording, cut the invented apartment detail and "movement" line, then rewrite the story using real facts.
