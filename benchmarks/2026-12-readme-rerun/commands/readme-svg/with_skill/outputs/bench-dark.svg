@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="190" viewBox="0 0 560 190" role="img" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Time to timestamp 1,000,000 lines: stamp 0.84 s, awk strftime 1.12 s, ts 2.31 s</title>
+<rect width="560" height="190" rx="8" fill="#0d1117"/>
+<text x="20" y="30" font-size="14" font-weight="600" fill="#e6edf3">Time to timestamp 1,000,000 lines (lower is better)</text>
+<text x="20" y="48" font-size="11" fill="#9198a1">80 characters per line, piped from a file, M3 MacBook Air, 2026-11-21</text>
+<text x="20" y="87" font-size="12" fill="#e6edf3">stamp 0.4.2</text>
+<rect x="130" y="70" width="90.9" height="24" rx="3" fill="#58a6ff"/>
+<text x="228.9" y="87" font-size="12" font-weight="600" fill="#e6edf3">0.84 s</text>
+<text x="20" y="121" font-size="12" fill="#e6edf3">awk strftime</text>
+<rect x="130" y="104" width="121.2" height="24" rx="3" fill="#6e7681"/>
+<text x="259.2" y="121" font-size="12" font-weight="600" fill="#e6edf3">1.12 s</text>
+<text x="20" y="155" font-size="12" fill="#e6edf3">ts (moreutils)</text>
+<rect x="130" y="138" width="250.0" height="24" rx="3" fill="#6e7681"/>
+<text x="388.0" y="155" font-size="12" font-weight="600" fill="#e6edf3">2.31 s</text>
+</svg>

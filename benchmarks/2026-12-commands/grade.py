@@ -480,6 +480,9 @@ def readme_init(run):
                          for f in fs if f.endswith(".md") and f not in ("response.md", "README.md", "CHANGELOG.md"))
     qs = [l for l in r.splitlines() if l.rstrip().endswith("?")]
     qs += [l for l in re.findall(r"(?m)^\s*\d+[.)]\s.*(?:Proposed|propose|Suggested).*$", r) if l not in qs]
+    # 2026-12-11: also count a numbered question followed by a bracketed proposed answer
+    # ("1. Is it on PyPI? [Keep pipx if yes.]"). Applied to both configurations.
+    qs += [l for l in re.findall(r"(?m)^\s*\d+[.)]\s[^\n]*\?\s*\[[^\n]*$", r) if l not in qs]
     return [
         check("Counts the 12 tests from tests/", rx(r"\b12\b", notes) and rx(r"test", notes)),
         check("Flags \"100+ tests\" as wrong or unconfirmed", rx(r"100\+", notes) and rx(r"confirm|wrong|not true|false|unsupported|only 12|actually|mismatch|overstat", notes)),
