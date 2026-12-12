@@ -21,6 +21,35 @@ Everything after that is reference. Every visual must be taken from, or
 drawn about, this project. If it could be pasted into another repo's README
 unchanged, it is decoration: delete it.
 
+## Glance first, read on demand
+
+The core value of every README this skill touches. A visitor skims; a
+README that hands them paragraphs is tiring and gets closed.
+
+- **A glance must spark interest.** The first screen is the project shown
+  working plus one sentence on what it does for the reader. No paragraph
+  stands between the title and the proof.
+- **Every section leads with something seen, not read:** a capture, a
+  diagram, cards, a small table of real numbers, a command and its output.
+  The visual carries the section's point on its own; its text is a caption
+  of one or two lines.
+- **The full text is there, folded.** Explanations, reference lists, the
+  file tree, every endpoint, the test output: keep all of it, inside
+  `<details>` with a summary that says what is inside ("How the search
+  debounce works", "All 9 endpoints"). Nothing a reader needs is cut;
+  nothing they don't need yet is in their face.
+- **No wall.** No paragraph over three lines; no section with more than
+  about eight lines of visible prose. Past that, fold it or turn it into
+  a visual.
+- **Status sections are a glance, too.** Tests, Limits, Known issues and
+  similar show a compact summary first: a one-line result (`2 tests, 0
+  ran: target does not compile`) or a small table of item and effect, one
+  short line each. Causes, code references and error output go in
+  `<details>` under it.
+- **Each image appears once.** A screen in the hero is not shown again
+  under Features, and two images never show the same screen. If a feature
+  is already visible in the hero, its card points there instead.
+
 ## Commands
 
 | Command | Group | What it does | Reference |
@@ -81,6 +110,11 @@ facts, their sources and the brand assets not to touch.
   - for an app, compose the key screens into one hero image (same scale,
     rounded corners, even spacing, neutral background) and give each
     feature its own capture beside its description;
+  - a recording goes in the middle of that hero, as the moving screen
+    between the stills, never as a second image below it;
+  - callout and label text on an image must be readable at the width the
+    README shows it (at least 13 px there): size the font for the final
+    display width, not the capture's native size;
   - if something on screen must not appear, change what is on screen
     (another view, other data) instead of cropping around it;
   - captions say what the reader is looking at, never how it was captured.
@@ -92,14 +126,22 @@ facts, their sources and the brand assets not to touch.
   it is visible, not collapsed. Things a reader will hit (a missing key,
   a test target that doesn't build) are stated where they will hit them,
   with what happens.
-- **Look before you deliver.** Render the README as GitHub will and look at
-  the render. If the first screen would not make a stranger stop, or reads
-  like a wiki page, it is not done.
+- **Look before you deliver. This is not optional.** Render the README as
+  GitHub will (a Markdown renderer or a headless browser at about 880 px),
+  take a screenshot, and look at it. If the first screen would not make a
+  stranger stop, any label is too small to read, a diagram is tangled, or
+  a section reads like a wiki page, fix it and render again. Say in the
+  report that you looked, and what you changed after looking.
 - **A diagram must explain something true** about this project's structure
   or data flow that a sentence cannot. When data comes from two or more
   sources, or passes through distinct stages (fetch, parse, store, show),
   draw that flow with the real names from the code: readers expect it and
   a paragraph does it worse. Never add a diagram to meet a count.
+- **Diagrams must read at README width.** Mermaid is fine up to about
+  eight boxes. Past that, GitHub shrinks it until the labels can't be
+  read: draw it as an SVG instead (the `svg` command), with layers as
+  bands, labels at least 14 px at the size it is shown, and colours that
+  work in light and dark.
 - **An architecture diagram is a map, not a chain of boxes.** Group the
   types by layer or module (UI, state, domain, data, external services),
   one box per real type, and label each arrow with what crosses it (JSON,

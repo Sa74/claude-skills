@@ -71,19 +71,23 @@ only that section. The rules in SKILL.md apply throughout.
       map (types grouped by layer, labelled arrows, protocols and their
       test doubles), the annotated screen, and what is worth reading in
       the code.
-   ## Tests: what they cover, the command to run them, and what happened
-      when you ran them (passed/failed counts, or the build error) Collapse it in <details> only
+   ## Tests: one visible line with the result of your run (passed/failed
+      counts, or "does not compile"), then what they cover, the command
+      and the error output folded in <details> Collapse it in <details> only
       when users are the audience.
    ## Limits: what a user or a developer cloning it will hit, from the
       code and your run (missing screens, broken features, a test target
-      that doesn't build), each with what happens
+      that doesn't build), as a short table of item and effect; causes and
+      code references folded in <details>
    ## License (and any required credit)
    ```
 
    Prose stays short: no paragraph over three lines, no bullet over two.
-6. **Look at it.** Render the README the way GitHub will (a Markdown
-   renderer, or the GitHub preview) and view the render at desktop and
-   phone width. Ask: would a stranger stop on this first screen? Is any
+6. **Look at it (required).** Render the README the way GitHub will (a
+   Markdown renderer, or a headless browser at about 880 px and at phone
+   width), screenshot it, and view the screenshot. Check it against
+   "Glance first, read on demand" in SKILL.md: proof on the first screen,
+   every section led by a visual, long text folded, labels readable. Ask: would a stranger stop on this first screen? Is any
    image misaligned, cut off, blurry, or showing debug UI? Does anything
    read like a wiki page? Fix and render again until the answer is right.
 7. **Check:** run `python3 scripts/audit.py README.md` (path relative to the
