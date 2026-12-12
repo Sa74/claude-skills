@@ -270,16 +270,16 @@ Usual order: `setup` once, then `ship`; `dashboard` a few days later.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-checks-dark.svg" />
-    <img src="assets/benchmarks-checks-light.svg" width="760" alt="Checks passed in December 2026, without and with each skill: apple 25 and 27 of 27, l10n 31 and 35 of 35, readme 26 and 29 of 31, break 11 and 13 of 14, release 17 and 17 of 17" />
+    <img src="assets/benchmarks-checks-light.svg" width="760" alt="Checks passed in December 2026, without and with each skill: apple 25 and 27 of 27, l10n 31 and 35 of 35, readme 26 and 29 of 31, break 11 and 13 of 14, release 47 and 52 of 52" />
   </picture>
 </p>
 
-Read the gap, not the absolute score: the only difference inside each pair of bars is whether the skill was read first.
+Read the gap, not the absolute score: the only difference inside each pair of bars is whether the skill was read first. `release` is from its harder December round ([`benchmarks/2026-12-release`](benchmarks/2026-12-release)), after the skill was rebuilt around scripts.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-commands-dark.svg" />
-    <img src="assets/benchmarks-commands-light.svg" width="760" alt="Checks passed per command without and with the skill. apple: init 7 and 7 of 7, structure 7 and 8 of 8, test 9 and 9, modernize 8 and 8, audit 10 and 10, harden 8 and 8, ship 9 and 9. l10n: init 7 and 8 of 8, glossary check 6 and 6, glossary add 4 and 5 of 5, audit 8 and 8. break: diagnose 5 and 6 of 6, pitch 6 and 8 of 8, escalate 3 and 8 of 8, style 4 and 6 of 8, check 8 and 8 of 8, build for the Ringside site 8 and 12 of 12, build for a support quarter 7 and 7 of 8, build for a bee study 4 and 7 of 8. readme: init 6 and 7 of 7, svg 7 and 7, distill 6 and 6 of 6, bolder 7 and 7, polish 7 and 7." />
+    <img src="assets/benchmarks-commands-light.svg" width="760" alt="Checks passed per command without and with the skill. apple: init 7 and 7 of 7, structure 7 and 8 of 8, test 9 and 9, modernize 8 and 8, audit 10 and 10, harden 8 and 8, ship 9 and 9. l10n: init 7 and 8 of 8, glossary check 6 and 6, glossary add 4 and 5 of 5, audit 8 and 8. break: diagnose 5 and 6 of 6, pitch 6 and 8 of 8, escalate 3 and 8 of 8, style 4 and 6 of 8, check 8 and 8 of 8, build for the Ringside site 8 and 12 of 12, build for a support quarter 7 and 7 of 8, build for a bee study 4 and 7 of 8. readme: init 6 and 7 of 7, svg 7 and 7, distill 6 and 6 of 6, bolder 7 and 7, polish 7 and 7. release: ship 13 and 13 of 13, notes 9 and 10 of 10, verify 5 and 5, setup 6 and 8 of 8, ship with a known build failure and saved corrections 14 and 16 of 16." />
   </picture>
 </p>
 
@@ -309,7 +309,7 @@ One task per command, run with the command and as the same request in plain word
 - **The grader got stricter each round**, because each round added rules for what the last one had let through. A round-1 answer that passed "uses a `ButtonStyle`" with only `.buttonStyle(.plain)` fails under round-3 rules. So round-to-round deltas are soft; the with-versus-without gap inside one round is the part that holds.
 - **It measures the skill's content when read**, not whether the agent would have triggered it.
 - **The README checks were rewritten every round** to match the new bar, so its five rounds are five small benchmarks, not a trend line. The final, agent-graded round scored 9 of 36 without the skill and 32 of 36 with it.
-- **`release` had no benchmark until December 2026.** Before that it was measured by its release log: 19 of 26 releases since June, three questions per release cut to one, the fastest clean run 24 minutes. The indie-macOS rules inside `apple` started as one page of rules; 62 of the 89 lines in my global agent instructions still come from it.
+- **`release` had no benchmark until December 2026.** Its first December tasks were too easy to separate the two sides (17 of 17 each); the harder round in [`benchmarks/2026-12-release`](benchmarks/2026-12-release) is the one charted. Before that it was measured by its release log: 19 of 26 releases since June, three questions per release cut to one, the fastest clean run 24 minutes. The indie-macOS rules inside `apple` started as one page of rules; 62 of the 89 lines in my global agent instructions still come from it.
 - **The first rounds predate the commands.** Their final scores, without and with the skill: `apple` 32 and 41 of 42, `l10n` 17 and 25 of 25, `break` 9 and 18 of 18 (`readme` above). `readme` and `break` were re-run after their commands were added (old skill against new, one run each): 38 of 41 against 36 of 41, and 24 of 24 against 24 of 24. All five were run again in December 2026 (below).
 
 </details>
