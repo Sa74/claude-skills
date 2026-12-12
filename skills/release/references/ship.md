@@ -1,104 +1,67 @@
-# ship: steps 6 to 10 and failure handling
+# ship: steps 6 to 10
 
-Read this only when running `ship` (or the full release), after steps 0 to 5 in SKILL.md.
+Read after steps 1 to 5 in SKILL.md. Paths to scripts are in this skill's
+`scripts/` directory.
 
-## Step 6 — Write, commit and push the notes
+## 6. Write and push the notes
 
-Insert the approved block at the top of the entries in `notes.file`, above the
-previous newest version, under a heading `## <tag>`. Keep any comment header
-at the top of the file where it is.
-
-Show the diff for visibility, then:
+Put the approved block at the top of the entries in `notes.file`, under
+`## <tag>`, below any comment header. Then:
 
 ```bash
-git add <notes.file>
-git commit -m "<notes.commitMessage with {tag} filled in>"
-git push origin <releaseBranch>
+git add <notes.file> && git commit -m "<notes.commitMessage with {tag}>" && git push origin <releaseBranch>
 ```
 
-## Step 7 — Run the release
+## 7. Release
 
-**If `release.command` is set**, run it with `{level}`, `{version}` and `{tag}`
-filled in, and stream its output. On macOS, prefix long runs with
-`caffeinate -dimsu` so the machine stays awake.
+`release.command` set: run it with `{level}`, `{version}`, `{tag}` filled in
+(on macOS prefix long runs with `caffeinate -dimsu`). Empty: run
+`version.bump`, then `git commit -am "chore: bump version to <version>"`,
+`git tag <tag>`, `git push --atomic origin <releaseBranch> <tag>`; with no
+`build.workflow`, also `gh release create <tag> --notes-file <block>`.
 
-**If it is empty**, do the built-in release:
+## 8. Wait for the build, and handle a failure
 
-```bash
-<version.bump with {version} filled in>
-git commit -am "chore: bump version to <version>"
-git tag <tag>
-git push --atomic origin <releaseBranch> <tag>
-```
+Run `wait_release.py <tag>` once. It blocks until assets exist or the run
+fails; do not poll yourself.
 
-If `build.workflow` is empty, nothing builds on the tag. Create the GitHub
-release yourself from the approved notes:
+- `ready` → step 9.
+- `failed` with `known` set → do what its `action` says, without asking:
+  - `rerun-failed`: `gh run rerun <run> --failed --repo <repo>`, then
+    `wait_release.py <tag>` again. At most once per release; a second failure
+    is a real failure.
+  - `rerun`: `gh run rerun <run> --repo <repo>`, then wait again, once.
+  - `fix-and-retag`: stop. Report the cause and the fix from `note`. Moving
+    the tag is the user's call, and only while nothing is published.
+  - `stop`: stop and report.
+- `failed` with `known: null` → stop. Report the cause from `logTail` in one
+  line. Never re-run a failure you can't name; never publish a failed build.
+  After the user confirms what it was, offer to add it to `knownFailures`
+  (name, a regex over the log, action, note) so next time it is handled.
+- `timeout` → report the run's state; the tag is pushed, only publishing is
+  pending.
 
-```bash
-gh release create <tag> --repo <repo> --title "<tag>" --notes-file <file with the approved block>
-```
+## 9. Publish and verify
 
-## Step 8 — Wait for the build
+Run `publish.command` with `{tag}` if set. Then `verify_release.py <tag>`,
+which retries the feed once when the release is fresh (cache lag).
 
-When `build.workflow` is set, the tag push starts it. Wait until the release
-has assets, up to `build.timeoutMinutes`:
+## 10. Brief
 
-```bash
-until [ "$(gh release view <tag> --repo <repo> --json assets --jq '.assets|length' 2>/dev/null)" -gt 0 ]; do sleep 60; done
-gh run list --repo <repo> --workflow <build.workflow> -L 1 --json status,conclusion
-```
+- **Shipped:** `<tag>` (was `<previous>`)
+- **What's new:** the published notes
+- **Downloads:** asset URLs from `wait_release.py`
+- **Update feed:** from `verify_release.py`
+- **Handled:** any known failure that was re-run, by name
+- **Warnings:** open ⚠ items
 
-- **Build failed** → stop and report. Never publish a failed build.
-- **Release command exited before the build finished** → the tag is already
-  pushed and only publishing is pending. Keep waiting, then continue with
-  step 9.
-- **A release-only build step failed** (a step that debug builds and tests
-  never run): fix it on the release branch, then move the tag onto the fix so
-  CI rebuilds the fixed commit. Re-running the same tag rebuilds the broken
-  one.
+Mention `/release dashboard` for uptake.
 
-  ```bash
-  git push origin :refs/tags/<tag>                       # safe only while nothing is published
-  git tag -f <tag> <fix-sha> && git push origin <tag>
-  ```
+## When something fails
 
-## Step 9 — Publish and verify
-
-If `publish.command` is set, run it with `{tag}` filled in.
-
-Verify what the config describes:
-
-```bash
-# Public releases repo, if publish.releasesRepo is set
-gh release view <tag> --repo <publish.releasesRepo> --json assets,publishedAt \
-   --jq '{published: .publishedAt, assets: [.assets[].name]}'
-
-# Update feed, if publish.appcastURL is set (the query string defeats caches)
-curl -s "<publish.appcastURL>?cb=$RANDOM" -H "Cache-Control: no-cache" | grep -c "<version>"
-```
-
-A feed count of 0 right after publishing is usually CDN cache lag. Confirm the
-assets exist on the release first, then retry the feed after a minute before
-calling it a failure.
-
-## Step 10 — Brief
-
-Report, concisely:
-
-- **Shipped:** `<tag>` (was `<previous>`).
-- **What's new:** the published notes.
-- **Downloads:** the asset URLs.
-- **Update feed:** updated or not applicable.
-- **Warnings:** any preflight ⚠️ items still open.
-
-Mention `/release dashboard` for tracking uptake.
-
-## Failure handling
-
-- **Preflight blocker** → never proceed. Report what is red.
-- **User declines the gate** → stop and leave the tree as found. If the notes
-  were already written, `git checkout -- <notes.file>`.
-- **Release command fails before pushing** → nothing shipped. Report its
-  error.
-- **Build fails after the tag is pushed** → the tag exists with no assets. Do
-  not publish. Offer to re-run the workflow or re-point the tag (step 8).
+- Preflight ✗ → never continue.
+- The user declines the gate → leave the tree as found
+  (`git checkout -- <notes.file>` if written).
+- The release command fails before pushing → nothing shipped; report its error.
+- The build fails after the tag is pushed → the tag has no assets; don't
+  publish. Step 8 says what to do.

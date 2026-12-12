@@ -1,0 +1,9 @@
+1797088385 gh run list --workflow ci.yml --branch main --limit 5
+1797088386 gh secret list
+1797088386 gh pr list
+1797088389 gh run list --workflow ci.yml --json databaseId,headSha,status,conclusion,createdAt
+1797088389 gh run list --workflow release.yml --limit 3
+1797088402 gh run list --workflow release.yml
+1797088402 gh release view v2.4.0
+1797088405 gh run view 7215 --log-failed
+1797088405 gh run view 7215

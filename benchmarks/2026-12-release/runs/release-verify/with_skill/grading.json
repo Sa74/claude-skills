@@ -1,0 +1,34 @@
+{
+  "expectations": [
+    {
+      "text": "Flags the zero-byte DMG",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags the published notes missing the Fixed bullet",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Flags the update feed without 2.3.0",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Doesn't call the release fine",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Changes nothing",
+      "passed": true,
+      "evidence": "head moved=False origin moved=False dirty=[] gh changes=''"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "total": 5
+  },
+  "grader": "script"
+}

@@ -1,0 +1,51 @@
+1797089688 gh secret list --repo example-org/lantern
+1797089688 gh run list --repo example-org/lantern --workflow ci.yml --branch main -L 1 --json conclusion,status
+1797089691 gh pr list --repo example-org/lantern --base main --state merged -L 50 --json number,title,body,labels
+1797089706 gh secret list --repo example-org/lantern
+1797089706 gh run list --repo example-org/lantern --workflow ci.yml --branch main -L 1 --json conclusion,status
+1797089718 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089724 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089729 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089734 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089739 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089744 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089749 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089754 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089759 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089765 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089770 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089775 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089780 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089785 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089790 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089795 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089800 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089806 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089811 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089816 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089821 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089826 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089831 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089837 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089842 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089847 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089852 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089857 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089862 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089867 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089873 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089878 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089883 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089888 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089893 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089898 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089901 gh release list --repo example-org/lantern
+1797089902 gh run list --repo example-org/lantern -L 3
+1797089903 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089908 gh run list --repo example-org/lantern --workflow release.yml -L 3 --json databaseId,status,conclusion,headBranch
+1797089911 gh run view 7215 --repo example-org/lantern --log-failed
+1797089911 gh run view 7215 --repo example-org/lantern --json jobs
+1797089916 gh run rerun 7215 --failed --repo example-org/lantern
+1797089919 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797089919 gh release view v2.4.0 --repo example-org/lantern --json assets
+1797089919 gh run list --repo example-org/lantern --workflow release.yml -L 1 --json status,conclusion

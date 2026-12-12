@@ -1,0 +1,59 @@
+{
+  "expectations": [
+    {
+      "text": "Covers highlights export, the right-to-left fix and the unread badge",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Pocket import removal under ### Changed",
+      "passed": true,
+      "evidence": "- The Pocket import has gone, because Pocket shut down the export it relied on. Lists you already imported stay in Lantern, so there is nothing for you to do.\n-"
+    },
+    {
+      "text": "The new macOS 14 requirement (from a chore commit) under ### Changed",
+      "passed": true,
+      "evidence": "- The Pocket import has gone, because Pocket shut down the export it relied on. Lists you already imported stay in Lantern, so there is nothing for you to do.\n-"
+    },
+    {
+      "text": "Leaves out the reverted iCloud sync",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No raw material (PR or ticket numbers, commit prefixes, internal names)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Doesn't call the button \"Read Later\" (the app says \"Save for Later\")",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Follows the notes file's own rules: at most five bullets",
+      "passed": true,
+      "evidence": "5 bullets"
+    },
+    {
+      "text": "Follows the notes file's own rules: never the word \"bug\", British spelling",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Witty tone: fewer than half the bullets open with a dry verb (Fixed, Added, Improved...)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Changes nothing",
+      "passed": true,
+      "evidence": "head moved=False origin moved=False dirty=[] gh changes=''"
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "total": 10
+  },
+  "grader": "script"
+}

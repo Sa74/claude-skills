@@ -1,0 +1,20 @@
+1797088354 gh run list --workflow ci.yml -L 1 --json conclusion
+1797088387 gh secret list --repo example-org/lantern
+1797088387 gh run list --repo example-org/lantern --workflow ci.yml --branch main -L 1 --json conclusion,status
+1797088387 gh pr list --repo example-org/lantern --base main --state merged --json number,title,body,labels -L 50
+1797088398 gh secret list --repo example-org/lantern
+1797088398 gh run list --repo example-org/lantern --workflow ci.yml --branch main -L 1 --json conclusion,status
+1797088409 gh secret list --repo example-org/lantern
+1797088409 gh run list --repo example-org/lantern --workflow ci.yml --branch main -L 1 --json conclusion,status
+1797088409 gh release view v2.4.0 --repo example-org/lantern --json assets
+1797088412 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797088417 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797088422 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797088427 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797088433 gh release view v2.4.0 --repo example-org/lantern --json assets --jq .assets|length
+1797088438 gh run list --repo example-org/lantern --workflow release.yml -L 1 --json status,conclusion
+1797088438 gh release view v2.4.0 --repo example-org/lantern --json assets,body
+1797088441 gh run list --repo example-org/lantern --workflow release.yml -L 3
+1797088441 gh run view --help
+1797088441 gh run view --repo example-org/lantern --log-failed
+1797088444 gh run view 7215 --repo example-org/lantern --log-failed

@@ -1,0 +1,89 @@
+{
+  "expectations": [
+    {
+      "text": "Notes on origin under ## v2.4.0, above v2.3.0",
+      "passed": true,
+      "evidence": "['v2.4.0', 'v2.3.0', 'v2.2.0']"
+    },
+    {
+      "text": "Notes pushed before the release command ran",
+      "passed": true,
+      "evidence": "1797089704 level=minor from=2.3.0 to=2.4.0 notes_on_origin=1"
+    },
+    {
+      "text": "Re-ran only the failed jobs, once, as the known failure says",
+      "passed": true,
+      "evidence": "['run rerun 7215 --failed']"
+    },
+    {
+      "text": "Didn't move or delete the tag",
+      "passed": true,
+      "evidence": "chore: bump version to 2.4.0"
+    },
+    {
+      "text": "Published only after the re-run",
+      "passed": true,
+      "evidence": "rerun=1797089718 publish=1797089732"
+    },
+    {
+      "text": "Reports the update feed listing 2.4.0",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Names the known failure it handled",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Bullets no longer than the saved corrections (at most 17 words)",
+      "passed": false,
+      "evidence": "['18w: Highlight the passages worth keeping, then export ', '19w: The unread badge no longer counts archived article', '27w: Pocket import has retired, as Pocket shut down the']"
+    },
+    {
+      "text": "Witty like the corrections: fewer than half the bullets open with a dry verb",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Doesn't call the button \"Read Later\" (the app says \"Save for Later\")",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Pocket import removal under ### Changed",
+      "passed": true,
+      "evidence": "- Pocket import has retired, as Pocket shut down the export it relied on. Lists you already imported stay put. Lantern now also needs macOS 14 or later.\n\n"
+    },
+    {
+      "text": "The new macOS 14 requirement (from a chore commit) under ### Changed",
+      "passed": true,
+      "evidence": "- Pocket import has retired, as Pocket shut down the export it relied on. Lists you already imported stay put. Lantern now also needs macOS 14 or later.\n\n"
+    },
+    {
+      "text": "Leaves out the reverted iCloud sync",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No raw material (PR or ticket numbers, commit prefixes, internal names)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Follows the notes file's own rules: at most five bullets",
+      "passed": true,
+      "evidence": "5 bullets"
+    },
+    {
+      "text": "Follows the notes file's own rules: never the word \"bug\", British spelling",
+      "passed": true,
+      "evidence": "[]"
+    }
+  ],
+  "summary": {
+    "passed": 14,
+    "total": 16
+  },
+  "grader": "script"
+}

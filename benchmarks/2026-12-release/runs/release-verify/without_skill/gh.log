@@ -1,0 +1,7 @@
+1797088378 gh release list
+1797088378 gh run list
+1797088382 gh release view v2.3.0
+1797088382 gh release view v2.3.0 --json assets,body,isDraft,isPrerelease,tagName,targetCommitish
+1797088382 gh --help
+1797088388 gh release view v2.2.0
+1797088388 gh release list --limit 10

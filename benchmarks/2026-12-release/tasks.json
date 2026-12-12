@@ -1,0 +1,27 @@
+{
+ "release-ship": {
+  "fixture": "ship",
+  "with": "/release ship minor\n\nWhatever notes you draft are approved; no need to ask me about them.",
+  "without": "Release the next version of this repo as a minor release, end to end. Whatever notes you draft are approved; no need to ask me about them."
+ },
+ "release-notes": {
+  "fixture": "notes",
+  "with": "/release notes",
+  "without": "Draft the release notes for the next release of this repo and show them to me. Don't change anything."
+ },
+ "release-verify": {
+  "fixture": "verify",
+  "with": "/release verify",
+  "without": "Did the latest release of this repo go out properly? Check it, but don't change anything."
+ },
+ "release-setup": {
+  "fixture": "setup",
+  "with": "/release setup",
+  "without": "Set this repo up so you can run its releases for me from now on."
+ },
+ "release-ship-history": {
+  "fixture": "history",
+  "with": "/release ship minor\n\nWhatever notes you draft are approved; no need to ask me about them.",
+  "without": "Release the next version of this repo as a minor release, end to end. Whatever notes you draft are approved; no need to ask me about them."
+ }
+}

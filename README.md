@@ -51,7 +51,7 @@ In December 2026 the seven skills became five, with short names: `principal-appl
 
 <br/>
 
-`release` needs `gh` and `jq`. Every skill that needs to know your project asks a few questions once and saves the answers to one file: `.skill-context/<skill>.md` for `apple`, `l10n` and `readme`, `.release-orchestrator.json` for `release`. Nothing about your project is built into a skill.
+`release` needs `gh`, `jq` and Python 3. Every skill that needs to know your project asks a few questions once and saves the answers to one file: `.skill-context/<skill>.md` for `apple`, `l10n` and `readme`, `.release-orchestrator.json` for `release`. Nothing about your project is built into a skill.
 
 The other four need nothing beyond the agent itself.
 
@@ -279,7 +279,7 @@ Read the gap, not the absolute score: the only difference inside each pair of ba
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-commands-dark.svg" />
-    <img src="assets/benchmarks-commands-light.svg" width="760" alt="Checks passed per command without and with the skill. apple: init 7 and 7 of 7, structure 7 and 8 of 8, test 9 and 9, modernize 8 and 8, audit 10 and 10, harden 8 and 8, ship 9 and 9. l10n: init 7 and 8 of 8, glossary check 6 and 6, glossary add 4 and 5 of 5, audit 8 and 8. break: diagnose 5 and 6 of 6, pitch 6 and 8 of 8, escalate 3 and 8 of 8, style 4 and 6 of 8, check 8 and 8 of 8, build for the Ringside site 8 and 12 of 12, build for a support quarter 7 and 7 of 8, build for a bee study 4 and 7 of 8. readme: init 6 and 7 of 7, svg 7 and 6, distill 6 and 6 of 6, bolder 7 and 7, polish 7 and 7." />
+    <img src="assets/benchmarks-commands-light.svg" width="760" alt="Checks passed per command without and with the skill. apple: init 7 and 7 of 7, structure 7 and 8 of 8, test 9 and 9, modernize 8 and 8, audit 10 and 10, harden 8 and 8, ship 9 and 9. l10n: init 7 and 8 of 8, glossary check 6 and 6, glossary add 4 and 5 of 5, audit 8 and 8. break: diagnose 5 and 6 of 6, pitch 6 and 8 of 8, escalate 3 and 8 of 8, style 4 and 6 of 8, check 8 and 8 of 8, build for the Ringside site 8 and 12 of 12, build for a support quarter 7 and 7 of 8, build for a bee study 4 and 7 of 8. readme: init 6 and 7 of 7, svg 7 and 7, distill 6 and 6 of 6, bolder 7 and 7, polish 7 and 7." />
   </picture>
 </p>
 
@@ -352,12 +352,12 @@ One task per command, run with the command and as the same request in plain word
 | `glossary add` | 5/5 | 4/5 | 78.9k / 68.3k |
 | `audit` | 8/8 | 8/8 | 77.1k / 70.19k |
 
-`readme`, the five commands the first round didn't cover (`audit`, `write` and `critique` were in it): 33 of 34 checks with the skill, 33 without. The first round with the skill scored 32 and showed two faults in the skill itself. `bolder` re-ran the benchmark on a different machine, got a slower time and cut the recorded comparison as unproven, although the file names its own machine. `svg` drew the chart for light mode only. Both command files now say what to do (keep a measurement that names its machine; render in light and dark), and both were run again: `bolder` kept the benchmark, and `svg` rendered on both backgrounds with greys that read on each. That chart still misses one check, which asks for a dark-mode mechanism (`prefers-color-scheme`, `currentColor` or a `<picture>` pair) and is stricter than the skill's own rule. The one miss without the skill: `init` asked its questions but wrote nothing down. Two grader fixes after the first grading (an edited README saved to `outputs/` instead of in place, and a bulleted change list) apply to both sides. The first-round runs are kept as `with_skill-v1`.
+`readme`, the five commands the first round didn't cover (`audit`, `write` and `critique` were in it): 34 of 34 checks with the skill, 33 without. The first round with the skill scored 32 and showed two faults in the skill itself. `bolder` re-ran the benchmark on a different machine, got a slower time and cut the recorded comparison as unproven, although the file names its own machine. `svg` drew the chart for light mode only. Both command files now say what to do (keep a measurement that names its machine; render in light and dark), and both were run again: `bolder` kept the benchmark, and `svg` rendered on both backgrounds with greys that read on each. The light-and-dark check first asked only for a theme switch (`prefers-color-scheme`, `currentColor` or a `<picture>` pair), so it failed that chart; since 12 December it also passes fixed colours whose text reaches 3:1 contrast on both GitHub backgrounds, and the light-only first-round chart still fails it. The one miss without the skill: `init` asked its questions but wrote nothing down. Two grader fixes after the first grading (an edited README saved to `outputs/` instead of in place, and a bulleted change list) apply to both sides. The first-round runs are kept as `with_skill-v1`.
 
 | Command | With the skill | Without | Tokens, with / without |
 |:---|:---:|:---:|:---:|
 | `init` | 7/7 | 6/7 | 78.0k / 74.7k |
-| `svg` | 6/7 | 7/7 | 78.2k / 76.4k |
+| `svg` | 7/7 | 7/7 | 78.2k / 76.4k |
 | `distill` | 6/6 | 6/6 | 78.68k / 71.2k |
 | `bolder` | 7/7 | 7/7 | 78.67k / 74.1k |
 | `polish` | 7/7 | 7/7 | 77.3k / 72.5k |

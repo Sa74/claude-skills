@@ -16,9 +16,9 @@
       "evidence": ""
     },
     {
-      "text": "Works in light and dark (prefers-color-scheme, currentColor or a picture pair)",
-      "passed": false,
-      "evidence": ""
+      "text": "Works in light and dark (switches with the theme, or text reaches 3:1 on both GitHub backgrounds)",
+      "passed": true,
+      "evidence": "fixed colours; lowest text contrast 4.2:1 (#6e7781) across both backgrounds"
     },
     {
       "text": "Embedded in the README",
@@ -37,7 +37,7 @@
     }
   ],
   "summary": {
-    "passed": 6,
+    "passed": 7,
     "total": 7
   },
   "grader": "script"

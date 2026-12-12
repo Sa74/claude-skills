@@ -1,0 +1,131 @@
+{
+ "root": "<run>/work",
+ "config": ".release-orchestrator.json",
+ "branch": "main",
+ "releaseBranch": "main",
+ "onReleaseBranch": true,
+ "clean": true,
+ "dirty": [],
+ "synced": true,
+ "lastTag": "v2.3.0",
+ "version": "2.3.0",
+ "commits": [
+  {
+   "sha": "f720acd",
+   "subject": "feat: highlight passages and export highlights as Markdown (#88)",
+   "body": "",
+   "kind": "feature"
+  },
+  {
+   "sha": "af8476f",
+   "subject": "fix: right-to-left articles no longer render backwards (#90)",
+   "body": "",
+   "kind": "fix"
+  },
+  {
+   "sha": "c9fd96d",
+   "subject": "feat: add Read Later button to the share menu (#91)",
+   "body": "",
+   "kind": "feature"
+  },
+  {
+   "sha": "ab10e61",
+   "subject": "ci: cache SwiftPM packages in release.yml",
+   "body": "",
+   "kind": "internal"
+  },
+  {
+   "sha": "83b8d22",
+   "subject": "chore: raise deployment target to 14.0 (LAN-212)",
+   "body": "",
+   "kind": "internal",
+   "userFacing": "changes a minimum OS or runtime: -\t\t\tMACOSX_DEPLOYMENT_TARGET = 13.0; / +\t\t\tMACOSX_DEPLOYMENT_TARGET = 14.0;"
+  },
+  {
+   "sha": "0c98e14",
+   "subject": "feat!: remove Pocket import",
+   "body": "BREAKING CHANGE: Pocket shut down its export API, so the Pocket import is gone. Lists already imported stay in Lantern.",
+   "kind": "breaking"
+  },
+  {
+   "sha": "a094fd7",
+   "subject": "refactor: split ArticleStore into ArticleRepository and ArticleCache",
+   "body": "",
+   "kind": "internal"
+  },
+  {
+   "sha": "688e178",
+   "subject": "fix: unread badge no longer counts archived articles (#97)",
+   "body": "",
+   "kind": "fix"
+  },
+  {
+   "sha": "40f9a86",
+   "subject": "test: snapshot tests for the reader view",
+   "body": "",
+   "kind": "internal"
+  }
+ ],
+ "reverted": [
+  "feat: sync reading position across Macs with iCloud (#94)"
+ ],
+ "counts": {
+  "breaking": 1,
+  "feature": 2,
+  "fix": 2,
+  "internal": 4
+ },
+ "mergedPRs": [],
+ "recommend": {
+  "level": "major",
+  "next": "3.0.0",
+  "reason": "a commit is marked breaking; the user may still choose lower",
+  "tag": "v3.0.0"
+ },
+ "notes": {
+  "file": "RELEASE_NOTES.md",
+  "tone": "witty",
+  "lastBlock": {
+   "tag": "v2.3.0",
+   "text": "### New\n- Lantern finally learned to read in the dark: a proper dark theme, with a sepia option for the purists.\n\n### Fixed\n- Long articles used to lose your place whenever the window resized. They hold on to it now, like a good bookmark."
+  },
+  "corrections": [
+   {
+    "date": "2026-09-02",
+    "before": "- Fixed an issue where the reading list did not refresh after syncing with the server in some cases.",
+    "after": "- The reading list sulked after every sync. It refreshes on cue now."
+   },
+   {
+    "date": "2026-09-30",
+    "before": "- Added the ability to change the font size of articles from the View menu, which makes long articles easier to read.",
+    "after": "- Squinting is optional: the View menu now makes the text bigger."
+   },
+   {
+    "date": "2026-10-20",
+    "before": "- Improved dark mode so that the background colour and the text colour of articles have better contrast in low light.",
+    "after": "- Lantern finally learned to read in the dark, with a sepia option for the purists."
+   }
+  ]
+ },
+ "knownFailures": [
+  {
+   "name": "dSYM upload crash",
+   "match": "Segmentation fault.*upload-symbols|upload-symbols.*Segmentation fault",
+   "action": "rerun-failed",
+   "note": "Crashlytics' upload-symbols tool crashes now and then after a good build. Re-running the failed job clears it."
+  },
+  {
+   "name": "notary timeout",
+   "match": "notarytool.*(connectTimeout|timed out)",
+   "action": "rerun",
+   "note": "Apple's notary service timed out. Re-run the same run; no new tag needed."
+  },
+  {
+   "name": "hardened runtime off",
+   "match": "hardened runtime",
+   "action": "fix-and-retag",
+   "note": "Enable the hardened runtime for Release, then move the tag to the fix while nothing is published."
+  }
+ ],
+ "warnings": []
+}

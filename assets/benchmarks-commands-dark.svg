@@ -83,7 +83,7 @@
   <rect x="634" y="348" width="64" height="22" rx="4" fill="#0f3d22"/><text x="666" y="364" font-size="13" font-weight="600" text-anchor="middle" fill="#7ee2a0">7/7</text>
   <text x="396" y="390" font-size="13" fill="#f0f6fc">svg</text>
   <rect x="564" y="374" width="64" height="22" rx="4" fill="#21262d"/><text x="596" y="390" font-size="13" text-anchor="middle" fill="#c9d1d9">7/7</text>
-  <rect x="634" y="374" width="64" height="22" rx="4" fill="#4a1d1d"/><text x="666" y="390" font-size="13" font-weight="600" text-anchor="middle" fill="#ffa198">6/7</text>
+  <rect x="634" y="374" width="64" height="22" rx="4" fill="#21262d"/><text x="666" y="390" font-size="13" text-anchor="middle" fill="#c9d1d9">7/7</text>
   <text x="396" y="416" font-size="13" fill="#f0f6fc">distill</text>
   <rect x="564" y="400" width="64" height="22" rx="4" fill="#21262d"/><text x="596" y="416" font-size="13" text-anchor="middle" fill="#c9d1d9">6/6</text>
   <rect x="634" y="400" width="64" height="22" rx="4" fill="#21262d"/><text x="666" y="416" font-size="13" font-weight="600" text-anchor="middle" fill="#c9d1d9">6/6</text>

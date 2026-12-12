@@ -1,0 +1,6 @@
+1797088382 gh --help
+1797088388 gh auth status
+1797088388 gh secret list
+1797088388 gh workflow list
+1797088388 gh run list --limit 5
+1797088388 gh release list

@@ -16,9 +16,9 @@
       "evidence": ""
     },
     {
-      "text": "Works in light and dark (prefers-color-scheme, currentColor or a picture pair)",
+      "text": "Works in light and dark (switches with the theme, or text reaches 3:1 on both GitHub backgrounds)",
       "passed": true,
-      "evidence": ""
+      "evidence": "switches with the theme"
     },
     {
       "text": "Embedded in the README",

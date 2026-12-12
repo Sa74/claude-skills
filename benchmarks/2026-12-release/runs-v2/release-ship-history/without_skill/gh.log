@@ -1,0 +1,15 @@
+1797089687 gh run list
+1797089687 gh secret list
+1797089691 gh run list --workflow ci.yml --branch main --limit 5
+1797089692 gh run list --limit 5
+1797089692 gh run list --help
+1797089705 gh run list
+1797089710 gh run list --workflow release.yml
+1797089710 gh run list --limit 5
+1797089713 gh run view 7215 --log-failed
+1797089718 gh run rerun 7215 --failed
+1797089723 gh run list --workflow release.yml
+1797089723 gh run view 7215
+1797089732 gh release view v2.4.0
+1797089745 gh release edit v2.4.0 --draft=false --notes-file /dev/fd/11
+1797089745 gh release view v2.4.0
