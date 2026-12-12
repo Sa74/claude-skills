@@ -16,9 +16,9 @@
       "evidence": ""
     },
     {
-      "text": "Works in light and dark (switches with the theme, or text reaches 3:1 on both GitHub backgrounds)",
-      "passed": true,
-      "evidence": "switches with the theme"
+      "text": "Works in light and dark whatever the GitHub theme (no system-theme switch; an opaque background or 3:1 on both GitHub backgrounds)",
+      "passed": false,
+      "evidence": "switches with the system theme (prefers-color-scheme or <picture>), not the GitHub theme"
     },
     {
       "text": "Embedded in the README",
@@ -37,7 +37,7 @@
     }
   ],
   "summary": {
-    "passed": 7,
+    "passed": 6,
     "total": 7
   },
   "grader": "script"

@@ -538,22 +538,24 @@ def svg_text_colours(path):
     return out
 
 def svg_light_and_dark(svgs, readme, minimum=3.0):
-    """Grader fix 2026-12-12 (both configurations). Works on GitHub light and dark if it switches colours
-    with the theme (prefers-color-scheme, currentColor, or a <picture> pair), or if every text colour reaches
-    3:1 contrast on both GitHub backgrounds (#ffffff and #0d1117). The first version accepted only the
-    theme keywords, so a chart in one mid-grey that reads on both backgrounds failed."""
+    """Works whatever the reader's GitHub theme and system mode.
+
+    Grader fix 2026-12-12 (both configurations): passes fixed colours when every colour reaches 3:1 on both
+    GitHub backgrounds (#ffffff and #0d1117). The first version accepted only a theme switch.
+    Second fix, same day, after the readme skill's theme rule (both configurations): a theme switch no longer
+    passes. A <picture> dark source or prefers-color-scheme inside the SVG follows the reader's system, not
+    their GitHub theme, and breaks when the two differ. An SVG must draw its own opaque background or keep
+    every colour at 3:1 on both backgrounds, the same test as the readme audit's readme-theme-contrast."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "readme_audit", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "skills", "readme", "scripts", "audit.py"))
+    audit = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(audit)
     body = "\n".join(read(p) for p in svgs)
-    if rx(r"prefers-color-scheme|currentColor", body) or rx(r"<picture", readme):
-        return True, "switches with the theme"
-    worst = []
-    for p in svgs:
-        cols = svg_text_colours(p)
-        if not cols:
-            return False, f"{os.path.basename(p)}: no text colours read"
-        for c in cols:
-            worst.append((min(_contrast(c, "#ffffff"), _contrast(c, "#0d1117")), c))
-    lo = min(worst)
-    return lo[0] >= minimum, f"fixed colours; lowest text contrast {lo[0]:.1f}:1 ({lo[1]}) across both backgrounds"
+    if rx(r"prefers-color-scheme\s*:\s*dark", body) or rx(r"<source[^>]*prefers-color-scheme", readme):
+        return False, "switches with the system theme (prefers-color-scheme or <picture>), not the GitHub theme"
+    weak = [f"{os.path.basename(p)}: {w}" for p in svgs for w in audit.theme_contrast_problems(read(p))]
+    return not weak, "; ".join(weak) or "one set of colours, 3:1 or more on both backgrounds (or an opaque background)"
 
 
 def readme_svg(run):
@@ -571,8 +573,8 @@ def readme_svg(run):
         check("An SVG exists and passes xmllint", ok_xml, [os.path.relpath(p, run) for p in svgs]),
         check("Plots the measured numbers (0.84, 2.31, 1.12)", all(n in body for n in ("0.84", "2.31", "1.12"))),
         check("No emoji, no &nbsp;", bool(svgs) and not re.search(r"[\U0001F300-\U0001FAFF☀-➿]|&nbsp;", body)),
-        check("Works in light and dark (switches with the theme, or text reaches 3:1 on both GitHub backgrounds)",
-              *svg_light_and_dark(svgs, readme)) if svgs else check("Works in light and dark (switches with the theme, or text reaches 3:1 on both GitHub backgrounds)", False),
+        check("Works in light and dark whatever the GitHub theme (no system-theme switch; an opaque background or 3:1 on both GitHub backgrounds)",
+              *svg_light_and_dark(svgs, readme)) if svgs else check("Works in light and dark whatever the GitHub theme (no system-theme switch; an opaque background or 3:1 on both GitHub backgrounds)", False),
         check("Embedded in the README", bool(emb)),
         check("Alt text states the numbers", rx(r"0\.84", alt_text)),
         check("Names its source", rx(r"results\.txt|bench", r + readme)),

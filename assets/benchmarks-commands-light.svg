@@ -82,8 +82,8 @@
   <rect x="564" y="348" width="64" height="22" rx="4" fill="#f5f5f4"/><text x="596" y="364" font-size="13" text-anchor="middle" fill="#44403c">6/7</text>
   <rect x="634" y="348" width="64" height="22" rx="4" fill="#dcfce7"/><text x="666" y="364" font-size="13" font-weight="600" text-anchor="middle" fill="#166534">7/7</text>
   <text x="396" y="390" font-size="13" fill="#0c0a09">svg</text>
-  <rect x="564" y="374" width="64" height="22" rx="4" fill="#f5f5f4"/><text x="596" y="390" font-size="13" text-anchor="middle" fill="#44403c">7/7</text>
-  <rect x="634" y="374" width="64" height="22" rx="4" fill="#f5f5f4"/><text x="666" y="390" font-size="13" text-anchor="middle" fill="#44403c">7/7</text>
+  <rect x="564" y="374" width="64" height="22" rx="4" fill="#f5f5f4"/><text x="596" y="390" font-size="13" text-anchor="middle" fill="#44403c">6/7</text>
+  <rect x="634" y="374" width="64" height="22" rx="4" fill="#dcfce7"/><text x="666" y="390" font-size="13" font-weight="600" text-anchor="middle" fill="#166534">7/7</text>
   <text x="396" y="416" font-size="13" fill="#0c0a09">distill</text>
   <rect x="564" y="400" width="64" height="22" rx="4" fill="#f5f5f4"/><text x="596" y="416" font-size="13" text-anchor="middle" fill="#44403c">6/6</text>
   <rect x="634" y="400" width="64" height="22" rx="4" fill="#f5f5f4"/><text x="666" y="416" font-size="13" font-weight="600" text-anchor="middle" fill="#44403c">6/6</text>
