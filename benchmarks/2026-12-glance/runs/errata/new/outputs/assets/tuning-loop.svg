@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="214" viewBox="0 0 760 214" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>How each skill was tuned: run with and without, grade every check, trace each miss to the skill text, fix the skill rather than the test, run again</title>
+<rect x="20" y="30" width="156" height="84" rx="10" fill="none" stroke="#8b8b8b" stroke-width="1.5"/>
+<text x="98.0" y="62" text-anchor="middle" font-size="15" font-weight="600" fill="#8b8b8b">Run twice</text>
+<text x="98.0" y="84" text-anchor="middle" font-size="13" fill="#8b8b8b">with the skill,</text>
+<text x="98.0" y="102" text-anchor="middle" font-size="13" fill="#8b8b8b">and without it</text>
+<path d="M178 72 H202" stroke="#8b8b8b" stroke-width="1.5" stroke-dasharray="5 6" fill="none"/>
+<polygon points="202,67 212,72 202,77" fill="#8b8b8b"/>
+<rect x="214" y="30" width="156" height="84" rx="10" fill="none" stroke="#8b8b8b" stroke-width="1.5"/>
+<text x="292.0" y="62" text-anchor="middle" font-size="15" font-weight="600" fill="#8b8b8b">Grade every check</text>
+<text x="292.0" y="84" text-anchor="middle" font-size="13" fill="#8b8b8b">yes or no,</text>
+<text x="292.0" y="102" text-anchor="middle" font-size="13" fill="#8b8b8b">with evidence</text>
+<path d="M372 72 H396" stroke="#8b8b8b" stroke-width="1.5" stroke-dasharray="5 6" fill="none"/>
+<polygon points="396,67 406,72 396,77" fill="#8b8b8b"/>
+<rect x="408" y="30" width="156" height="84" rx="10" fill="none" stroke="#8b8b8b" stroke-width="1.5"/>
+<text x="486.0" y="62" text-anchor="middle" font-size="15" font-weight="600" fill="#8b8b8b">Trace each miss</text>
+<text x="486.0" y="84" text-anchor="middle" font-size="13" fill="#8b8b8b">to a line in</text>
+<text x="486.0" y="102" text-anchor="middle" font-size="13" fill="#8b8b8b">the skill text</text>
+<path d="M566 72 H590" stroke="#8b8b8b" stroke-width="1.5" stroke-dasharray="5 6" fill="none"/>
+<polygon points="590,67 600,72 590,77" fill="#8b8b8b"/>
+<rect x="602" y="30" width="156" height="84" rx="10" fill="none" stroke="#8b8b8b" stroke-width="1.5"/>
+<text x="680.0" y="62" text-anchor="middle" font-size="15" font-weight="600" fill="#8b8b8b">Fix the skill</text>
+<text x="680.0" y="84" text-anchor="middle" font-size="13" fill="#8b8b8b">never the test</text>
+<path d="M680.0 116 V152 H98 V118" stroke="#8b8b8b" stroke-width="1.5" stroke-dasharray="5 6" fill="none"/>
+<polygon points="93,122 98,112 103,122" fill="#8b8b8b"/>
+<text x="380" y="182" text-anchor="middle" font-size="13" fill="#8b8b8b">and run again. Three rounds for apple, three for l10n,</text>
+<text x="380" y="202" text-anchor="middle" font-size="13" fill="#8b8b8b">five for readme, two for break.</text>
+</svg>

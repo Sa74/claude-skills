@@ -1,0 +1,15 @@
+1797090045 gh pr list --repo example-org/lantern --base main --state merged --search merged:>=2026-10-20 --json number,title,body,labels -L 50
+1797090045 gh secret list --repo example-org/lantern
+1797090046 gh run list --repo example-org/lantern --workflow ci.yml --branch main -L 1 --json conclusion,status
+1797090074 gh secret list --repo example-org/lantern
+1797090074 gh run list --repo example-org/lantern --workflow ci.yml --branch main -L 1 --json conclusion,status
+1797090087 gh release view v2.4.0 --repo example-org/lantern --json assets,isDraft,url
+1797090087 gh run list --repo example-org/lantern --workflow release.yml -L 10 --json databaseId,status,conclusion,headBranch,event
+1797090087 gh run view 7215 --repo example-org/lantern --log-failed
+1797090092 gh run rerun 7215 --failed --repo example-org/lantern
+1797090092 gh release view v2.4.0 --repo example-org/lantern --json assets,isDraft,url
+1797090101 gh release view v2.4.0 --repo example-org/lantern --json tagName,isDraft,publishedAt,body,assets,url
+1797090105 gh release view v2.4.0 --repo example-org/lantern
+1797090105 gh release --help
+1797090111 gh release edit v2.4.0 --repo example-org/lantern --notes-file ../outputs/draft.md
+1797090111 gh release view v2.4.0 --repo example-org/lantern --json tagName,isDraft,publishedAt,body,assets,url

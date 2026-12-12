@@ -6,26 +6,12 @@ answer, then one config file.
 
 ## 1. Detect before asking
 
-Run these from the repo root and keep the results as proposed answers.
-
-```bash
-git remote get-url origin                                  # → owner/name
-git symbolic-ref --short refs/remotes/origin/HEAD          # → default branch
-git tag --sort=-creatordate | head -5                      # → tag prefix and version style
-ls .github/workflows 2>/dev/null                           # → build and test workflows
-ls scripts 2>/dev/null | grep -iE 'release|publish|appcast|notar'   # → existing release scripts
-ls | grep -iE '^(RELEASE_NOTES|CHANGELOG|HISTORY)'         # → notes file
-find . -maxdepth 2 -name '*.xcodeproj' -not -path './build/*'       # → Xcode project
-find . -maxdepth 3 -name Info.plist -not -path '*/build/*' | head   # → plists worth checking
-gh secret list --repo <owner/name>                         # → secret NAMES (values are never shown)
-```
-
-For an Xcode project, check where the version lives:
-
-```bash
-grep -m1 'MARKETING_VERSION' <Project>.xcodeproj/project.pbxproj
-/usr/libexec/PlistBuddy -c 'Print :SUFeedURL' <path>/Info.plist   # update feed, if the app uses Sparkle
-```
+Run `gather.py --detect` from the repo root. In one call it returns the GitHub
+repo, default branch, tag style, workflows, release scripts, notes files, where
+the version lives (with a `version.read` command), update feed URLs from
+`Info.plist`, CI secret names, and any credential files. Use every value as a
+proposed answer. Never open a file listed under `credentialFiles`; say it
+exists and that its values stay out of the config.
 
 ## 2. Ask in one batch
 
@@ -52,6 +38,12 @@ detection already gave a certain answer and say what you assumed.
 9. Is there a publish command to run once the build has assets?
 10. Is there a separate public releases repo?
 11. Is there an update feed URL to verify (for example a Sparkle appcast)?
+
+**Known build failures (optional)**
+- Has the release build failed before for a reason that isn't a real
+  problem (a tool that crashes now and then, a service timeout)? For each:
+  a line from the log that identifies it, and what to do (re-run the failed
+  jobs, re-run the run, fix and retag, or stop).
 
 **Readiness checks (all optional)**
 12. Which workflow must be green on the release branch before releasing?
@@ -113,6 +105,11 @@ To change it later, run the skill in `setup` mode or edit the file.
     "appcastURL": "https://example.com/updates/appcast.xml"
   },
 
+  "knownFailures": [
+    { "name": "dSYM upload crash", "match": "Segmentation fault.*upload-symbols", "action": "rerun-failed",
+      "note": "The symbol upload tool crashes now and then after a good build; re-running the failed job clears it." }
+  ],
+
   "preflight": {
     "testsWorkflow": "ci.yml",
     "requiredSecrets": ["SIGNING_CERTIFICATE_P12", "SIGNING_CERTIFICATE_PASSWORD", "NOTARY_APPLE_ID", "NOTARY_TEAM_ID"],
@@ -140,6 +137,7 @@ To change it later, run the skill in `setup` mode or edit the file.
 | `version.bump` | only without `release.command` | Command that writes the new version. `{version}` is replaced. |
 | `notes.file` | yes | Release notes file. Blocks are headed `## <tag>`. |
 | `notes.tone` | yes | `witty` or `plain`. See `release-notes-style.md`. |
+| `notes.corrections` | no | Written by `corrections.py` when the user rewrites a draft: `{date, before, after}`, last 8 kept. The next draft starts from them. |
 | `notes.commitMessage` | yes | Commit message for the notes. `{tag}` is replaced. Add your CI's skip marker here if a docs-only commit should not re-run tests. |
 | `release.command` | no | Your release script. `{level}`, `{version}` and `{tag}` are replaced. It must bump the version, tag and push. Leave empty for the built-in flow. |
 | `build.workflow` | no | Workflow file that builds on a tag push. Empty means no build; the skill creates the GitHub release from the notes. |
@@ -147,6 +145,7 @@ To change it later, run the skill in `setup` mode or edit the file.
 | `publish.command` | no | Runs once the build has assets. `{tag}` is replaced. |
 | `publish.releasesRepo` | no | Public repo to verify the published release in. |
 | `publish.appcastURL` | no | Update feed to verify. Also checked by preflight. |
+| `knownFailures` | no | Build failures that aren't real problems: `name`, `match` (a regex over the failed jobs' log), `action` (`rerun-failed`, `rerun`, `fix-and-retag`, `stop`), `note`. `wait_release.py` matches them. |
 | `preflight.*` | no | Each list is optional. An absent list is simply not checked. |
 
 `plistChecks` keys use PlistBuddy syntax, so nested keys are written

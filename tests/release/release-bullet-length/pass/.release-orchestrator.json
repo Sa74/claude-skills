@@ -1,0 +1,1 @@
+{"notes": {"file": "RELEASE_NOTES.md", "tone": "plain", "corrections": [{"date": "2026-01-01", "before": "- Fixed an issue where search did not handle typos in the query.", "after": "- Search reads past your typos now."}]}}

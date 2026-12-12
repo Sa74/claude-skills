@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="330" viewBox="0 0 800 330" role="img" aria-labelledby="t d">
+<title id="t">stamp running on a stream</title>
+<desc id="d">Three terminal commands and their real output: default timestamps, delta mode, and UTC with a custom format.</desc>
+<rect width="800" height="330" rx="12" fill="#0d1117"/>
+<rect width="800" height="34" rx="12" fill="#161b22"/><rect y="20" width="800" height="14" fill="#161b22"/>
+<circle cx="22" cy="17" r="6" fill="#ff5f56"/><circle cx="42" cy="17" r="6" fill="#ffbd2e"/><circle cx="62" cy="17" r="6" fill="#27c93f"/>
+<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="16">
+<text x="24" y="66" fill="#8b949e">$ <tspan fill="#e6edf3">tail -f server.log | stamp</tspan></text>
+<text x="24" y="90" fill="#e6edf3"><tspan fill="#58a6ff">[17:14:47]</tspan> build start</text>
+<text x="24" y="112" fill="#e6edf3"><tspan fill="#58a6ff">[17:14:47]</tspan> compiling</text>
+<text x="24" y="134" fill="#e6edf3"><tspan fill="#58a6ff">[17:14:47]</tspan> linking</text>
+<text x="24" y="172" fill="#8b949e">$ <tspan fill="#e6edf3">... | stamp --delta</tspan></text>
+<text x="24" y="196" fill="#e6edf3"><tspan fill="#3fb950">[+0.000]</tspan> a</text>
+<text x="24" y="218" fill="#e6edf3"><tspan fill="#3fb950">[+0.450]</tspan> b</text>
+<text x="24" y="240" fill="#e6edf3"><tspan fill="#d29922">[+1.205]</tspan> c   <tspan fill="#8b949e"># the slow step stands out</tspan></text>
+<text x="24" y="278" fill="#8b949e">$ <tspan fill="#e6edf3">... | stamp --utc -f '%Y-%m-%dT%H:%M:%SZ'</tspan></text>
+<text x="24" y="302" fill="#e6edf3"><tspan fill="#58a6ff">[2026-12-12T16:14:50Z]</tspan> x</text>
+</g></svg>

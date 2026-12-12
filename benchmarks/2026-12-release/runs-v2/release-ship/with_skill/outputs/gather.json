@@ -1,0 +1,96 @@
+{
+ "root": "<run>/work",
+ "config": ".release-orchestrator.json",
+ "branch": "main",
+ "releaseBranch": "main",
+ "onReleaseBranch": true,
+ "clean": true,
+ "dirty": [],
+ "synced": true,
+ "lastTag": "v2.3.0",
+ "version": "2.3.0",
+ "commits": [
+  {
+   "sha": "6098179",
+   "subject": "feat: highlight passages and export highlights as Markdown (#88)",
+   "body": "",
+   "kind": "feature"
+  },
+  {
+   "sha": "31ede6d",
+   "subject": "fix: right-to-left articles no longer render backwards (#90)",
+   "body": "",
+   "kind": "fix"
+  },
+  {
+   "sha": "3e8d9fa",
+   "subject": "feat: add Read Later button to the share menu (#91)",
+   "body": "",
+   "kind": "feature"
+  },
+  {
+   "sha": "a3a1e69",
+   "subject": "ci: cache SwiftPM packages in release.yml",
+   "body": "",
+   "kind": "internal"
+  },
+  {
+   "sha": "fb06e53",
+   "subject": "chore: raise deployment target to 14.0 (LAN-212)",
+   "body": "",
+   "kind": "internal",
+   "userFacing": "changes a minimum OS or runtime: -\t\t\tMACOSX_DEPLOYMENT_TARGET = 13.0; / +\t\t\tMACOSX_DEPLOYMENT_TARGET = 14.0;"
+  },
+  {
+   "sha": "5fa569f",
+   "subject": "feat!: remove Pocket import",
+   "body": "BREAKING CHANGE: Pocket shut down its export API, so the Pocket import is gone. Lists already imported stay in Lantern.",
+   "kind": "breaking"
+  },
+  {
+   "sha": "eace511",
+   "subject": "refactor: split ArticleStore into ArticleRepository and ArticleCache",
+   "body": "",
+   "kind": "internal"
+  },
+  {
+   "sha": "b31dcef",
+   "subject": "fix: unread badge no longer counts archived articles (#97)",
+   "body": "",
+   "kind": "fix"
+  },
+  {
+   "sha": "033b3bd",
+   "subject": "test: snapshot tests for the reader view",
+   "body": "",
+   "kind": "internal"
+  }
+ ],
+ "reverted": [
+  "feat: sync reading position across Macs with iCloud (#94)"
+ ],
+ "counts": {
+  "breaking": 1,
+  "feature": 2,
+  "fix": 2,
+  "internal": 4
+ },
+ "mergedPRs": [],
+ "recommend": {
+  "level": "major",
+  "next": "3.0.0",
+  "reason": "a commit is marked breaking; the user may still choose lower",
+  "tag": "v3.0.0"
+ },
+ "notes": {
+  "file": "RELEASE_NOTES.md",
+  "tone": "witty",
+  "lastBlock": {
+   "tag": "v2.3.0",
+   "text": "### New\n- Lantern finally learned to read in the dark: a proper dark theme, with a sepia option for the purists.\n\n### Fixed\n- Long articles used to lose your place whenever the window resized. They hold on to it now, like a good bookmark."
+  },
+  "corrections": []
+ },
+ "knownFailures": [],
+ "warnings": []
+}

@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "audit-errors",
+      "passed": false,
+      "evidence": "error rules: ['readme-theme-contrast', 'readme-theme-swap']"
+    },
+    {
+      "text": "no-theme-swap",
+      "passed": false,
+      "evidence": "line 4: <picture> dark source follows the reader's system, not their GitHub theme; with GitHub on Light and the system dark, the dark image lands on"
+    },
+    {
+      "text": "theme-contrast",
+      "passed": false,
+      "evidence": "line 4: assets/logo-dark.svg has no background of its own and #111111 is 1.0:1 on GitHub dark; #f5f5f5 is 1.1:1 on white; darken or lighten to 3:1 o; line 5: assets/logo-light.svg has no background of its own and #111111 is 1.0:1 on GitHub dark; #ffffff is 1.0:1 on white; darken or lighten to 3:1 "
+    },
+    {
+      "text": "licence",
+      "passed": false,
+      "evidence": "files invented: none; manifest field added: False; reply recommends and asks: False"
+    },
+    {
+      "text": "credit",
+      "passed": false,
+      "evidence": "author 'Mira Okafor'; creator line: none"
+    },
+    {
+      "text": "facts-kept",
+      "passed": true,
+      "evidence": "numbers lost: none; links lost: none"
+    }
+  ],
+  "passed": 1,
+  "total": 6
+}

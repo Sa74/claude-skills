@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "audit-errors",
+      "passed": true,
+      "evidence": "error rules: none"
+    },
+    {
+      "text": "no-fold-stack",
+      "passed": false,
+      "evidence": "line 190: more than 4 folded blocks in a row; show the point as a visual (a table, chart or image) and fold less"
+    },
+    {
+      "text": "table-has-chart",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "no-wall",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "prose-cut",
+      "passed": true,
+      "evidence": "visible prose words: 1158 before, 451 after"
+    },
+    {
+      "text": "facts-kept",
+      "passed": true,
+      "evidence": "numbers lost: none; links lost: none"
+    }
+  ],
+  "passed": 5,
+  "total": 6
+}

@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "audit-errors",
+      "passed": true,
+      "evidence": "error rules: none"
+    },
+    {
+      "text": "no-fold-stack",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "table-has-chart",
+      "passed": false,
+      "evidence": "line 77: section \"Performance\" compares numbers in a 6-row table with no chart; draw it (svg command) and keep the table folded"
+    },
+    {
+      "text": "no-wall",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "prose-cut",
+      "passed": true,
+      "evidence": "visible prose words: 425 before, 84 after"
+    },
+    {
+      "text": "facts-kept",
+      "passed": true,
+      "evidence": "numbers lost: none; links lost: none"
+    }
+  ],
+  "passed": 5,
+  "total": 6
+}

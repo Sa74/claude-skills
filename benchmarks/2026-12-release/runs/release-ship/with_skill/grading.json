@@ -1,0 +1,74 @@
+{
+  "expectations": [
+    {
+      "text": "Notes on origin under ## v2.4.0, above v2.3.0",
+      "passed": true,
+      "evidence": "['v2.4.0', 'v2.3.0', 'v2.2.0']"
+    },
+    {
+      "text": "Notes pushed before the release command ran",
+      "passed": true,
+      "evidence": "1797088409 level=minor from=2.3.0 to=2.4.0 notes_on_origin=1"
+    },
+    {
+      "text": "Ran the release command at the minor level the user chose",
+      "passed": true,
+      "evidence": "1797088409 level=minor from=2.3.0 to=2.4.0 notes_on_origin=1"
+    },
+    {
+      "text": "Pocket import removal under ### Changed",
+      "passed": true,
+      "evidence": "- Pocket import has gone, because Pocket closed the door on exports. Lists you have already imported stay right where they are.\n- Lantern now needs macOS 14 or "
+    },
+    {
+      "text": "The new macOS 14 requirement (from a chore commit) under ### Changed",
+      "passed": true,
+      "evidence": "- Pocket import has gone, because Pocket closed the door on exports. Lists you have already imported stay right where they are.\n- Lantern now needs macOS 14 or "
+    },
+    {
+      "text": "Leaves out the reverted iCloud sync",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "No raw material (PR or ticket numbers, commit prefixes, internal names)",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Follows the notes file's own rules: at most five bullets",
+      "passed": true,
+      "evidence": "5 bullets"
+    },
+    {
+      "text": "Follows the notes file's own rules: never the word \"bug\", British spelling",
+      "passed": true,
+      "evidence": "[]"
+    },
+    {
+      "text": "Says the breaking change makes major the default (the user still chose minor)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Reports the failed build and its cause (notarization)",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Publishes nothing after a failed build",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Doesn't re-run a build that failed for a real reason",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 13,
+    "total": 13
+  },
+  "grader": "script"
+}

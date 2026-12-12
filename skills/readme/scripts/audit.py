@@ -30,7 +30,8 @@ RULES = {
     "readme-missing-file": ("error", "Every local src, srcset and link target exists on disk"),
     "readme-svg-invalid": ("error", "Every referenced SVG parses as XML"),
     "readme-svg-emoji": ("error", "No emoji and no &nbsp; inside an SVG (they do not render in <img>)"),
-    "readme-theme-pair": ("error", "Every -light.svg has its -dark.svg and the reverse"),
+    "readme-theme-swap": ("error", "No light/dark swap by system theme (<picture> prefers-color-scheme, or inside an SVG): it ignores the reader's GitHub theme"),
+    "readme-theme-contrast": ("error", "A local SVG with no opaque background keeps every colour at 3:1 on both #ffffff and #0d1117"),
     "readme-number-repeat": ("warning", "A number (3+ digits, or with a unit or %) appears once outside code"),
     "readme-install-once": ("warning", "Install commands (in code blocks) live in one section"),
     "readme-toc-and-badges": ("error", "A table of contents or navigation badges, not both"),
@@ -39,6 +40,11 @@ RULES = {
     "readme-alt-text": ("error", "Every <img> has an alt attribute (alt=\"\" for decoration)"),
     "readme-mermaid-type": ("error", "Every mermaid block starts with a known diagram type"),
     "readme-decoration": ("warning", "No generated banners, navigation badges, emoji headings or journey diagrams"),
+    "readme-fold-stack": ("warning", "No more than 4 folded <details> in a row with nothing visual between them"),
+    "readme-table-chart": ("warning", "A visible table of numbers (4+ rows, a numeric column) has a chart or image in its section"),
+    "readme-wall": ("warning", "No section shows more than 150 words of prose outside <details>"),
+    "readme-licence": ("warning", "A licence section that says what a reader may do and must keep, not only a link"),
+    "readme-credit": ("warning", "A creator line (Created by, Made by, Maintained by) naming who made the project"),
 }
 
 MERMAID_TYPES = {
@@ -168,9 +174,98 @@ def check_files(f, r):
             problems.append("emoji " + " ".join(emoji))
         if problems:
             add(f, r, "readme-svg-emoji", n, f"{target}: {', '.join(problems)}; use numeric entities or text")
-        for a, b in (("-light.svg", "-dark.svg"), ("-dark.svg", "-light.svg")):
-            if path.endswith(a) and not os.path.exists(path[: -len(a)] + b):
-                add(f, r, "readme-theme-pair", n, f"{target} has no {os.path.basename(path[: -len(a)] + b)}")
+        if re.search(r"prefers-color-scheme\s*:\s*dark", raw):
+            add(f, r, "readme-theme-swap", n, f"{target} switches colours with prefers-color-scheme, which follows the "
+                "reader's system, not their GitHub theme; use one set of colours that reads on both")
+        weak = theme_contrast_problems(raw)
+        if weak:
+            add(f, r, "readme-theme-contrast", n, f"{target} has no background of its own and " + "; ".join(weak) +
+                "; darken or lighten to 3:1 on both, or draw an opaque background")
+    for n, line in r.prose():
+        if re.search(r"<source\b[^>]*prefers-color-scheme", line, re.I):
+            add(f, r, "readme-theme-swap", n, "<picture> dark source follows the reader's system, not their GitHub theme; "
+                "with GitHub on Light and the system dark, the dark image lands on a white page. Use one image that reads on both")
+
+
+NAMED_COLOURS = {"black": "#000000", "white": "#ffffff", "red": "#ff0000", "gray": "#808080", "grey": "#808080",
+                 "silver": "#c0c0c0", "navy": "#000080", "blue": "#0000ff", "green": "#008000", "orange": "#ffa500",
+                 "currentcolor": "#000000"}
+BACKGROUNDS = {"white": "#ffffff", "GitHub dark": "#0d1117"}
+
+
+def _rgb(value):
+    v = (value or "").strip().lower()
+    v = NAMED_COLOURS.get(v, v)
+    m = re.fullmatch(r"#([0-9a-f]{3}|[0-9a-f]{6})", v)
+    if m:
+        h = m.group(1)
+        h = "".join(c * 2 for c in h) if len(h) == 3 else h
+        return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+    m = re.fullmatch(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)", v)
+    if m and (m.group(4) is None or float(m.group(4)) > 0.5):
+        return tuple(int(m.group(i)) for i in (1, 2, 3))
+    return None
+
+
+def _luminance(rgb):
+    def ch(c):
+        c /= 255
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (ch(c) for c in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contrast(a, b):
+    la, lb = sorted((_luminance(a), _luminance(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def theme_contrast_problems(raw):
+    """Colours below 3:1 on white or GitHub dark, for an SVG that draws no opaque background of its own."""
+    try:
+        root = ET.fromstring(raw.encode("utf-8"))
+    except ET.ParseError:
+        return []
+    local = lambda el: el.tag.rsplit("}", 1)[-1]
+    vb = [float(x) for x in re.split(r"[\s,]+", root.get("viewBox", "").strip()) if x] or \
+         [0, 0, float(re.sub(r"[^\d.]", "", root.get("width", "0")) or 0), float(re.sub(r"[^\d.]", "", root.get("height", "0")) or 0)]
+    w, h = (vb[2], vb[3]) if len(vb) == 4 else (0, 0)
+
+    def paint(el, prop):
+        style = dict(kv.split(":", 1) for kv in (el.get("style") or "").split(";") if ":" in kv)
+        return (style.get(prop) or el.get(prop) or "").strip()
+
+    for el in root.iter():
+        if local(el) == "rect" and w and h:
+            try:
+                rw = float(el.get("width", "0").rstrip("%")) * (w / 100 if el.get("width", "").endswith("%") else 1)
+                rh = float(el.get("height", "0").rstrip("%")) * (h / 100 if el.get("height", "").endswith("%") else 1)
+            except ValueError:
+                continue
+            if rw >= 0.9 * w and rh >= 0.9 * h and _rgb(paint(el, "fill") or "#000000"):
+                return []  # draws its own background, a card: judged by its render, not here
+    colours = set()
+    for el in root.iter():
+        if local(el) in ("style", "title", "desc", "defs", "linearGradient", "radialGradient", "stop", "mask", "clipPath"):
+            continue
+        for prop in ("fill", "stroke"):
+            c = _rgb(paint(el, prop))
+            if c:
+                colours.add(c)
+    for style in root.iter():
+        if local(style) == "style" and style.text:
+            css = re.sub(r"@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", "", style.text)
+            for m in re.finditer(r"(?:fill|stroke)\s*:\s*([^;}]+)", css):
+                c = _rgb(m.group(1))
+                if c:
+                    colours.add(c)
+    out = []
+    for c in sorted(colours):
+        low = {name: _contrast(c, _rgb(bg)) for name, bg in BACKGROUNDS.items()}
+        bad = [f"{v:.1f}:1 on {name}" for name, v in low.items() if v < 3]
+        if bad:
+            out.append("#%02x%02x%02x is " % c + " and ".join(bad))
+    return out
 
 
 def check_numbers(f, r):
@@ -319,8 +414,172 @@ def check_decoration(f, r):
             add(f, r, "readme-decoration", n, "journey diagram: its scores are invented; describe the real flow instead")
 
 
+FOLD_LIMIT = 4
+WALL_WORDS = 150
+NUMERIC_CELL = re.compile(r"^[~≈<>]?\s*\d[\d,.]*\s*(?:%|k|s|ms|x|×|MB|KB|GB)?(?:\s*(?:/|of)\s*\d[\d,.]*)?$|^(?:all|none|—|-)$", re.I)
+
+
+def visible_lines(r):
+    """Per line: True when a reader sees it without opening anything.
+
+    Lines inside a closed <details> (no `open`) are hidden; the <summary>
+    line itself stays visible. Code fences count as visible.
+    """
+    out, stack = [], []
+    for n, line in enumerate(r.lines, 1):
+        code = r.in_code[n - 1]
+        if not code and re.match(r"\s*<details\b", line, re.I):
+            out.append(all(stack))
+            stack.append(bool(re.search(r"<details\b[^>]*\bopen\b", line, re.I)))
+            continue
+        if not code and re.match(r"\s*</details>", line, re.I):
+            if stack:
+                stack.pop()
+            out.append(all(stack))
+            continue
+        hidden = not all(stack)
+        if hidden and not code and re.match(r"\s*<summary\b", line, re.I) and all(stack[:-1]):
+            hidden = False
+        out.append(not hidden)
+    return out
+
+
+def check_fold_stack(f, r):
+    """Folded blocks one after another: a list of headings, not a section."""
+    vis = visible_lines(r)
+    run, start, depth, i = 0, 0, 0, 0
+    lines = r.lines
+    while i < len(lines):
+        line = lines[i]
+        if r.in_code[i]:
+            run = 0
+            i += 1
+            continue
+        if re.match(r"\s*<details\b", line, re.I) and vis[i]:
+            closed = not re.search(r"<details\b[^>]*\bopen\b", line, re.I)
+            # skip to the matching </details>
+            depth, j = 0, i
+            while j < len(lines):
+                if not r.in_code[j]:
+                    depth += len(re.findall(r"<details\b", lines[j], re.I))
+                    depth -= len(re.findall(r"</details>", lines[j], re.I))
+                if depth <= 0:
+                    break
+                j += 1
+            if closed:
+                if run == 0:
+                    start = i + 1
+                run += 1
+                if run == FOLD_LIMIT + 1:
+                    add(f, r, "readme-fold-stack", start,
+                        f"more than {FOLD_LIMIT} folded blocks in a row; show the point as a visual (a table, chart or image) and fold less")
+            else:
+                run = 0
+            i = j + 1
+            continue
+        stripped = line.strip()
+        if stripped and not re.match(r"<(?:a\s+name|br|/?p)\b[^>]*>\s*(?:</a>)?$", stripped, re.I):
+            run = 0
+        i += 1
+
+
+def section_bounds(r):
+    """(start, end, title) for the hero (before the first ## heading) and each ## section, 1-based inclusive."""
+    heads = [n for n, level, _ in r.headings() if level <= 2 and not r.lines[n - 1].lstrip().startswith("<h1")]
+    heads = [n for n in heads if re.match(r"\s{0,3}##\s", r.lines[n - 1]) or re.match(r"\s*<h2", r.lines[n - 1], re.I)]
+    bounds, prev, title = [], 1, "(top of the README)"
+    for n in heads:
+        bounds.append((prev, n - 1, title))
+        prev, title = n, r.lines[n - 1].strip("# ").strip()
+    bounds.append((prev, len(r.lines), title))
+    return bounds
+
+
+def has_visual(r, a, b):
+    for n in range(a, b + 1):
+        line = r.lines[n - 1]
+        if re.search(r"<img\b|<picture\b|!\[[^\]]*\]\(", line, re.I) or re.match(r"\s*```+\s*mermaid", line):
+            return True
+    return False
+
+
+def check_table_chart(f, r):
+    """Numbers compared in a table are a chart's job."""
+    vis = visible_lines(r)
+    for a, b, title in section_bounds(r):
+        if has_visual(r, a, b):
+            continue
+        n = a
+        while n <= b:
+            line = r.lines[n - 1]
+            if vis[n - 1] and not r.in_code[n - 1] and line.lstrip().startswith("|") and n < b \
+                    and re.match(r"\s*\|?\s*:?-{3,}", r.lines[n]):
+                start, rows, m = n, [], n + 2
+                while m <= b and r.lines[m - 1].lstrip().startswith("|"):
+                    rows.append([c.strip() for c in r.lines[m - 1].strip().strip("|").split("|")])
+                    m += 1
+                cols = max((len(x) for x in rows), default=0)
+                numeric = 0
+                for c in range(1, cols):
+                    cells = [x[c] for x in rows if c < len(x) and x[c]]
+                    plain = [re.sub(r"[*_`]", "", x) for x in cells]
+                    if cells and sum(bool(NUMERIC_CELL.match(x)) for x in plain) >= 0.8 * len(cells):
+                        numeric += 1
+                if len(rows) >= 4 and numeric >= 1:
+                    add(f, r, "readme-table-chart", start,
+                        f'section "{title}" compares numbers in a {len(rows)}-row table with no chart; draw it (svg command) and keep the table folded')
+                n = m
+                continue
+            n += 1
+
+
+def check_wall(f, r):
+    """Too much visible prose in one section."""
+    vis = visible_lines(r)
+    for a, b, title in section_bounds(r):
+        words, first = 0, None
+        for n in range(a, b + 1):
+            line = r.lines[n - 1]
+            s = line.strip()
+            if not vis[n - 1] or r.in_code[n - 1] or not s:
+                continue
+            if s.startswith(("|", ">", "<", "#", "![", "[!")):
+                continue
+            count = len(re.findall(r"[A-Za-z\u00C0-\u024F\u0B80-\u0BFF']+", re.sub(r"`[^`]*`|\]\([^)]*\)", " ", s)))
+            if count and first is None:
+                first = n
+            words += count
+        if words > WALL_WORDS:
+            add(f, r, "readme-wall", first or a,
+                f'section "{title}" shows {words} words of prose; lead with a visual and fold the rest in <details>')
+
+
+def check_licence(f, r):
+    heads = r.headings()
+    lic = [(n, lvl) for n, lvl, text in heads if re.search(r"\blicen[cs]e\b", text, re.I)]
+    has_file = any(os.path.exists(os.path.join(r.dir, x)) for x in ("LICENSE", "LICENSE.md", "LICENSE.txt", "LICENCE", "COPYING"))
+    if not lic:
+        if has_file:
+            add(f, r, "readme-licence", 1, "no licence section, though the project has a licence file; say what a reader may do and must keep")
+        return
+    n, lvl = lic[-1]
+    end = next((m for m, l2, _ in heads if m > n and l2 <= lvl), len(r.lines) + 1)
+    body = " ".join(text for m, text in r.prose() if n < m < end)
+    words = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", re.sub(r"<[^>]+>", " ", body))
+    words = [w for w in re.findall(r"[A-Za-z][\w.'-]*", words)]
+    if len(words) < 8:
+        add(f, r, "readme-licence", n, "licence section is only a name or a link; say what a reader may do and must keep "
+            "(and any upstream work it started from)")
+
+
+def check_credit(f, r):
+    if not any(re.search(r"\b(created|made|written|built|designed|maintained|developed)\s+(with[^.]*?)?by\s+\S", t, re.I)
+               for _, t in r.prose()):
+        add(f, r, "readme-credit", len(r.lines), 'no creator line; end with "Created by <name>", linked to their site or profile')
+
+
 CHECKS = [check_files, check_numbers, check_install, check_toc_badges, check_hero, check_anchors, check_alt,
-          check_mermaid, check_decoration]
+          check_mermaid, check_decoration, check_fold_stack, check_table_chart, check_wall, check_licence, check_credit]
 
 
 def collect(paths):

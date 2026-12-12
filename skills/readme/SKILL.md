@@ -49,6 +49,11 @@ README that hands them paragraphs is tiring and gets closed.
 - **Each image appears once.** A screen in the hero is not shown again
   under Features, and two images never show the same screen. If a feature
   is already visible in the hero, its card points there instead.
+- **Folding hides detail; it does not make a section glanceable.** The
+  point of a section still has to be seen. A run of folded blocks with
+  nothing visual between them is a wall of headings; a table of numbers
+  that compares things (runs, versions, rows of scores) is a chart waiting
+  to be drawn. Turn the point into a visual, then fold what is left.
 
 ## Commands
 
@@ -127,11 +132,14 @@ facts, their sources and the brand assets not to touch.
   a test target that doesn't build) are stated where they will hit them,
   with what happens.
 - **Look before you deliver. This is not optional.** Render the README as
-  GitHub will (a Markdown renderer or a headless browser at about 880 px),
-  take a screenshot, and look at it. If the first screen would not make a
-  stranger stop, any label is too small to read, a diagram is tangled, or
-  a section reads like a wiki page, fix it and render again. Say in the
-  report that you looked, and what you changed after looking.
+  GitHub will (a Markdown renderer or a headless browser at about 880 px,
+  and at phone width), take a screenshot, and look at it. If the first
+  screen would not make a stranger stop, any label is too small to read, a
+  diagram is tangled, or a section reads like a wiki page, fix it and
+  render again. **What you can see, you fix.** A problem you noticed is
+  never handed back as a note in the report; the report lists only what
+  needs the user (a key, a decision, a capture you could not make). Say in
+  the report that you looked, and what you changed after looking.
 - **A diagram must explain something true** about this project's structure
   or data flow that a sentence cannot. When data comes from two or more
   sources, or passes through distinct stages (fetch, parse, store, show),
@@ -142,6 +150,29 @@ facts, their sources and the brand assets not to touch.
   read: draw it as an SVG instead (the `svg` command), with layers as
   bands, labels at least 14 px at the size it is shown, and colours that
   work in light and dark.
+- **One image for both themes.** The page follows the reader's GitHub
+  theme; a `<picture>` dark source, or a `prefers-color-scheme` rule inside
+  an SVG, follows their system instead. When the two differ (GitHub set to
+  Light on a Mac in dark mode) the dark image lands on a white page, and a
+  transparent dark-mode logo all but vanishes. So ship one file per image:
+  either it draws its own opaque background (a card), or every colour on a
+  transparent background reaches 3:1 against both white (#ffffff) and
+  GitHub dark (#0d1117). Mermaid follows GitHub's theme by itself; give a
+  diagram fixed colours (`%%{init: {'theme':'base', ...}}%%`) only when its
+  default dark palette turns a box near black. Check with renders: GitHub
+  light and dark, with the system the other way.
+- **Licence and credit close the page.** State the licence in a sentence
+  that says what a reader may do and what they must keep (MIT: use,
+  change and ship it, keep the copyright notice; Apache 2.0: the same,
+  plus a patent grant, and keep the NOTICE file and mark changed files).
+  Name any upstream work the project started from, and its licence. End
+  with one creator line ("Created by <name>", linked to their site or
+  profile), from the author's git name, manifest or existing README; if
+  none is certain, ask. No licence file: recommend one and ask; never
+  create or change a licence on your own. Code taken from an
+  Apache-licensed or copyleft project keeps that licence; otherwise
+  MIT for the fewest conditions, Apache 2.0 when a patent grant and a
+  credit that travels with every copy matter.
 - **An architecture diagram is a map, not a chain of boxes.** Group the
   types by layer or module (UI, state, domain, data, external services),
   one box per real type, and label each arrow with what crosses it (JSON,
@@ -177,7 +208,9 @@ facts, their sources and the brand assets not to touch.
   cell, and let a feature with a capture span the full width with the
   capture beside its text. One emoji per card title is fine when it names
   the feature (search, trending, play); never in section headings. A
-  plain grid of one-line cells reads as a spec sheet.
+  plain grid of one-line cells reads as a spec sheet. **Use one column
+  when a card holds a code block, a diff or an image**: in two columns
+  they push the table past the page and the right-hand cards are cut off.
 - **The README describes the project, not your session.** Sort every
   problem you hit: if anyone who clones or runs the project would hit it
   too (a test target that doesn't compile, a feature that shows nothing),
@@ -193,8 +226,18 @@ facts, their sources and the brand assets not to touch.
 **Existing content**
 - Improving a README never loses a fact, code block or link. Keep what
   works; change only what fails the rules above.
+- **"Works" is judged on today's render**, at desktop and phone width,
+  against the rules above, not by whether a section already has a visual.
+  A section whose visible part is a wall, a stack of folds or a numbers
+  table with no chart fails, however it looked before.
 - Never modify existing logos, hero images or brand SVGs. New assets get
-  new files.
+  new files. **An existing image that fails** (unreadable at phone width,
+  numbers the repo has since superseded, showing something that no longer
+  exists) **is replaced by a new file**; the old file stays on disk,
+  unreferenced or kept where it still serves. This needs no decision from
+  the user, even for the hero: draw or capture the new file from the
+  project's own data, point the README at it, and name the swap in the
+  report. Never list a failing image under "Needs you".
 
 **Files**
 - Every file the README references exists on disk. SVGs are valid XML with

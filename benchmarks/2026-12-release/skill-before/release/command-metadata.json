@@ -1,0 +1,13 @@
+{
+  "skill": "release",
+  "contextFile": ".release-orchestrator.json",
+  "commands": {
+    "setup": { "group": "Plan", "description": "Setup interview: detect, ask once, write .release-orchestrator.json.", "argumentHint": "" },
+    "preflight": { "group": "Evaluate", "description": "The readiness gate on its own: report and stop.", "argumentHint": "" },
+    "notes": { "group": "Build", "description": "Draft the user-facing release notes and show them; nothing written.", "argumentHint": "" },
+    "bump": { "group": "Plan", "description": "Recommend the version bump with its reason; nothing tagged.", "argumentHint": "" },
+    "ship": { "group": "Ship", "description": "The full release: notes, bump, gate, release command, CI, publish, update feed, brief.", "argumentHint": "[version]" },
+    "verify": { "group": "Evaluate", "description": "Check a published release: assets, notes, update feed.", "argumentHint": "[tag]" },
+    "dashboard": { "group": "Track", "description": "Local HTML dashboard of downloads and, optionally, GA4 active users per version.", "argumentHint": "[setup]" }
+  }
+}

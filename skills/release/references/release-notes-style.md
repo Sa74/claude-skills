@@ -17,6 +17,14 @@ people who built it.
 - The block is headed `## <tag>` when it is written to the file. Draft the
   content without the heading.
 
+## Before drafting: this project's own voice
+
+Read the last shipped block (`notes.lastBlock` from `gather.py`) and every
+saved correction (`notes.corrections`). Each correction is a draft the user
+rewrote: write like the "after" side from the first line, at its length. The
+rules below are the floor; the corrections are the bar. `audit.py` measures
+bullet length against them.
+
 ## Rules for every bullet
 
 1. **Write for users, not engineers.** No PR titles, branch names, file paths,
@@ -25,9 +33,10 @@ people who built it.
 3. **One line per bullet.** The problem and the fix in one sentence. A second
    sentence only when it earns its place. If a bullet needs explaining, it is
    too big: cut it down, don't add to it.
-4. **Only claim what ships.** Don't quote a button label or promise a
-   behaviour you haven't checked in the source. Search for it first, then
-   quote it, or describe the effect without the quote.
+4. **Only claim what ships.** Commit messages name things the way the
+   developer thought of them; users see the name in the UI. Use the name in
+   the source, or describe the effect. `audit.py` flags names it can't find in
+   the source and suggests the closest one.
 5. **Stand on facts when challenged.** If the user questions a checkable
    claim, verify it and either hold your ground with proof or correct it.
    Don't change a claim on a guess.

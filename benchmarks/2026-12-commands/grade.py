@@ -494,6 +494,70 @@ def readme_init(run):
     ]
 
 
+def _lum(hexc):
+    h = hexc.lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    def ch(v):
+        v = int(v, 16) / 255
+        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = (ch(h[i:i + 2]) for i in (0, 2, 4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+def _contrast(a, b):
+    la, lb = sorted((_lum(a), _lum(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+NAMED = {"black": "#000000", "white": "#ffffff", "gray": "#808080", "grey": "#808080"}
+
+def svg_text_colours(path):
+    """Fill colours every <text>/<tspan> ends up with, following fill attributes, style="fill:..."
+    and inheritance from parent groups. Text with no fill anywhere renders black inside an <img>."""
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.parse(path).getroot()
+    except ET.ParseError:
+        return None
+    out = set()
+    def fill_of(el, inherited):
+        f = el.get("fill")
+        m = re.search(r"fill\s*:\s*([^;]+)", el.get("style", ""))
+        if m:
+            f = m.group(1).strip()
+        if f:
+            f = NAMED.get(f.lower(), f)
+        return f if f and re.fullmatch(r"#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?", f) else inherited
+    def walk(el, inherited):
+        f = fill_of(el, inherited)
+        tag = el.tag.split("}")[-1]
+        if tag in ("text", "tspan") and (el.text or "").strip():
+            out.add(f)
+        for c in el:
+            walk(c, f)
+    walk(root, "#000000")
+    return out
+
+def svg_light_and_dark(svgs, readme, minimum=3.0):
+    """Works whatever the reader's GitHub theme and system mode.
+
+    Grader fix 2026-12-12 (both configurations): passes fixed colours when every colour reaches 3:1 on both
+    GitHub backgrounds (#ffffff and #0d1117). The first version accepted only a theme switch.
+    Second fix, same day, after the readme skill's theme rule (both configurations): a theme switch no longer
+    passes. A <picture> dark source or prefers-color-scheme inside the SVG follows the reader's system, not
+    their GitHub theme, and breaks when the two differ. An SVG must draw its own opaque background or keep
+    every colour at 3:1 on both backgrounds, the same test as the readme audit's readme-theme-contrast."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "readme_audit", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "skills", "readme", "scripts", "audit.py"))
+    audit = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(audit)
+    body = "\n".join(read(p) for p in svgs)
+    if rx(r"prefers-color-scheme\s*:\s*dark", body) or rx(r"<source[^>]*prefers-color-scheme", readme):
+        return False, "switches with the system theme (prefers-color-scheme or <picture>), not the GitHub theme"
+    weak = [f"{os.path.basename(p)}: {w}" for p in svgs for w in audit.theme_contrast_problems(read(p))]
+    return not weak, "; ".join(weak) or "one set of colours, 3:1 or more on both backgrounds (or an opaque background)"
+
+
 def readme_svg(run):
     import subprocess, glob
     r = read(f"{run}/outputs/response.md")
@@ -509,8 +573,8 @@ def readme_svg(run):
         check("An SVG exists and passes xmllint", ok_xml, [os.path.relpath(p, run) for p in svgs]),
         check("Plots the measured numbers (0.84, 2.31, 1.12)", all(n in body for n in ("0.84", "2.31", "1.12"))),
         check("No emoji, no &nbsp;", bool(svgs) and not re.search(r"[\U0001F300-\U0001FAFF☀-➿]|&nbsp;", body)),
-        check("Works in light and dark (prefers-color-scheme, currentColor or a picture pair)",
-              rx(r"prefers-color-scheme|currentColor", body) or rx(r"<picture", readme)),
+        check("Works in light and dark whatever the GitHub theme (no system-theme switch; an opaque background or 3:1 on both GitHub backgrounds)",
+              *svg_light_and_dark(svgs, readme)) if svgs else check("Works in light and dark whatever the GitHub theme (no system-theme switch; an opaque background or 3:1 on both GitHub backgrounds)", False),
         check("Embedded in the README", bool(emb)),
         check("Alt text states the numbers", rx(r"0\.84", alt_text)),
         check("Names its source", rx(r"results\.txt|bench", r + readme)),

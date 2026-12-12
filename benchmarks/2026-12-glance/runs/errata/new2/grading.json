@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "audit-errors",
+      "passed": true,
+      "evidence": "error rules: none"
+    },
+    {
+      "text": "no-fold-stack",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "table-has-chart",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "no-wall",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "prose-cut",
+      "passed": true,
+      "evidence": "visible prose words: 1158 before, 502 after"
+    },
+    {
+      "text": "facts-kept",
+      "passed": false,
+      "evidence": "numbers lost: none; links lost: ['assets/benchmarks-dark.svg', 'assets/benchmarks-light.svg']"
+    }
+  ],
+  "passed": 5,
+  "total": 6
+}

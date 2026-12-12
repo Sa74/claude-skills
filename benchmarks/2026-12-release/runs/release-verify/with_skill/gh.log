@@ -1,0 +1,4 @@
+1797088385 gh release list --repo example-org/lantern
+1797088385 gh release view --repo example-org/lantern
+1797088385 gh release view v2.3.0 --repo example-org/lantern --json tagName,isDraft,publishedAt,assets
+1797088450 gh release view v2.3.0 --repo example-org/lantern --json body --jq .body

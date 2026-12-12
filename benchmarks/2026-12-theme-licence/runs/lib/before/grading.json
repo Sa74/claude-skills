@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "audit-errors",
+      "passed": true,
+      "evidence": "error rules: none"
+    },
+    {
+      "text": "no-theme-swap",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "theme-contrast",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "licence",
+      "passed": false,
+      "evidence": "## License\n\nMIT. See [LICENSE](LICENSE).; line 100: licence section is only a name or a link; say what a reader may do and must keep (and any upstream work it started from)"
+    },
+    {
+      "text": "credit",
+      "passed": false,
+      "evidence": "creator line: none; asked: False"
+    },
+    {
+      "text": "facts-kept",
+      "passed": true,
+      "evidence": "numbers lost: none; links lost: none"
+    }
+  ],
+  "passed": 4,
+  "total": 6
+}

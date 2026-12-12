@@ -1,0 +1,1 @@
+1797090043 gh pr list --repo example-org/lantern --base main --state merged --search merged:>=2026-10-20 --json number,title,body,labels -L 50

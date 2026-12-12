@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" role="img" aria-labelledby="t"><title id="t">tail -f server.log piped into stamp: each line gets a time prefix</title>
+<rect width="760" height="250" rx="12" fill="#0d1117"/>
+<rect width="760" height="36" rx="12" fill="#161b22"/><rect y="24" width="760" height="12" fill="#161b22"/>
+<circle cx="22" cy="18" r="6" fill="#ff5f56"/><circle cx="42" cy="18" r="6" fill="#ffbd2e"/><circle cx="62" cy="18" r="6" fill="#27c93f"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16">
+<text x="24" y="70" fill="#8b949e">$ <tspan fill="#e6edf3">tail -f server.log | stamp</tspan></text>
+<text x="24" y="100" fill="#58a6ff">[17:14:50]<tspan fill="#e6edf3"> server starting</tspan></text>
+<text x="24" y="124" fill="#58a6ff">[17:14:51]<tspan fill="#e6edf3"> listening on :8080</tspan></text>
+<text x="24" y="148" fill="#58a6ff">[17:14:52]<tspan fill="#e6edf3"> request GET /health</tspan></text>
+<text x="24" y="188" fill="#8b949e">$ <tspan fill="#e6edf3">printf 'a\nb\n' | stamp --delta</tspan></text>
+<text x="24" y="212" fill="#3fb950">[+0.000]<tspan fill="#e6edf3"> a</tspan></text>
+<text x="24" y="236" fill="#3fb950">[+0.456]<tspan fill="#e6edf3"> b</tspan></text>
+</g></svg>

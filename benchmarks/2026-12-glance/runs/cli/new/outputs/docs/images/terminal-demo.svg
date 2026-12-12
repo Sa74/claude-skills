@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" role="img" aria-labelledby="t"><title id="t">stamp prefixing three log lines with their arrival time, then with seconds since the previous line</title>
+<rect width="860" height="330" rx="12" fill="#0d1117"/>
+<rect width="860" height="38" rx="12" fill="#161b22"/><rect y="26" width="860" height="12" fill="#161b22"/>
+<circle cx="22" cy="19" r="6" fill="#ff5f57"/><circle cx="42" cy="19" r="6" fill="#febc2e"/><circle cx="62" cy="19" r="6" fill="#28c840"/>
+<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17">
+<text x="24" y="76" fill="#8b949e">$ tail -f server.log | stamp</text>
+<text x="24" y="106" fill="#7ee787">[15:19:50]</text><text x="136" y="106" fill="#e6edf3">GET /health 200</text>
+<text x="24" y="132" fill="#7ee787">[15:19:51]</text><text x="136" y="132" fill="#e6edf3">GET /orders 200</text>
+<text x="24" y="158" fill="#7ee787">[15:19:53]</text><text x="136" y="158" fill="#e6edf3">POST /import 500</text>
+<text x="24" y="206" fill="#8b949e">$ ./build.sh | stamp --delta</text>
+<text x="24" y="236" fill="#79c0ff">[+0.000]</text><text x="118" y="236" fill="#e6edf3">build start</text>
+<text x="24" y="262" fill="#79c0ff">[+0.958]</text><text x="118" y="262" fill="#e6edf3">tests done</text>
+<text x="24" y="288" fill="#ffa657">[+2.008]</text><text x="118" y="288" fill="#e6edf3">deploy done</text>
+<text x="400" y="288" fill="#8b949e">&#8592; the slow step</text>
+</g></svg>

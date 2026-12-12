@@ -1,15 +1,15 @@
 # notes
 
-Draft the release notes and show them. Nothing is written to the notes file,
+Draft the release notes, check them, and show them. Nothing is written,
 committed or pushed.
 
-Run SKILL.md steps 0, 1, 3 (gather change material) and 4 (draft the notes,
-following `references/release-notes-style.md`). Show the draft as plain text,
-then stop.
+Run SKILL.md ship steps 1 to 3: `gather.py` (skip `preflight.sh`), draft
+from its commits after reading `notes.lastBlock` and `notes.corrections`, then
+`audit.py <draft> --gather <json>` until it passes.
 
 ## Output
 
-The draft notes exactly as they would be published, then two lines: the
-range they cover (`<last tag>..HEAD`, <n> merged PRs), and the version they
-point to (current → next, the bump level and the one reason). Offer `bump`
-or `ship` as the next step.
+The draft exactly as it would be published, then two lines: the range
+(`<lastTag>..HEAD`, <n> commits, <n> merged PRs) and the version it points to
+(`recommend` from `gather.py`, with its reason). If `audit.py` left a warning
+you chose to keep, say which and why in one line. Offer `bump` or `ship`.

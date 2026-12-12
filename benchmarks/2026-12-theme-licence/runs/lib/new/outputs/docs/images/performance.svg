@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 384" width="880" height="384" role="img" aria-label="Bar chart of nanoseconds per call: format 512 B 273, format 1.5 kB 559, format 931.3 GiB 822, parse 300 519, parse 1.5 kB 587, parse 2MiB 589">
+<rect width="880" height="384" rx="14" fill="#0d1117"/><rect x="0.5" y="0.5" width="879" height="383" rx="14" fill="none" stroke="#30363d"/>
+<text x="32" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#e6edf3">Nanoseconds per call (lower is faster)</text>
+<text x="216" y="92" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#c9d1d9">format 512 B</text>
+<rect x="230" y="74" width="173.4" height="26" rx="4" fill="#58a6ff"/>
+<text x="413.4" y="93" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#e6edf3">273</text>
+<text x="216" y="136" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#c9d1d9">format 1.5 kB</text>
+<rect x="230" y="118" width="355.1" height="26" rx="4" fill="#58a6ff"/>
+<text x="595.1" y="137" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#e6edf3">559</text>
+<text x="216" y="180" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#c9d1d9">format 931.3 GiB</text>
+<rect x="230" y="162" width="522.2" height="26" rx="4" fill="#58a6ff"/>
+<text x="762.2" y="181" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#e6edf3">822</text>
+<text x="216" y="224" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#c9d1d9">parse '300'</text>
+<rect x="230" y="206" width="329.7" height="26" rx="4" fill="#d2a8ff"/>
+<text x="569.7" y="225" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#e6edf3">519</text>
+<text x="216" y="268" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#c9d1d9">parse '1.5 kB'</text>
+<rect x="230" y="250" width="372.9" height="26" rx="4" fill="#d2a8ff"/>
+<text x="612.9" y="269" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#e6edf3">587</text>
+<text x="216" y="312" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#c9d1d9">parse '2MiB'</text>
+<rect x="230" y="294" width="374.2" height="26" rx="4" fill="#d2a8ff"/>
+<text x="614.2" y="313" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#e6edf3">589</text>
+<text x="32" y="366" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#8b949e">CPython 3.9.6, arm64 Mac; 200,000 calls each, best of five. Source: bench/results.txt</text></svg>

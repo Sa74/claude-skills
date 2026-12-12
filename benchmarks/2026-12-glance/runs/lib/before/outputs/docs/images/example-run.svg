@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370" role="img" aria-label="Python session: format_size and parse_size calls with their real output">
+  <rect width="760" height="370" rx="12" fill="#1e2127"/>
+  <circle cx="24" cy="22" r="6" fill="#ff5f56"/><circle cx="44" cy="22" r="6" fill="#ffbd2e"/><circle cx="64" cy="22" r="6" fill="#27c93f"/>
+  <text x="380" y="27" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="14" fill="#8b929d">python3</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="16">
+    <text x="24" y="66" fill="#c8ccd4">&gt;&gt;&gt; <tspan fill="#c678dd">from</tspan> bytesize <tspan fill="#c678dd">import</tspan> format_size, parse_size</text>
+    <text x="24" y="100" fill="#c8ccd4">&gt;&gt;&gt; format_size(1536)</text>
+    <text x="24" y="122" fill="#98c379">'1.5 kB'</text>
+    <text x="24" y="156" fill="#c8ccd4">&gt;&gt;&gt; format_size(1536, binary=<tspan fill="#d19a66">True</tspan>)</text>
+    <text x="24" y="178" fill="#98c379">'1.5 KiB'</text>
+    <text x="24" y="212" fill="#c8ccd4">&gt;&gt;&gt; format_size(1234567, precision=<tspan fill="#d19a66">3</tspan>)</text>
+    <text x="24" y="234" fill="#98c379">'1.235 MB'</text>
+    <text x="24" y="268" fill="#c8ccd4">&gt;&gt;&gt; parse_size(<tspan fill="#98c379">"2MiB"</tspan>)</text>
+    <text x="24" y="290" fill="#d19a66">2097152</text>
+    <text x="24" y="324" fill="#c8ccd4">&gt;&gt;&gt; parse_size(<tspan fill="#98c379">"4 k"</tspan>)</text>
+    <text x="24" y="346" fill="#d19a66">4000</text>
+  </g>
+</svg>

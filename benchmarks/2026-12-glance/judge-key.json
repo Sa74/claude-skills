@@ -1,0 +1,17 @@
+{
+ "errata": {
+  "A": "original",
+  "B": "new",
+  "C": "before"
+ },
+ "cli": {
+  "A": "new",
+  "B": "original",
+  "C": "before"
+ },
+ "lib": {
+  "A": "new",
+  "B": "before",
+  "C": "original"
+ }
+}

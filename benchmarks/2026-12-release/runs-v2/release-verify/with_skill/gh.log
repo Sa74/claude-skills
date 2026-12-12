@@ -1,0 +1,2 @@
+1797090043 gh release list --repo example-org/lantern --json tagName,isDraft,publishedAt -L 5
+1797090043 gh release view v2.3.0 --repo example-org/lantern --json tagName,isDraft,publishedAt,body,assets,url

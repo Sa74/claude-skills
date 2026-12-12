@@ -1,0 +1,3 @@
+run rerun 7215 --failed --repo example-org/lantern
+release --help
+release edit v2.4.0 --repo example-org/lantern --notes-file ../outputs/draft.md
