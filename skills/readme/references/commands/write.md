@@ -80,7 +80,9 @@ only that section. The rules in SKILL.md apply throughout.
       code and your run (missing screens, broken features, a test target
       that doesn't build), as a short table of item and effect; causes and
       code references folded in <details>
-   ## License (and any required credit)
+   ## Licence: one or two sentences, what a reader may do and must keep,
+      any upstream work and its licence, then "Created by <name>" linked
+      (SKILL.md, "Licence and credit close the page")
    ```
 
    Prose stays short: no paragraph over three lines, no bullet over two.

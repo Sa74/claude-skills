@@ -1,0 +1,11 @@
+{
+  "name": "contrastkit",
+  "version": "1.2.0",
+  "description": "Check text and background colours against WCAG contrast ratios.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": { "contrastkit": "src/cli.js" },
+  "scripts": { "test": "node --test" },
+  "author": "Mira Okafor (https://mira.example.org)",
+  "engines": { "node": ">=18" }
+}

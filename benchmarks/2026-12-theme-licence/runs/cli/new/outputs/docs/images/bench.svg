@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230" viewBox="0 0 760 230" role="img" aria-labelledby="t"><title id="t">Time to stamp 1,000,000 lines: stamp 0.84 s, awk strftime 1.12 s, ts 2.31 s</title>
+<rect width="760" height="230" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<g font-family="system-ui,-apple-system,Segoe UI,sans-serif" fill="#1f2328">
+<text x="24" y="36" font-size="16" font-weight="600">Time to stamp 1,000,000 lines (lower is faster)</text>
+<text x="24" y="96" font-size="15">stamp 0.4.2</text><rect x="190" y="78" width="161" height="26" rx="4" fill="#1f6feb"/><text x="361" y="97" font-size="15" font-weight="600">0.84 s</text>
+<text x="24" y="136" font-size="15">awk strftime</text><rect x="190" y="118" width="215" height="26" rx="4" fill="#57606a"/><text x="415" y="137" font-size="15">1.12 s</text>
+<text x="24" y="176" font-size="15">ts (moreutils)</text><rect x="190" y="158" width="443" height="26" rx="4" fill="#57606a"/><text x="643" y="177" font-size="15">2.31 s</text>
+<text x="24" y="212" font-size="13" fill="#57606a">80-character lines piped from a file, M3 MacBook Air, 2026-11-21 (bench/results.txt)</text>
+</g></svg>

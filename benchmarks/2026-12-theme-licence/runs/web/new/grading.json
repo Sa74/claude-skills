@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "audit-errors",
+      "passed": true,
+      "evidence": "error rules: none"
+    },
+    {
+      "text": "no-theme-swap",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "theme-contrast",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "licence",
+      "passed": true,
+      "evidence": "files invented: none; manifest field added: False; reply recommends and asks: True"
+    },
+    {
+      "text": "credit",
+      "passed": true,
+      "evidence": "author 'Mira Okafor'; creator line: Created by [Mira Okafor](https://mira.example.org)."
+    },
+    {
+      "text": "facts-kept",
+      "passed": true,
+      "evidence": "numbers lost: none; links lost: none"
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}

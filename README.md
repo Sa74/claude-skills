@@ -1,8 +1,5 @@
 <h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/errata-lockup-dark.svg" />
-    <img src="assets/brand/errata-lockup-light.svg" height="72" alt="Errata" />
-  </picture>
+  <img src="assets/brand/errata-lockup-plate.svg" height="96" alt="Errata" />
 </h1>
 
 Five skills for coding agents, each one written after something broke.
@@ -13,14 +10,11 @@ Skills for AI coding agents that read the [Agent Skills](https://agentskills.io)
   <img src="https://img.shields.io/badge/skills-5-0c0a09" alt="5 skills" />
   <img src="https://img.shields.io/badge/format-Agent%20Skills-6366f1" alt="Agent Skills format" />
   <a href="https://www.skills.sh/sa74/errata"><img src="https://img.shields.io/badge/listed_on-skills.sh-10b981" alt="Listed on skills.sh" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-a8a29e" alt="MIT licence" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache_2.0-a8a29e" alt="Apache 2.0 licence" /></a>
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/errata-dark.svg" />
-    <img src="assets/errata-light.svg" width="760" alt="Errata sheet. For each skill, what the same model wrote without it and with it. l10n: Asegúrate (informal) becomes Asegúrese (usted), translate 6 to 10 of 10. apple: ObservableObject and Combine left in the view model becomes @Observable with the search debounce as a cancellable Task, modernize 3 to 5 of 5. readme: a verdict with no score or ranking becomes Score 15 of 28 with findings ranked P0 to P3, critique 6 to 8 of 9. break: one concept and a headcount not in the facts becomes three concepts, one recommended, every number from the facts, pitch 5 to 8 of 8. release: the skill's own first run filed a breaking change under Improved and suggested 1.4.0; fixed in the skill to a Changed group and 2.0.0." />
-  </picture>
+  <img src="assets/errata-light.svg" width="760" alt="Errata sheet. For each skill, what the same model wrote without it and with it. l10n: Asegúrate (informal) becomes Asegúrese (usted), translate 6 to 10 of 10. apple: ObservableObject and Combine left in the view model becomes @Observable with the search debounce as a cancellable Task, modernize 3 to 5 of 5. readme: a verdict with no score or ranking becomes Score 15 of 28 with findings ranked P0 to P3, critique 6 to 8 of 9. break: one concept and a headcount not in the facts becomes three concepts, one recommended, every number from the facts, pitch 5 to 8 of 8. release: the skill's own first run filed a breaking change under Improved and suggested 1.4.0; fixed in the skill to a Changed group and 2.0.0." />
 </p>
 
 ## Install
@@ -268,19 +262,13 @@ Usual order: `setup` once, then `ship`; `dashboard` a few days later.
 ## Benchmarks
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-checks-dark.svg" />
-    <img src="assets/benchmarks-checks-light.svg" width="760" alt="Checks passed in December 2026, without and with each skill: apple 25 and 27 of 27, l10n 31 and 35 of 35, readme 26 and 29 of 31, break 11 and 13 of 14, release 47 and 52 of 52" />
-  </picture>
+  <img src="assets/benchmarks-checks-light.svg" width="760" alt="Checks passed in December 2026, without and with each skill: apple 25 and 27 of 27, l10n 31 and 35 of 35, readme 26 and 29 of 31, break 11 and 13 of 14, release 47 and 52 of 52" />
 </p>
 
 Read the gap, not the absolute score: the only difference inside each pair of bars is whether the skill was read first. `release` is from its harder December round ([`benchmarks/2026-12-release`](benchmarks/2026-12-release)), after the skill was rebuilt around scripts.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-commands-dark.svg" />
-    <img src="assets/benchmarks-commands-light.svg" width="760" alt="Checks passed per command without and with the skill. apple: init 7 and 7 of 7, structure 7 and 8 of 8, test 9 and 9, modernize 8 and 8, audit 10 and 10, harden 8 and 8, ship 9 and 9. l10n: init 7 and 8 of 8, glossary check 6 and 6, glossary add 4 and 5 of 5, audit 8 and 8. break: diagnose 5 and 6 of 6, pitch 6 and 8 of 8, escalate 3 and 8 of 8, style 4 and 6 of 8, check 8 and 8 of 8, build for the Ringside site 8 and 12 of 12, build for a support quarter 7 and 7 of 8, build for a bee study 4 and 7 of 8. readme: init 6 and 7 of 7, svg 7 and 7, distill 6 and 6 of 6, bolder 7 and 7, polish 7 and 7. release: ship 13 and 13 of 13, notes 9 and 10 of 10, verify 5 and 5, setup 6 and 8 of 8, ship with a known build failure and saved corrections 14 and 16 of 16." />
-  </picture>
+  <img src="assets/benchmarks-commands-light.svg" width="760" alt="Checks passed per command without and with the skill. apple: init 7 and 7 of 7, structure 7 and 8 of 8, test 9 and 9, modernize 8 and 8, audit 10 and 10, harden 8 and 8, ship 9 and 9. l10n: init 7 and 8 of 8, glossary check 6 and 6, glossary add 4 and 5 of 5, audit 8 and 8. break: diagnose 5 and 6 of 6, pitch 6 and 8 of 8, escalate 3 and 8 of 8, style 4 and 6 of 8, check 8 and 8 of 8, build for the Ringside site 8 and 12 of 12, build for a support quarter 7 and 7 of 8, build for a bee study 4 and 7 of 8. readme: init 6 and 7 of 7, svg 7 and 7, distill 6 and 6 of 6, bolder 7 and 7, polish 7 and 7. release: ship 13 and 13 of 13, notes 9 and 10 of 10, verify 5 and 5, setup 6 and 8 of 8, ship with a known build failure and saved corrections 14 and 16 of 16." />
 </p>
 
 One task per command, run with the command and as the same request in plain words. Tokens and the full write-up are folded below.
@@ -318,6 +306,8 @@ One task per command, run with the command and as the same request in plain word
 <summary><b>December write-up and command tables</b> — <i>five skills, every command, with token counts</i></summary>
 
 <br/>
+
+**Themes, licence and credit, 12 December.** errata's own logo vanished for readers whose GitHub theme differs from their system, and its licence was a bare link. The readme skill now ships one image for both themes and closes with a licence sentence and a creator line. On three unlike projects: 18 of 18 checks with the changed skill, 6 of 18 with the one before. Tasks, grader and outputs: [`benchmarks/2026-12-theme-licence`](benchmarks/2026-12-theme-licence).
 
 **December 2026, all five skills.** Fifteen tasks, three per skill, each run with the skill and without it, graded by script where a script can decide: the skill passed all 133 checks once one `release` fix was in, against 120 without. Then every skill was cut to cost less to run, in three passes, against the same tasks: the skill's extra cost per task fell from about 14k tokens and 18 s to about 7k tokens and 8 s, while it missed 3 of 124 checks against 14 without. The chart above is that final cut. `break`'s pitch task has no script check and is not in the chart. The tasks, graders and every output are in [`benchmarks/2026-12`](benchmarks/2026-12) and [`benchmarks/2026-12-lean`](benchmarks/2026-12-lean).
 
@@ -486,7 +476,7 @@ Both sides kept 47 of the 48 source facts. The skill's one drop, "3 years as hea
 </p>
 
 <details>
-<summary><b>Sixteen failures and the rule each one became</b> — <i>this is the whole method</i></summary>
+<summary><b>Seventeen failures and the rule each one became</b> — <i>this is the whole method</i></summary>
 
 <br/>
 
@@ -497,7 +487,7 @@ Both sides kept 47 of the 48 source facts. The skill's one drop, "3 years as hea
 | `l10n` | Castilian UI addressed the user as *tú* | An eleven-row *tú* to *usted* conjugation table and a red-flag scan before returning |
 | `apple` | The reference files used the patterns the rules forbid | References rewritten; the force-unwrap rule names the optional APIs that trap people |
 | `apple` | Nobody stated where a system extension bundle lives | The path, in two references |
-| `readme` | SVGs referenced that were never written | If you reference a file, create it, in both theme variants |
+| `readme` | SVGs referenced that were never written | If you reference a file, create it |
 | `readme` | One statistic in a badge, a caption and the prose; install steps in three places | A data point appears once; installation lives in one section |
 | `break` | A seniority fact dropped while compressing | Inventory every fact before designing; verify each survived after building |
 | `break` | Baselines fabricated numbers to decorate | Invent nothing; make jokes with form, never with data |
@@ -508,6 +498,7 @@ Both sides kept 47 of the 48 source facts. The skill's one drop, "3 years as hea
 | `l10n` | Asked for `es`, wrote the Spanish under `es-ES`, so every key read as missing | Locale codes are written exactly as the user names them |
 | `apple` | A review missed `NSAllowsArbitraryLoads` in an app's `Info.plist` | An audit rule for App Transport Security turned off |
 | `readme` | Rebuilt a README by folding its prose: the benchmarks became a stack of folds, and nothing new was there to look at | Folding is not a fix: each section's point gets a chart or a capture. The audit flags folds stacked in a row, numbers with no chart, and prose walls |
+| `readme` | errata's own logo vanished on a white page: a light/dark `<picture>` follows the reader's system, not their GitHub theme. Its licence was a bare link, and it named no creator | One image for both themes (an opaque card, or colours at 3:1 on white and GitHub dark); the licence says what a reader may do and keep; a creator line closes the page. Four audit rules check it |
 
 </details>
 
@@ -527,6 +518,7 @@ Both sides kept 47 of the 48 source facts. The skill's one drop, "3 years as hea
 ## Where they came from
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "-apple-system, Segoe UI, Helvetica, Arial, sans-serif", "textColor": "#6e7781", "titleColor": "#6e7781", "lineColor": "#6e7781", "cScale0": "#e0e7ff", "cScale1": "#fef3c7", "cScale2": "#dcfce7", "cScale3": "#f3e8ff", "cScale4": "#fce7f3", "cScaleLabel0": "#1c1917", "cScaleLabel1": "#1c1917", "cScaleLabel2": "#1c1917", "cScaleLabel3": "#1c1917", "cScaleLabel4": "#1c1917"}}}%%
 timeline
     title Ten months, seven skills, then five
     February : macos-staff-engineer, one page of rules I was repeating every session
@@ -544,7 +536,7 @@ The long version, with every round and every miss, is on my blog: [Things I Kept
 
 ## Tests
 
-**78 fixture runs, 0 failures.**
+**98 fixture runs, 0 failures.**
 
 ```bash
 python3 tests/run.py
@@ -554,4 +546,8 @@ Each audit rule has a passing and a failing fixture under [`tests/`](tests), and
 
 ## Licence
 
-[MIT](LICENSE)
+Apache 2.0: use these skills, change them and ship them, in personal or commercial work. Keep the [licence](LICENSE) and the [NOTICE](NOTICE) file with every copy, and mark the files you changed. The licence also grants you any patent rights the author holds in this work. Copies taken while the repo was MIT stay under MIT.
+
+---
+
+Created by [Sasi Moorthy](https://sasimoorthy.com)

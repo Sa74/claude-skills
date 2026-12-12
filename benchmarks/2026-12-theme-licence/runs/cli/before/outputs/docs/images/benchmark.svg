@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="230" viewBox="0 0 800 230" role="img" aria-labelledby="t d">
+<title id="t">Time to stamp 1,000,000 lines</title>
+<desc id="d">Bar chart: stamp 0.84 s, awk strftime 1.12 s, ts from moreutils 2.31 s. Shorter is faster.</desc>
+<g font-family="system-ui,sans-serif" font-size="16">
+<text x="20" y="28" font-size="16" font-weight="600" fill="#57606a">Seconds for 1,000,000 lines of 80 characters (shorter is faster)</text>
+<text x="20" y="80" fill="#57606a">stamp 0.4.2</text><rect x="190" y="60" width="175" height="30" rx="4" fill="#1f6feb"/><text x="375" y="81" font-weight="600" fill="#57606a">0.84 s</text>
+<text x="20" y="130" fill="#57606a">awk strftime</text><rect x="190" y="110" width="233" height="30" rx="4" fill="#8c959f"/><text x="433" y="131" fill="#57606a">1.12 s</text>
+<text x="20" y="180" fill="#57606a">ts (moreutils)</text><rect x="190" y="160" width="480" height="30" rx="4" fill="#8c959f"/><text x="680" y="181" fill="#57606a">2.31 s</text><text x="20" y="214" font-size="14" fill="#57606a">M3 MacBook Air, 2026-11-21, piped from a file. Source: bench/results.txt</text>
+</g></svg>

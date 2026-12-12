@@ -150,6 +150,29 @@ facts, their sources and the brand assets not to touch.
   read: draw it as an SVG instead (the `svg` command), with layers as
   bands, labels at least 14 px at the size it is shown, and colours that
   work in light and dark.
+- **One image for both themes.** The page follows the reader's GitHub
+  theme; a `<picture>` dark source, or a `prefers-color-scheme` rule inside
+  an SVG, follows their system instead. When the two differ (GitHub set to
+  Light on a Mac in dark mode) the dark image lands on a white page, and a
+  transparent dark-mode logo all but vanishes. So ship one file per image:
+  either it draws its own opaque background (a card), or every colour on a
+  transparent background reaches 3:1 against both white (#ffffff) and
+  GitHub dark (#0d1117). Mermaid follows GitHub's theme by itself; give a
+  diagram fixed colours (`%%{init: {'theme':'base', ...}}%%`) only when its
+  default dark palette turns a box near black. Check with renders: GitHub
+  light and dark, with the system the other way.
+- **Licence and credit close the page.** State the licence in a sentence
+  that says what a reader may do and what they must keep (MIT: use,
+  change and ship it, keep the copyright notice; Apache 2.0: the same,
+  plus a patent grant, and keep the NOTICE file and mark changed files).
+  Name any upstream work the project started from, and its licence. End
+  with one creator line ("Created by <name>", linked to their site or
+  profile), from the author's git name, manifest or existing README; if
+  none is certain, ask. No licence file: recommend one and ask; never
+  create or change a licence on your own. Code taken from an
+  Apache-licensed or copyleft project keeps that licence; otherwise
+  MIT for the fewest conditions, Apache 2.0 when a patent grant and a
+  credit that travels with every copy matter.
 - **An architecture diagram is a map, not a chain of boxes.** Group the
   types by layer or module (UI, state, domain, data, external services),
   one box per real type, and label each arrow with what crosses it (JSON,

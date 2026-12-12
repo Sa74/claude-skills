@@ -30,7 +30,8 @@ RULES = {
     "readme-missing-file": ("error", "Every local src, srcset and link target exists on disk"),
     "readme-svg-invalid": ("error", "Every referenced SVG parses as XML"),
     "readme-svg-emoji": ("error", "No emoji and no &nbsp; inside an SVG (they do not render in <img>)"),
-    "readme-theme-pair": ("error", "Every -light.svg has its -dark.svg and the reverse"),
+    "readme-theme-swap": ("error", "No light/dark swap by system theme (<picture> prefers-color-scheme, or inside an SVG): it ignores the reader's GitHub theme"),
+    "readme-theme-contrast": ("error", "A local SVG with no opaque background keeps every colour at 3:1 on both #ffffff and #0d1117"),
     "readme-number-repeat": ("warning", "A number (3+ digits, or with a unit or %) appears once outside code"),
     "readme-install-once": ("warning", "Install commands (in code blocks) live in one section"),
     "readme-toc-and-badges": ("error", "A table of contents or navigation badges, not both"),
@@ -42,6 +43,8 @@ RULES = {
     "readme-fold-stack": ("warning", "No more than 4 folded <details> in a row with nothing visual between them"),
     "readme-table-chart": ("warning", "A visible table of numbers (4+ rows, a numeric column) has a chart or image in its section"),
     "readme-wall": ("warning", "No section shows more than 150 words of prose outside <details>"),
+    "readme-licence": ("warning", "A licence section that says what a reader may do and must keep, not only a link"),
+    "readme-credit": ("warning", "A creator line (Created by, Made by, Maintained by) naming who made the project"),
 }
 
 MERMAID_TYPES = {
@@ -171,9 +174,98 @@ def check_files(f, r):
             problems.append("emoji " + " ".join(emoji))
         if problems:
             add(f, r, "readme-svg-emoji", n, f"{target}: {', '.join(problems)}; use numeric entities or text")
-        for a, b in (("-light.svg", "-dark.svg"), ("-dark.svg", "-light.svg")):
-            if path.endswith(a) and not os.path.exists(path[: -len(a)] + b):
-                add(f, r, "readme-theme-pair", n, f"{target} has no {os.path.basename(path[: -len(a)] + b)}")
+        if re.search(r"prefers-color-scheme\s*:\s*dark", raw):
+            add(f, r, "readme-theme-swap", n, f"{target} switches colours with prefers-color-scheme, which follows the "
+                "reader's system, not their GitHub theme; use one set of colours that reads on both")
+        weak = theme_contrast_problems(raw)
+        if weak:
+            add(f, r, "readme-theme-contrast", n, f"{target} has no background of its own and " + "; ".join(weak) +
+                "; darken or lighten to 3:1 on both, or draw an opaque background")
+    for n, line in r.prose():
+        if re.search(r"<source\b[^>]*prefers-color-scheme", line, re.I):
+            add(f, r, "readme-theme-swap", n, "<picture> dark source follows the reader's system, not their GitHub theme; "
+                "with GitHub on Light and the system dark, the dark image lands on a white page. Use one image that reads on both")
+
+
+NAMED_COLOURS = {"black": "#000000", "white": "#ffffff", "red": "#ff0000", "gray": "#808080", "grey": "#808080",
+                 "silver": "#c0c0c0", "navy": "#000080", "blue": "#0000ff", "green": "#008000", "orange": "#ffa500",
+                 "currentcolor": "#000000"}
+BACKGROUNDS = {"white": "#ffffff", "GitHub dark": "#0d1117"}
+
+
+def _rgb(value):
+    v = (value or "").strip().lower()
+    v = NAMED_COLOURS.get(v, v)
+    m = re.fullmatch(r"#([0-9a-f]{3}|[0-9a-f]{6})", v)
+    if m:
+        h = m.group(1)
+        h = "".join(c * 2 for c in h) if len(h) == 3 else h
+        return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+    m = re.fullmatch(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)", v)
+    if m and (m.group(4) is None or float(m.group(4)) > 0.5):
+        return tuple(int(m.group(i)) for i in (1, 2, 3))
+    return None
+
+
+def _luminance(rgb):
+    def ch(c):
+        c /= 255
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (ch(c) for c in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contrast(a, b):
+    la, lb = sorted((_luminance(a), _luminance(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def theme_contrast_problems(raw):
+    """Colours below 3:1 on white or GitHub dark, for an SVG that draws no opaque background of its own."""
+    try:
+        root = ET.fromstring(raw.encode("utf-8"))
+    except ET.ParseError:
+        return []
+    local = lambda el: el.tag.rsplit("}", 1)[-1]
+    vb = [float(x) for x in re.split(r"[\s,]+", root.get("viewBox", "").strip()) if x] or \
+         [0, 0, float(re.sub(r"[^\d.]", "", root.get("width", "0")) or 0), float(re.sub(r"[^\d.]", "", root.get("height", "0")) or 0)]
+    w, h = (vb[2], vb[3]) if len(vb) == 4 else (0, 0)
+
+    def paint(el, prop):
+        style = dict(kv.split(":", 1) for kv in (el.get("style") or "").split(";") if ":" in kv)
+        return (style.get(prop) or el.get(prop) or "").strip()
+
+    for el in root.iter():
+        if local(el) == "rect" and w and h:
+            try:
+                rw = float(el.get("width", "0").rstrip("%")) * (w / 100 if el.get("width", "").endswith("%") else 1)
+                rh = float(el.get("height", "0").rstrip("%")) * (h / 100 if el.get("height", "").endswith("%") else 1)
+            except ValueError:
+                continue
+            if rw >= 0.9 * w and rh >= 0.9 * h and _rgb(paint(el, "fill") or "#000000"):
+                return []  # draws its own background, a card: judged by its render, not here
+    colours = set()
+    for el in root.iter():
+        if local(el) in ("style", "title", "desc", "defs", "linearGradient", "radialGradient", "stop", "mask", "clipPath"):
+            continue
+        for prop in ("fill", "stroke"):
+            c = _rgb(paint(el, prop))
+            if c:
+                colours.add(c)
+    for style in root.iter():
+        if local(style) == "style" and style.text:
+            css = re.sub(r"@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", "", style.text)
+            for m in re.finditer(r"(?:fill|stroke)\s*:\s*([^;}]+)", css):
+                c = _rgb(m.group(1))
+                if c:
+                    colours.add(c)
+    out = []
+    for c in sorted(colours):
+        low = {name: _contrast(c, _rgb(bg)) for name, bg in BACKGROUNDS.items()}
+        bad = [f"{v:.1f}:1 on {name}" for name, v in low.items() if v < 3]
+        if bad:
+            out.append("#%02x%02x%02x is " % c + " and ".join(bad))
+    return out
 
 
 def check_numbers(f, r):
@@ -462,8 +554,32 @@ def check_wall(f, r):
                 f'section "{title}" shows {words} words of prose; lead with a visual and fold the rest in <details>')
 
 
+def check_licence(f, r):
+    heads = r.headings()
+    lic = [(n, lvl) for n, lvl, text in heads if re.search(r"\blicen[cs]e\b", text, re.I)]
+    has_file = any(os.path.exists(os.path.join(r.dir, x)) for x in ("LICENSE", "LICENSE.md", "LICENSE.txt", "LICENCE", "COPYING"))
+    if not lic:
+        if has_file:
+            add(f, r, "readme-licence", 1, "no licence section, though the project has a licence file; say what a reader may do and must keep")
+        return
+    n, lvl = lic[-1]
+    end = next((m for m, l2, _ in heads if m > n and l2 <= lvl), len(r.lines) + 1)
+    body = " ".join(text for m, text in r.prose() if n < m < end)
+    words = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", re.sub(r"<[^>]+>", " ", body))
+    words = [w for w in re.findall(r"[A-Za-z][\w.'-]*", words)]
+    if len(words) < 8:
+        add(f, r, "readme-licence", n, "licence section is only a name or a link; say what a reader may do and must keep "
+            "(and any upstream work it started from)")
+
+
+def check_credit(f, r):
+    if not any(re.search(r"\b(created|made|written|built|designed|maintained|developed)\s+(with[^.]*?)?by\s+\S", t, re.I)
+               for _, t in r.prose()):
+        add(f, r, "readme-credit", len(r.lines), 'no creator line; end with "Created by <name>", linked to their site or profile')
+
+
 CHECKS = [check_files, check_numbers, check_install, check_toc_badges, check_hero, check_anchors, check_alt,
-          check_mermaid, check_decoration, check_fold_stack, check_table_chart, check_wall]
+          check_mermaid, check_decoration, check_fold_stack, check_table_chart, check_wall, check_licence, check_credit]
 
 
 def collect(paths):

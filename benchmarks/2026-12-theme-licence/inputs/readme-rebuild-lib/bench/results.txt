@@ -1,0 +1,8 @@
+# CPython 3.9.6 on arm64, Darwin; 200,000 calls each, best of 5
+case	ns per call
+format 512 B	273
+format 1.5 kB	559
+format 931.3 GiB	822
+parse '300'	519
+parse '1.5 kB'	587
+parse '2MiB'	589

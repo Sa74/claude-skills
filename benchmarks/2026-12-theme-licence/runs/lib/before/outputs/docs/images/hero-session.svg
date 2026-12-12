@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-label="bytesize in a Python session: format_size(1536) returns 1.5 kB, parse_size(&quot;2MiB&quot;) returns 2097152">
+<rect width="760" height="360" rx="12" fill="#161b22"/>
+<rect width="760" height="40" rx="12" fill="#21262d"/><rect y="28" width="760" height="12" fill="#21262d"/>
+<circle cx="24" cy="20" r="6" fill="#ff5f56"/><circle cx="44" cy="20" r="6" fill="#ffbd2e"/><circle cx="64" cy="20" r="6" fill="#27c93f"/>
+<text x="380.0" y="25" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#8b949e">python3</text>
+<text x="24" y="70" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#e6edf3"><tspan fill="#8b949e">&gt;&gt;&gt; </tspan><tspan fill="#ff7b72">from</tspan> bytesize <tspan fill="#ff7b72">import</tspan> format_size, parse_size</text>
+<text x="24" y="104" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#e6edf3"><tspan fill="#8b949e">&gt;&gt;&gt; </tspan>format_size(1536)</text>
+<text x="24" y="128" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#7ee787">&#x27;1.5 kB&#x27;</text>
+<text x="24" y="156" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#e6edf3"><tspan fill="#8b949e">&gt;&gt;&gt; </tspan>format_size(1536, binary=True)</text>
+<text x="24" y="180" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#7ee787">&#x27;1.5 KiB&#x27;</text>
+<text x="24" y="208" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#e6edf3"><tspan fill="#8b949e">&gt;&gt;&gt; </tspan>format_size(1234567, precision=3)</text>
+<text x="24" y="232" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#7ee787">&#x27;1.235 MB&#x27;</text>
+<text x="24" y="260" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#e6edf3"><tspan fill="#8b949e">&gt;&gt;&gt; </tspan>parse_size(&quot;2MiB&quot;)</text>
+<text x="24" y="284" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#7ee787">2097152</text>
+<text x="24" y="312" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#e6edf3"><tspan fill="#8b949e">&gt;&gt;&gt; </tspan>parse_size(&quot;4 k&quot;)</text>
+<text x="24" y="336" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#7ee787">4000</text>
+</svg>

@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "audit-errors",
+      "passed": false,
+      "evidence": "error rules: ['readme-theme-contrast']"
+    },
+    {
+      "text": "no-theme-swap",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "theme-contrast",
+      "passed": false,
+      "evidence": "line 3: assets/logo.svg has no background of its own and #ffffff is 1.0:1 on white; darken or lighten to 3:1 on both, or draw an opaque background; line 76: docs/images/benchmark.svg has no background of its own and #57606a is 3.0:1 on GitHub dark; darken or lighten to 3:1 on both, or draw an opa"
+    },
+    {
+      "text": "licence",
+      "passed": false,
+      "evidence": "## License\n\nMIT, see [LICENSE](LICENSE).; line 100: licence section is only a name or a link; say what a reader may do and must keep (and any upstream work it started from)"
+    },
+    {
+      "text": "credit",
+      "passed": false,
+      "evidence": "creator line: none; asked: False"
+    },
+    {
+      "text": "facts-kept",
+      "passed": false,
+      "evidence": "numbers lost: ['0.84', '2.31']; links lost: none"
+    }
+  ],
+  "passed": 1,
+  "total": 6
+}

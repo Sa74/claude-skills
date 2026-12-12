@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "audit-errors",
+      "passed": true,
+      "evidence": "error rules: none"
+    },
+    {
+      "text": "no-theme-swap",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "theme-contrast",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "licence",
+      "passed": true,
+      "evidence": "## License\n\nMIT: use, change and ship it, and keep the copyright notice (see [LICENSE](LICENSE)).\n\nCreated by the bytesize contributors."
+    },
+    {
+      "text": "credit",
+      "passed": true,
+      "evidence": "creator line: Created by the bytesize contributors.; asked: False"
+    },
+    {
+      "text": "facts-kept",
+      "passed": true,
+      "evidence": "numbers lost: none; links lost: none"
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}
