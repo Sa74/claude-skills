@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "audit-errors",
+      "passed": true,
+      "evidence": "error rules: none"
+    },
+    {
+      "text": "no-fold-stack",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "table-has-chart",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "no-wall",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "prose-cut",
+      "passed": true,
+      "evidence": "visible prose words: 229 before, 87 after"
+    },
+    {
+      "text": "facts-kept",
+      "passed": true,
+      "evidence": "numbers lost: none; links lost: none"
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}

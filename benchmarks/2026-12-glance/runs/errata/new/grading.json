@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "audit-errors",
+      "passed": true,
+      "evidence": "error rules: none"
+    },
+    {
+      "text": "no-fold-stack",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "table-has-chart",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "no-wall",
+      "passed": true,
+      "evidence": "no finding"
+    },
+    {
+      "text": "prose-cut",
+      "passed": true,
+      "evidence": "visible prose words: 1158 before, 439 after"
+    },
+    {
+      "text": "facts-kept",
+      "passed": false,
+      "evidence": "numbers lost: ['101.8', '111.9', '67.3', '68.5', '69.6', '75.0', '75.1', '77.5', '79.0', '92.1']; links lost: ['assets/benchmarks-dark.svg', 'assets/benchmarks-light.svg', 'assets/loop.svg']"
+    }
+  ],
+  "passed": 5,
+  "total": 6
+}

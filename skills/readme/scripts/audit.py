@@ -39,6 +39,9 @@ RULES = {
     "readme-alt-text": ("error", "Every <img> has an alt attribute (alt=\"\" for decoration)"),
     "readme-mermaid-type": ("error", "Every mermaid block starts with a known diagram type"),
     "readme-decoration": ("warning", "No generated banners, navigation badges, emoji headings or journey diagrams"),
+    "readme-fold-stack": ("warning", "No more than 4 folded <details> in a row with nothing visual between them"),
+    "readme-table-chart": ("warning", "A visible table of numbers (4+ rows, a numeric column) has a chart or image in its section"),
+    "readme-wall": ("warning", "No section shows more than 150 words of prose outside <details>"),
 }
 
 MERMAID_TYPES = {
@@ -319,8 +322,148 @@ def check_decoration(f, r):
             add(f, r, "readme-decoration", n, "journey diagram: its scores are invented; describe the real flow instead")
 
 
+FOLD_LIMIT = 4
+WALL_WORDS = 150
+NUMERIC_CELL = re.compile(r"^[~≈<>]?\s*\d[\d,.]*\s*(?:%|k|s|ms|x|×|MB|KB|GB)?(?:\s*(?:/|of)\s*\d[\d,.]*)?$|^(?:all|none|—|-)$", re.I)
+
+
+def visible_lines(r):
+    """Per line: True when a reader sees it without opening anything.
+
+    Lines inside a closed <details> (no `open`) are hidden; the <summary>
+    line itself stays visible. Code fences count as visible.
+    """
+    out, stack = [], []
+    for n, line in enumerate(r.lines, 1):
+        code = r.in_code[n - 1]
+        if not code and re.match(r"\s*<details\b", line, re.I):
+            out.append(all(stack))
+            stack.append(bool(re.search(r"<details\b[^>]*\bopen\b", line, re.I)))
+            continue
+        if not code and re.match(r"\s*</details>", line, re.I):
+            if stack:
+                stack.pop()
+            out.append(all(stack))
+            continue
+        hidden = not all(stack)
+        if hidden and not code and re.match(r"\s*<summary\b", line, re.I) and all(stack[:-1]):
+            hidden = False
+        out.append(not hidden)
+    return out
+
+
+def check_fold_stack(f, r):
+    """Folded blocks one after another: a list of headings, not a section."""
+    vis = visible_lines(r)
+    run, start, depth, i = 0, 0, 0, 0
+    lines = r.lines
+    while i < len(lines):
+        line = lines[i]
+        if r.in_code[i]:
+            run = 0
+            i += 1
+            continue
+        if re.match(r"\s*<details\b", line, re.I) and vis[i]:
+            closed = not re.search(r"<details\b[^>]*\bopen\b", line, re.I)
+            # skip to the matching </details>
+            depth, j = 0, i
+            while j < len(lines):
+                if not r.in_code[j]:
+                    depth += len(re.findall(r"<details\b", lines[j], re.I))
+                    depth -= len(re.findall(r"</details>", lines[j], re.I))
+                if depth <= 0:
+                    break
+                j += 1
+            if closed:
+                if run == 0:
+                    start = i + 1
+                run += 1
+                if run == FOLD_LIMIT + 1:
+                    add(f, r, "readme-fold-stack", start,
+                        f"more than {FOLD_LIMIT} folded blocks in a row; show the point as a visual (a table, chart or image) and fold less")
+            else:
+                run = 0
+            i = j + 1
+            continue
+        stripped = line.strip()
+        if stripped and not re.match(r"<(?:a\s+name|br|/?p)\b[^>]*>\s*(?:</a>)?$", stripped, re.I):
+            run = 0
+        i += 1
+
+
+def section_bounds(r):
+    """(start, end, title) for the hero (before the first ## heading) and each ## section, 1-based inclusive."""
+    heads = [n for n, level, _ in r.headings() if level <= 2 and not r.lines[n - 1].lstrip().startswith("<h1")]
+    heads = [n for n in heads if re.match(r"\s{0,3}##\s", r.lines[n - 1]) or re.match(r"\s*<h2", r.lines[n - 1], re.I)]
+    bounds, prev, title = [], 1, "(top of the README)"
+    for n in heads:
+        bounds.append((prev, n - 1, title))
+        prev, title = n, r.lines[n - 1].strip("# ").strip()
+    bounds.append((prev, len(r.lines), title))
+    return bounds
+
+
+def has_visual(r, a, b):
+    for n in range(a, b + 1):
+        line = r.lines[n - 1]
+        if re.search(r"<img\b|<picture\b|!\[[^\]]*\]\(", line, re.I) or re.match(r"\s*```+\s*mermaid", line):
+            return True
+    return False
+
+
+def check_table_chart(f, r):
+    """Numbers compared in a table are a chart's job."""
+    vis = visible_lines(r)
+    for a, b, title in section_bounds(r):
+        if has_visual(r, a, b):
+            continue
+        n = a
+        while n <= b:
+            line = r.lines[n - 1]
+            if vis[n - 1] and not r.in_code[n - 1] and line.lstrip().startswith("|") and n < b \
+                    and re.match(r"\s*\|?\s*:?-{3,}", r.lines[n]):
+                start, rows, m = n, [], n + 2
+                while m <= b and r.lines[m - 1].lstrip().startswith("|"):
+                    rows.append([c.strip() for c in r.lines[m - 1].strip().strip("|").split("|")])
+                    m += 1
+                cols = max((len(x) for x in rows), default=0)
+                numeric = 0
+                for c in range(1, cols):
+                    cells = [x[c] for x in rows if c < len(x) and x[c]]
+                    plain = [re.sub(r"[*_`]", "", x) for x in cells]
+                    if cells and sum(bool(NUMERIC_CELL.match(x)) for x in plain) >= 0.8 * len(cells):
+                        numeric += 1
+                if len(rows) >= 4 and numeric >= 1:
+                    add(f, r, "readme-table-chart", start,
+                        f'section "{title}" compares numbers in a {len(rows)}-row table with no chart; draw it (svg command) and keep the table folded')
+                n = m
+                continue
+            n += 1
+
+
+def check_wall(f, r):
+    """Too much visible prose in one section."""
+    vis = visible_lines(r)
+    for a, b, title in section_bounds(r):
+        words, first = 0, None
+        for n in range(a, b + 1):
+            line = r.lines[n - 1]
+            s = line.strip()
+            if not vis[n - 1] or r.in_code[n - 1] or not s:
+                continue
+            if s.startswith(("|", ">", "<", "#", "![", "[!")):
+                continue
+            count = len(re.findall(r"[A-Za-z\u00C0-\u024F\u0B80-\u0BFF']+", re.sub(r"`[^`]*`|\]\([^)]*\)", " ", s)))
+            if count and first is None:
+                first = n
+            words += count
+        if words > WALL_WORDS:
+            add(f, r, "readme-wall", first or a,
+                f'section "{title}" shows {words} words of prose; lead with a visual and fold the rest in <details>')
+
+
 CHECKS = [check_files, check_numbers, check_install, check_toc_badges, check_hero, check_anchors, check_alt,
-          check_mermaid, check_decoration]
+          check_mermaid, check_decoration, check_fold_stack, check_table_chart, check_wall]
 
 
 def collect(paths):

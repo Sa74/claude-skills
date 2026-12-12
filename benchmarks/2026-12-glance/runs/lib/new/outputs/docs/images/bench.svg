@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" role="img" aria-label="Bar chart of nanoseconds per call: format 512 B 273, format 1.5 kB 559, format 931.3 GiB 822, parse 300 519, parse 1.5 kB 587, parse 2MiB 589">
+<rect width="840" height="330" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+<g font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2328">
+<text x="24" y="34" font-weight="600" font-size="16">Time per call, in nanoseconds (shorter is faster)</text>
+<text x="178" y="81" text-anchor="end">format 512 B</text><rect x="190" y="62" width="186" height="26" rx="4" fill="#0969da"/><text x="384" y="81">273</text>
+<text x="178" y="121" text-anchor="end">format 1.5 kB</text><rect x="190" y="102" width="381" height="26" rx="4" fill="#0969da"/><text x="579" y="121">559</text>
+<text x="178" y="161" text-anchor="end">format 931.3 GiB</text><rect x="190" y="142" width="560" height="26" rx="4" fill="#0969da"/><text x="758" y="161">822</text>
+<text x="178" y="201" text-anchor="end">parse '300'</text><rect x="190" y="182" width="354" height="26" rx="4" fill="#bf8700"/><text x="552" y="201">519</text>
+<text x="178" y="241" text-anchor="end">parse '1.5 kB'</text><rect x="190" y="222" width="400" height="26" rx="4" fill="#bf8700"/><text x="598" y="241">587</text>
+<text x="178" y="281" text-anchor="end">parse '2MiB'</text><rect x="190" y="262" width="401" height="26" rx="4" fill="#bf8700"/><text x="599" y="281">589</text>
+<text x="24" y="318" font-size="13" fill="#57606a">CPython 3.9.6, arm64 Mac; 200,000 calls each, best of 5 (bench/run.py)</text></g></svg>

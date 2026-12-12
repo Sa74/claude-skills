@@ -1,0 +1,7 @@
+{"errata": {
+"A": {"first_screen": 7, "glance": 5, "craft": 7, "note": "Strong logo and results card, but the first screen ends in prose and the page is the longest, with benchmark detail as dense numeric tables and text-heavy sections."},
+"B": {"first_screen": 8, "glance": 7, "craft": 6, "note": "Install commands visible on the first screen, benchmark bars and before/after images help at a glance, but the side-by-side skill cards look clipped at the right edge and the Limits table is wordy."},
+"C": {"first_screen": 7, "glance": 8, "craft": 8, "note": "Clean stacked skill cards with example code and images, benchmark bars plus a per-check grid, before/after table and a short tail; nothing clipped, only a small blank gap near the end."},
+"ranking": ["C", "B", "A"],
+"why": "C pairs the same strong results card with visual sections (bars, grid, images) that read at a glance and has no clipping, while B has clipped cards and A leans on dense numeric text."
+}}

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="502" viewBox="0 0 760 502" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Checks passed per command, without and with the skill, December 2026</title>
+  <rect x="0.5" y="0.5" width="759" height="501" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <text x="28" y="38" font-size="13" font-weight="600" fill="#8b949e" letter-spacing="1">CHECKS PASSED, COMMAND BY COMMAND</text>
+  <rect x="420" y="25" width="14" height="14" rx="3" fill="#0f3d22"/><text x="440" y="37" font-size="12" fill="#8b949e">skill ahead</text>
+  <rect x="524" y="25" width="14" height="14" rx="3" fill="#21262d"/><text x="544" y="37" font-size="12" fill="#8b949e">level</text>
+  <rect x="590" y="25" width="14" height="14" rx="3" fill="#4a1d1d"/><text x="610" y="37" font-size="12" fill="#8b949e">skill behind</text>
+  <text x="28" y="84" font-size="15" font-weight="600" fill="#f0f6fc">apple</text>
+  <text x="228" y="84" font-size="12" text-anchor="middle" fill="#8b949e">without</text>
+  <text x="298" y="84" font-size="12" text-anchor="middle" fill="#8b949e">with</text>
+  <line x1="28" y1="92" x2="364" y2="92" stroke="#30363d"/>
+  <text x="28" y="114" font-size="13" fill="#f0f6fc">init</text>
+  <rect x="196" y="98" width="64" height="22" rx="4" fill="#21262d"/><text x="228" y="114" font-size="13" text-anchor="middle" fill="#c9d1d9">7/7</text>
+  <rect x="266" y="98" width="64" height="22" rx="4" fill="#21262d"/><text x="298" y="114" font-size="13" font-weight="600" text-anchor="middle" fill="#c9d1d9">7/7</text>
+  <text x="28" y="140" font-size="13" fill="#f0f6fc">structure</text>
+  <rect x="196" y="124" width="64" height="22" rx="4" fill="#21262d"/><text x="228" y="140" font-size="13" text-anchor="middle" fill="#c9d1d9">7/8</text>
+  <rect x="266" y="124" width="64" height="22" rx="4" fill="#0f3d22"/><text x="298" y="140" font-size="13" font-weight="600" text-anchor="middle" fill="#7ee2a0">8/8</text>
+  <text x="28" y="166" font-size="13" fill="#f0f6fc">test</text>
+  <rect x="196" y="150" width="64" height="22" rx="4" fill="#21262d"/><text x="228" y="166" font-size="13" text-anchor="middle" fill="#c9d1d9">9/9</text>
+  <rect x="266" y="150" width="64" height="22" rx="4" fill="#21262d"/><text x="298" y="166" font-size="13" font-weight="600" text-anchor="middle" fill="#c9d1d9">9/9</text>
+  <text x="28" y="192" font-size="13" fill="#f0f6fc">modernize</text>
+  <rect x="196" y="176" width="64" height="22" rx="4" fill="#21262d"/><text x="228" y="192" font-size="13" text-anchor="middle" fill="#c9d1d9">8/8</text>
+  <rect x="266" y="176" width="64" height="22" rx="4" fill="#21262d"/><text x="298" y="192" font-size="13" font-weight="600" text-anchor="middle" fill="#c9d1d9">8/8</text>
+  <text x="28" y="218" font-size="13" fill="#f0f6fc">audit</text>
+  <rect x="196" y="202" width="64" height="22" rx="4" fill="#21262d"/><text x="228" y="218" font-size="13" text-anchor="middle" fill="#c9d1d9">10/10</text>
+  <rect x="266" y="202" width="64" height="22" rx="4" fill="#21262d"/><text x="298" y="218" font-size="13" font-weight="600" text-anchor="middle" fill="#c9d1d9">10/10</text>
+  <text x="28" y="244" font-size="13" fill="#f0f6fc">harden</text>
+  <rect x="196" y="228" width="64" height="22" rx="4" fill="#21262d"/><text x="228" y="244" font-size="13" text-anchor="middle" fill="#c9d1d9">8/8</text>
+  <rect x="266" y="228" width="64" height="22" rx="4" fill="#21262d"/><text x="298" y="244" font-size="13" font-weight="600" text-anchor="middle" fill="#c9d1d9">8/8</text>
+  <text x="28" y="270" font-size="13" fill="#f0f6fc">ship</text>
+  <rect x="196" y="254" width="64" height="22" rx="4" fill="#21262d"/><text x="228" y="270" font-size="13" text-anchor="middle" fill="#c9d1d9">9/9</text>
+  <rect x="266" y="254" width="64" height="22" rx="4" fill="#21262d"/><text x="298" y="270" font-size="13" font-weight="600" text-anchor="middle" fill="#c9d1d9">9/9</text>
+  <text x="28" y="308" font-size="15" font-weight="600" fill="#f0f6fc">l10n</text>
+  <text x="228" y="308" font-size="12" text-anchor="middle" fill="#8b949e">without</text>
+  <text x="298" y="308" font-size="12" text-anchor="middle" fill="#8b949e">with</text>
+  <line x1="28" y1="316" x2="364" y2="316" stroke="#30363d"/>
+  <text x="28" y="338" font-size="13" fill="#f0f6fc">init</text>
+  <rect x="196" y="322" width="64" height="22" rx="4" fill="#21262d"/><text x="228" y="338" font-size="13" text-anchor="middle" fill="#c9d1d9">7/8</text>
+  <rect x="266" y="322" width="64" height="22" rx="4" fill="#0f3d22"/><text x="298" y="338" font-size="13" font-weight="600" text-anchor="middle" fill="#7ee2a0">8/8</text>
+  <text x="28" y="364" font-size="13" fill="#f0f6fc">glossary check</text>
+  <rect x="196" y="348" width="64" height="22" rx="4" fill="#21262d"/><text x="228" y="364" font-size="13" text-anchor="middle" fill="#c9d1d9">6/6</text>
+  <rect x="266" y="348" width="64" height="22" rx="4" fill="#21262d"/><text x="298" y="364" font-size="13" font-weight="600" text-anchor="middle" fill="#c9d1d9">6/6</text>
+  <text x="28" y="390" font-size="13" fill="#f0f6fc">glossary add</text>
+  <rect x="196" y="374" width="64" height="22" rx="4" fill="#21262d"/><text x="228" y="390" font-size="13" text-anchor="middle" fill="#c9d1d9">4/5</text>
+  <rect x="266" y="374" width="64" height="22" rx="4" fill="#0f3d22"/><text x="298" y="390" font-size="13" font-weight="600" text-anchor="middle" fill="#7ee2a0">5/5</text>
+  <text x="28" y="416" font-size="13" fill="#f0f6fc">audit</text>
+  <rect x="196" y="400" width="64" height="22" rx="4" fill="#21262d"/><text x="228" y="416" font-size="13" text-anchor="middle" fill="#c9d1d9">8/8</text>
+  <rect x="266" y="400" width="64" height="22" rx="4" fill="#21262d"/><text x="298" y="416" font-size="13" font-weight="600" text-anchor="middle" fill="#c9d1d9">8/8</text>
+  <text x="396" y="84" font-size="15" font-weight="600" fill="#f0f6fc">break</text>
+  <text x="596" y="84" font-size="12" text-anchor="middle" fill="#8b949e">without</text>
+  <text x="666" y="84" font-size="12" text-anchor="middle" fill="#8b949e">with</text>
+  <line x1="396" y1="92" x2="732" y2="92" stroke="#30363d"/>
+  <text x="396" y="114" font-size="13" fill="#f0f6fc">diagnose</text>
+  <rect x="564" y="98" width="64" height="22" rx="4" fill="#21262d"/><text x="596" y="114" font-size="13" text-anchor="middle" fill="#c9d1d9">5/6</text>
+  <rect x="634" y="98" width="64" height="22" rx="4" fill="#0f3d22"/><text x="666" y="114" font-size="13" font-weight="600" text-anchor="middle" fill="#7ee2a0">6/6</text>
+  <text x="396" y="140" font-size="13" fill="#f0f6fc">pitch</text>
+  <rect x="564" y="124" width="64" height="22" rx="4" fill="#21262d"/><text x="596" y="140" font-size="13" text-anchor="middle" fill="#c9d1d9">6/8</text>
+  <rect x="634" y="124" width="64" height="22" rx="4" fill="#0f3d22"/><text x="666" y="140" font-size="13" font-weight="600" text-anchor="middle" fill="#7ee2a0">8/8</text>
+  <text x="396" y="166" font-size="13" fill="#f0f6fc">escalate</text>
+  <rect x="564" y="150" width="64" height="22" rx="4" fill="#21262d"/><text x="596" y="166" font-size="13" text-anchor="middle" fill="#c9d1d9">3/8</text>
+  <rect x="634" y="150" width="64" height="22" rx="4" fill="#0f3d22"/><text x="666" y="166" font-size="13" font-weight="600" text-anchor="middle" fill="#7ee2a0">8/8</text>
+  <text x="396" y="192" font-size="13" fill="#f0f6fc">style</text>
+  <rect x="564" y="176" width="64" height="22" rx="4" fill="#21262d"/><text x="596" y="192" font-size="13" text-anchor="middle" fill="#c9d1d9">4/8</text>
+  <rect x="634" y="176" width="64" height="22" rx="4" fill="#0f3d22"/><text x="666" y="192" font-size="13" font-weight="600" text-anchor="middle" fill="#7ee2a0">6/8</text>
+  <text x="396" y="218" font-size="13" fill="#f0f6fc">check</text>
+  <rect x="564" y="202" width="64" height="22" rx="4" fill="#21262d"/><text x="596" y="218" font-size="13" text-anchor="middle" fill="#c9d1d9">8/8</text>
+  <rect x="634" y="202" width="64" height="22" rx="4" fill="#21262d"/><text x="666" y="218" font-size="13" font-weight="600" text-anchor="middle" fill="#c9d1d9">8/8</text>
+  <text x="396" y="244" font-size="13" fill="#f0f6fc">build, Ringside site</text>
+  <rect x="564" y="228" width="64" height="22" rx="4" fill="#21262d"/><text x="596" y="244" font-size="13" text-anchor="middle" fill="#c9d1d9">8/12</text>
+  <rect x="634" y="228" width="64" height="22" rx="4" fill="#0f3d22"/><text x="666" y="244" font-size="13" font-weight="600" text-anchor="middle" fill="#7ee2a0">12/12</text>
+  <text x="396" y="270" font-size="13" fill="#f0f6fc">build, support quarter</text>
+  <rect x="564" y="254" width="64" height="22" rx="4" fill="#21262d"/><text x="596" y="270" font-size="13" text-anchor="middle" fill="#c9d1d9">7/8</text>
+  <rect x="634" y="254" width="64" height="22" rx="4" fill="#21262d"/><text x="666" y="270" font-size="13" font-weight="600" text-anchor="middle" fill="#c9d1d9">7/8</text>
+  <text x="396" y="296" font-size="13" fill="#f0f6fc">build, bee study</text>
+  <rect x="564" y="280" width="64" height="22" rx="4" fill="#21262d"/><text x="596" y="296" font-size="13" text-anchor="middle" fill="#c9d1d9">4/8</text>
+  <rect x="634" y="280" width="64" height="22" rx="4" fill="#0f3d22"/><text x="666" y="296" font-size="13" font-weight="600" text-anchor="middle" fill="#7ee2a0">7/8</text>
+  <text x="396" y="334" font-size="15" font-weight="600" fill="#f0f6fc">readme</text>
+  <text x="596" y="334" font-size="12" text-anchor="middle" fill="#8b949e">without</text>
+  <text x="666" y="334" font-size="12" text-anchor="middle" fill="#8b949e">with</text>
+  <line x1="396" y1="342" x2="732" y2="342" stroke="#30363d"/>
+  <text x="396" y="364" font-size="13" fill="#f0f6fc">init</text>
+  <rect x="564" y="348" width="64" height="22" rx="4" fill="#21262d"/><text x="596" y="364" font-size="13" text-anchor="middle" fill="#c9d1d9">6/7</text>
+  <rect x="634" y="348" width="64" height="22" rx="4" fill="#0f3d22"/><text x="666" y="364" font-size="13" font-weight="600" text-anchor="middle" fill="#7ee2a0">7/7</text>
+  <text x="396" y="390" font-size="13" fill="#f0f6fc">svg</text>
+  <rect x="564" y="374" width="64" height="22" rx="4" fill="#21262d"/><text x="596" y="390" font-size="13" text-anchor="middle" fill="#c9d1d9">7/7</text>
+  <rect x="634" y="374" width="64" height="22" rx="4" fill="#4a1d1d"/><text x="666" y="390" font-size="13" font-weight="600" text-anchor="middle" fill="#ffa198">6/7</text>
+  <text x="396" y="416" font-size="13" fill="#f0f6fc">distill</text>
+  <rect x="564" y="400" width="64" height="22" rx="4" fill="#21262d"/><text x="596" y="416" font-size="13" text-anchor="middle" fill="#c9d1d9">6/6</text>
+  <rect x="634" y="400" width="64" height="22" rx="4" fill="#21262d"/><text x="666" y="416" font-size="13" font-weight="600" text-anchor="middle" fill="#c9d1d9">6/6</text>
+  <text x="396" y="442" font-size="13" fill="#f0f6fc">bolder</text>
+  <rect x="564" y="426" width="64" height="22" rx="4" fill="#21262d"/><text x="596" y="442" font-size="13" text-anchor="middle" fill="#c9d1d9">7/7</text>
+  <rect x="634" y="426" width="64" height="22" rx="4" fill="#21262d"/><text x="666" y="442" font-size="13" font-weight="600" text-anchor="middle" fill="#c9d1d9">7/7</text>
+  <text x="396" y="468" font-size="13" fill="#f0f6fc">polish</text>
+  <rect x="564" y="452" width="64" height="22" rx="4" fill="#21262d"/><text x="596" y="468" font-size="13" text-anchor="middle" fill="#c9d1d9">7/7</text>
+  <rect x="634" y="452" width="64" height="22" rx="4" fill="#21262d"/><text x="666" y="468" font-size="13" font-weight="600" text-anchor="middle" fill="#c9d1d9">7/7</text>
+</svg>

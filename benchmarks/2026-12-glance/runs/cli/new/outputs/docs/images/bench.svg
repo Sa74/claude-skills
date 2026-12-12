@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="190" viewBox="0 0 880 190" role="img" aria-labelledby="t"><title id="t">Time to stamp 1,000,000 lines: stamp 0.84 s, awk strftime 1.12 s, ts from moreutils 2.31 s</title>
+<style>text{font-family:system-ui,sans-serif;font-size:16px;fill:#57606a}.v{font-weight:600;fill:#1f2328}@media(prefers-color-scheme:dark){text{fill:#9198a1}.v{fill:#e6edf3}}</style>
+<text x="20" y="28">Time for 1,000,000 lines of 80 characters (shorter is faster)</text>
+<text x="20" y="75">stamp 0.4.2</text><rect x="170" y="56" width="189" height="26" rx="4" fill="#1f6feb"/><text class="v" x="369" y="75">0.84 s</text>
+<text x="20" y="123">awk strftime</text><rect x="170" y="104" width="252" height="26" rx="4" fill="#8c959f"/><text class="v" x="432" y="123">1.12 s</text>
+<text x="20" y="171">ts (moreutils)</text><rect x="170" y="152" width="520" height="26" rx="4" fill="#8c959f"/><text class="v" x="700" y="171">2.31 s</text>
+</svg>

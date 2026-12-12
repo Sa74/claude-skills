@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="374" viewBox="0 0 760 374" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Checks passed with and without each skill, December 2026, same tasks, same model</title>
+  <rect width="760" height="374" rx="12" fill="#ffffff" stroke="#e7e5e4"/>
+  <text x="28" y="36" font-size="13" font-weight="600" fill="#6d6760" letter-spacing="1">CHECKS PASSED, DECEMBER 2026</text>
+  <g font-size="11" fill="#a8a29e">
+    <rect x="560" y="26" width="10" height="10" rx="2" fill="#d6d3d1"/><text x="576" y="35.5">without the skill</text>
+    <rect x="664" y="26" width="10" height="10" rx="2" fill="#0c0a09"/><text x="680" y="35.5">with the skill</text>
+  </g>
+  <g font-size="14" fill="#0c0a09">
+    <text x="28" y="80">apple</text>
+    <text x="28" y="98" font-size="11" fill="#a8a29e">27 checks: review, build, shape</text>
+    <rect x="236" y="66" width="389" height="10" rx="3" fill="#d6d3d1"/>
+    <rect x="236" y="80" width="420" height="10" rx="3" fill="#0c0a09"/>
+    <text x="664" y="76" font-size="12" fill="#a8a29e">25 of 27</text>
+    <text x="664" y="90" font-size="12" font-weight="600">27 of 27</text>
+
+    <text x="28" y="142">l10n</text>
+    <text x="28" y="160" font-size="11" fill="#a8a29e">35 checks: translate, review, variants</text>
+    <rect x="236" y="128" width="372" height="10" rx="3" fill="#d6d3d1"/>
+    <rect x="236" y="142" width="420" height="10" rx="3" fill="#0c0a09"/>
+    <text x="664" y="138" font-size="12" fill="#a8a29e">31 of 35</text>
+    <text x="664" y="152" font-size="12" font-weight="600">35 of 35</text>
+
+    <text x="28" y="204">readme</text>
+    <text x="28" y="222" font-size="11" fill="#a8a29e">31 checks: audit, write, critique</text>
+    <rect x="236" y="190" width="352" height="10" rx="3" fill="#d6d3d1"/>
+    <rect x="236" y="204" width="393" height="10" rx="3" fill="#0c0a09"/>
+    <text x="664" y="200" font-size="12" fill="#a8a29e">26 of 31</text>
+    <text x="664" y="214" font-size="12" font-weight="600">29 of 31</text>
+
+    <text x="28" y="266">break</text>
+    <text x="28" y="284" font-size="11" fill="#a8a29e">14 checks: build, check</text>
+    <rect x="236" y="252" width="330" height="10" rx="3" fill="#d6d3d1"/>
+    <rect x="236" y="266" width="390" height="10" rx="3" fill="#0c0a09"/>
+    <text x="664" y="262" font-size="12" fill="#a8a29e">11 of 14</text>
+    <text x="664" y="276" font-size="12" font-weight="600">13 of 14</text>
+
+    <text x="28" y="328">release</text>
+    <text x="28" y="346" font-size="11" fill="#a8a29e">17 checks: notes, bump, preflight</text>
+    <rect x="236" y="314" width="420" height="10" rx="3" fill="#d6d3d1"/>
+    <rect x="236" y="328" width="420" height="10" rx="3" fill="#0c0a09"/>
+    <text x="664" y="324" font-size="12" fill="#a8a29e">17 of 17</text>
+    <text x="664" y="338" font-size="12" font-weight="600">17 of 17</text>
+  </g>
+</svg>

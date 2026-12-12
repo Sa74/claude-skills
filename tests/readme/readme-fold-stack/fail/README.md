@@ -1,0 +1,41 @@
+# tool
+
+Does one thing.
+
+## Reference
+
+<details>
+<summary>Part 1</summary>
+
+Text 1.
+
+</details>
+
+<details>
+<summary>Part 2</summary>
+
+Text 2.
+
+</details>
+
+<details>
+<summary>Part 3</summary>
+
+Text 3.
+
+</details>
+
+<details>
+<summary>Part 4</summary>
+
+Text 4.
+
+</details>
+
+<details>
+<summary>Part 5</summary>
+
+Text 5.
+
+</details>
+

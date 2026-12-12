@@ -49,6 +49,11 @@ README that hands them paragraphs is tiring and gets closed.
 - **Each image appears once.** A screen in the hero is not shown again
   under Features, and two images never show the same screen. If a feature
   is already visible in the hero, its card points there instead.
+- **Folding hides detail; it does not make a section glanceable.** The
+  point of a section still has to be seen. A run of folded blocks with
+  nothing visual between them is a wall of headings; a table of numbers
+  that compares things (runs, versions, rows of scores) is a chart waiting
+  to be drawn. Turn the point into a visual, then fold what is left.
 
 ## Commands
 
@@ -127,11 +132,14 @@ facts, their sources and the brand assets not to touch.
   a test target that doesn't build) are stated where they will hit them,
   with what happens.
 - **Look before you deliver. This is not optional.** Render the README as
-  GitHub will (a Markdown renderer or a headless browser at about 880 px),
-  take a screenshot, and look at it. If the first screen would not make a
-  stranger stop, any label is too small to read, a diagram is tangled, or
-  a section reads like a wiki page, fix it and render again. Say in the
-  report that you looked, and what you changed after looking.
+  GitHub will (a Markdown renderer or a headless browser at about 880 px,
+  and at phone width), take a screenshot, and look at it. If the first
+  screen would not make a stranger stop, any label is too small to read, a
+  diagram is tangled, or a section reads like a wiki page, fix it and
+  render again. **What you can see, you fix.** A problem you noticed is
+  never handed back as a note in the report; the report lists only what
+  needs the user (a key, a decision, a capture you could not make). Say in
+  the report that you looked, and what you changed after looking.
 - **A diagram must explain something true** about this project's structure
   or data flow that a sentence cannot. When data comes from two or more
   sources, or passes through distinct stages (fetch, parse, store, show),
@@ -177,7 +185,9 @@ facts, their sources and the brand assets not to touch.
   cell, and let a feature with a capture span the full width with the
   capture beside its text. One emoji per card title is fine when it names
   the feature (search, trending, play); never in section headings. A
-  plain grid of one-line cells reads as a spec sheet.
+  plain grid of one-line cells reads as a spec sheet. **Use one column
+  when a card holds a code block, a diff or an image**: in two columns
+  they push the table past the page and the right-hand cards are cut off.
 - **The README describes the project, not your session.** Sort every
   problem you hit: if anyone who clones or runs the project would hit it
   too (a test target that doesn't compile, a feature that shows nothing),
@@ -193,8 +203,18 @@ facts, their sources and the brand assets not to touch.
 **Existing content**
 - Improving a README never loses a fact, code block or link. Keep what
   works; change only what fails the rules above.
+- **"Works" is judged on today's render**, at desktop and phone width,
+  against the rules above, not by whether a section already has a visual.
+  A section whose visible part is a wall, a stack of folds or a numbers
+  table with no chart fails, however it looked before.
 - Never modify existing logos, hero images or brand SVGs. New assets get
-  new files.
+  new files. **An existing image that fails** (unreadable at phone width,
+  numbers the repo has since superseded, showing something that no longer
+  exists) **is replaced by a new file**; the old file stays on disk,
+  unreferenced or kept where it still serves. This needs no decision from
+  the user, even for the hero: draw or capture the new file from the
+  project's own data, point the README at it, and name the swap in the
+  report. Never list a failing image under "Needs you".
 
 **Files**
 - Every file the README references exists on disk. SVGs are valid XML with
